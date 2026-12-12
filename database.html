@@ -79,24 +79,98 @@
   <input id="set-search" placeholder="Search sets...">
   <div id="set-grid" class="grid"></div>
 
-  <script>
+ 
+let allFigures = [];
+let allSets = [];
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function displayFigures(figures) {
+  const search = document.getElementById("figure-search")
+    .value.toLowerCase();
+
+  const filtered = figures.filter(fig => {
+    const searchable = [
+      fig.name,
+      fig.id,
+      fig.year,
+      fig.universe,
+      fig.role,
+      ...(fig.teams || [])
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(search);
+  });
+  document.getElementById("figure-count").textContent =
+    `Showing ${filtered.length} of ${figures.length} minifigures`;
+  document.getElementById("figure-grid").innerHTML =
+    filtered.map(fig => `
+      <article class="item">
+        <img
+          src="${escapeHTML(fig.image)}"
+          alt="${escapeHTML(fig.name)}"
+          loading="lazy"
+        >
+        <h3>${escapeHTML(fig.name)}</h3>
+        <p>${escapeHTML(fig.year)} · ${escapeHTML(fig.universe)}</p>
+        <p>${escapeHTML(fig.role)}</p>
+        <p>Teams: ${escapeHTML((fig.teams || []).join(", ") || "None listed")}</p>
+        <p>Appears in ${escapeHTML(fig.sets)} set(s)</p>
+        <small>ID: ${escapeHTML(fig.id)}</small>
+      </article>
+    `).join("") || "<p>No minifigures found.</p>";
+}
+function displaySets(sets) {
+  const search = document.getElementById("set-search")
+    .value.toLowerCase();
+  const filtered = sets.filter(set => {
+    const searchable = [
+      set.setName,
+      set.setNumber,
+      set.releaseYear,
+      set.pieceCount
+    ].join(" ").toLowerCase();
+    return searchable.includes(search);
+  });
+  document.getElementById("set-count").textContent =
+    `Showing ${filtered.length} of ${sets.length} sets`;
+  document.getElementById("set-grid").innerHTML =
+    filtered.map(set => `
+      <article class="item">
+        <img
+          src="${escapeHTML(set.imageUrl)}"
+          alt="${escapeHTML(set.setName)}"
+          loading="lazy"
+        >
+        <h3>${escapeHTML(set.setName)}</h3>
+        <p>Set ${escapeHTML(set.setNumber)}</p>
+        <p>Released: ${escapeHTML(set.releaseYear)}</p>
+        <p>${escapeHTML(set.pieceCount)} pieces</p>
+        <p>${escapeHTML(set.numberOfFiguresIncluded)} minifigure(s)</p>
+      </article>
+    `).join("") || "<p>No sets found.</p>";
+}
 async function loadDatabase() {
   try {
     const [figureResponse, setResponse] = await Promise.all([
       fetch("figures.json"),
       fetch("sets.json")
     ]);
-
     if (!figureResponse.ok || !setResponse.ok) {
       throw new Error("Could not load catalogue files.");
     }
-
-    const figures = await figureResponse.json();
-    const sets = await setResponse.json();
-
-    displayFigures(figures);
-    displaySets(sets);
-
+    allFigures = await figureResponse.json();
+    allSets = await setResponse.json();
+    displayFigures(allFigures);
+    displaySets(allSets);
   } catch (error) {
     console.error(error);
     document.getElementById("figure-count").textContent =
@@ -104,7 +178,13 @@ async function loadDatabase() {
     document.getElementById("set-count").textContent =
       "Could not load sets.";
   }
-}  </script>
-
+}
+document.getElementById("figure-search").addEventListener(
+  "input", () => displayFigures(allFigures)
+);
+document.getElementById("set-search").addEventListener(
+  "input", () => displaySets(allSets)
+);
+loadDatabase();
 </body>
 </html>
