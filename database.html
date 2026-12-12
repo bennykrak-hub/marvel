@@ -208,47 +208,66 @@ select:focus {
   <option value="">All release years</option>
 </select>
   <div id="set-grid" class="grid"></div>
-
- 
+</script>
 let allFigures = [];
 let allSets = [];
-
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#039;"
   })[char]);
 }
+function populateFilter(id, values) {
+  const select = document.getElementById(id);
+  const sorted = [...new Set(values.filter(Boolean))]
+    .sort((a, b) => String(a).localeCompare(String(b), undefined, {
+      numeric: true
+    }));
 
-function displayFigures(figures) {
-  const search = document.getElementById("figure-search")
-    .value.toLowerCase();
+  sorted.forEach(value => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = value;
+    select.appendChild(option);
+  });
+}
 
-  const filtered = figures.filter(fig => {
+function setupFilters() {
+  populateFilter("figure-universe", allFigures.map(f => f.universe));
+  populateFilter("figure-role", allFigures.map(f => f.role));
+  populateFilter("figure-year", allFigures.map(f => f.year));
+  populateFilter("figure-team", allFigures.flatMap(f => f.teams || []));
+  populateFilter("set-year", allSets.map(s => s.releaseYear));
+}
+
+function displayFigures() {
+  const search = document.getElementById("figure-search").value.toLowerCase();
+  const universe = document.getElementById("figure-universe").value;
+  const role = document.getElementById("figure-role").value;
+  const year = document.getElementById("figure-year").value;
+  const team = document.getElementById("figure-team").value;
+
+  const filtered = allFigures.filter(fig => {
     const searchable = [
-      fig.name,
-      fig.id,
-      fig.year,
-      fig.universe,
-      fig.role,
-      ...(fig.teams || [])
+      fig.name, fig.id, fig.year, fig.universe,
+      fig.role, ...(fig.teams || [])
     ].join(" ").toLowerCase();
 
-    return searchable.includes(search);
+    return searchable.includes(search)
+      && (!universe || fig.universe === universe)
+      && (!role || fig.role === role)
+      && (!year || String(fig.year) === year)
+      && (!team || (fig.teams || []).includes(team));
   });
+
   document.getElementById("figure-count").textContent =
-    `Showing ${filtered.length} of ${figures.length} minifigures`;
+    `Showing ${filtered.length} of ${allFigures.length} minifigures`;
+
   document.getElementById("figure-grid").innerHTML =
     filtered.map(fig => `
       <article class="item">
-        <img
-          src="${escapeHTML(fig.image)}"
-          alt="${escapeHTML(fig.name)}"
-          loading="lazy"
-        >
+        <img src="${escapeHTML(fig.image)}"
+             alt="${escapeHTML(fig.name)}" loading="lazy">
         <h3>${escapeHTML(fig.name)}</h3>
         <p>${escapeHTML(fig.year)} · ${escapeHTML(fig.universe)}</p>
         <p>${escapeHTML(fig.role)}</p>
@@ -258,28 +277,28 @@ function displayFigures(figures) {
       </article>
     `).join("") || "<p>No minifigures found.</p>";
 }
-function displaySets(sets) {
-  const search = document.getElementById("set-search")
-    .value.toLowerCase();
-  const filtered = sets.filter(set => {
+
+function displaySets() {
+  const search = document.getElementById("set-search").value.toLowerCase();
+  const year = document.getElementById("set-year").value;
+
+  const filtered = allSets.filter(set => {
     const searchable = [
-      set.setName,
-      set.setNumber,
-      set.releaseYear,
-      set.pieceCount
+      set.setName, set.setNumber, set.releaseYear, set.pieceCount
     ].join(" ").toLowerCase();
-    return searchable.includes(search);
+
+    return searchable.includes(search)
+      && (!year || String(set.releaseYear) === year);
   });
+
   document.getElementById("set-count").textContent =
-    `Showing ${filtered.length} of ${sets.length} sets`;
+    `Showing ${filtered.length} of ${allSets.length} sets`;
+
   document.getElementById("set-grid").innerHTML =
     filtered.map(set => `
       <article class="item">
-        <img
-          src="${escapeHTML(set.imageUrl)}"
-          alt="${escapeHTML(set.setName)}"
-          loading="lazy"
-        >
+        <img src="${escapeHTML(set.imageUrl)}"
+             alt="${escapeHTML(set.setName)}" loading="lazy">
         <h3>${escapeHTML(set.setName)}</h3>
         <p>Set ${escapeHTML(set.setNumber)}</p>
         <p>Released: ${escapeHTML(set.releaseYear)}</p>
@@ -288,19 +307,25 @@ function displaySets(sets) {
       </article>
     `).join("") || "<p>No sets found.</p>";
 }
+
 async function loadDatabase() {
   try {
     const [figureResponse, setResponse] = await Promise.all([
       fetch("figures.json"),
       fetch("sets.json")
     ]);
+
     if (!figureResponse.ok || !setResponse.ok) {
       throw new Error("Could not load catalogue files.");
     }
+
     allFigures = await figureResponse.json();
     allSets = await setResponse.json();
-    displayFigures(allFigures);
-    displaySets(allSets);
+
+    setupFilters();
+    displayFigures();
+    displaySets();
+
   } catch (error) {
     console.error(error);
     document.getElementById("figure-count").textContent =
@@ -309,12 +334,18 @@ async function loadDatabase() {
       "Could not load sets.";
   }
 }
-document.getElementById("figure-search").addEventListener(
-  "input", () => displayFigures(allFigures)
-);
-document.getElementById("set-search").addEventListener(
-  "input", () => displaySets(allSets)
-);
+
+[
+  "figure-search", "figure-universe", "figure-role",
+  "figure-year", "figure-team"
+].forEach(id => {
+  document.getElementById(id).addEventListener("input", displayFigures);
+});
+
+["set-search", "set-year"].forEach(id => {
+  document.getElementById(id).addEventListener("input", displaySets);
+});
 loadDatabase();
+      </script>
 </body>
 </html>
