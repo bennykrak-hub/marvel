@@ -80,8 +80,31 @@
   <div id="set-grid" class="grid"></div>
 
   <script>
-    // Database loading and display will go here.
-  </script>
+async function loadDatabase() {
+  try {
+    const [figureResponse, setResponse] = await Promise.all([
+      fetch("figures.json"),
+      fetch("sets.json")
+    ]);
+
+    if (!figureResponse.ok || !setResponse.ok) {
+      throw new Error("Could not load catalogue files.");
+    }
+
+    const figures = await figureResponse.json();
+    const sets = await setResponse.json();
+
+    displayFigures(figures);
+    displaySets(sets);
+
+  } catch (error) {
+    console.error(error);
+    document.getElementById("figure-count").textContent =
+      "Could not load minifigures.";
+    document.getElementById("set-count").textContent =
+      "Could not load sets.";
+  }
+}  </script>
 
 </body>
 </html>
