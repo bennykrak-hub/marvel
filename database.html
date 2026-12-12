@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore the Benny Bricks LEGO Marvel minifigure and set database.">
-  <title>Benny Bricks Database</title>
+  <meta name="description" content="Explore the Benny Bricks LEGO Marvel database.">
+  <title>LEGO Marvel Database | Benny Bricks</title>
 
   <style>
     :root {
@@ -26,90 +26,340 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      padding: 30px;
       background:
-        radial-gradient(ellipse at top, #202b40 0%, transparent 55%),
+        radial-gradient(circle at 15% 8%, #26364d 0, transparent 30%),
+        radial-gradient(circle at 90% 36%, #291b27 0, transparent 28%),
         var(--bg);
       color: var(--white);
-      font-family: Arial, sans-serif;
+      font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0d1119ed;
+      border-bottom: 3px solid var(--red);
+      box-shadow: 0 5px 18px #0008;
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background: #fff;
+      border: 2px solid #fff;
+      border-radius: 8px;
+      box-shadow: 4px 4px 0 var(--red);
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 19px;
+      line-height: 1;
+      font-weight: 1000;
+      letter-spacing: .04em;
+    }
+
+    .brand small {
+      display: block;
+      color: #9fcfff;
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-top: 5px;
     }
 
     nav {
       display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 35px;
-      padding-bottom: 15px;
-      border-bottom: 2px solid #05070b;
+      align-items: center;
+      gap: 7px;
     }
 
     nav a {
-      color: var(--white);
+      padding: 9px 12px;
       text-decoration: none;
-      font-weight: bold;
+      font-size: 12px;
+      font-weight: 900;
       text-transform: uppercase;
-      transition: color 0.2s;
+      letter-spacing: .06em;
+      border: 1px solid transparent;
+      border-radius: 4px;
     }
 
     nav a:hover {
-      color: var(--red2);
+      background: #ffffff0d;
+      border-color: #536176;
     }
 
-    h1 {
-      font-size: clamp(28px, 5vw, 44px);
-      text-transform: uppercase;
-      margin-bottom: 10px;
-      border-left: 6px solid var(--red);
-      padding-left: 15px;
+    nav .nav-active {
+      background: var(--red);
+      border: 2px solid #080a0e;
+      box-shadow: 3px 3px 0 var(--blue);
     }
 
-    h2 {
-      margin-top: 45px;
-      padding-bottom: 12px;
-      border-bottom: 3px solid var(--blue);
-      text-transform: uppercase;
+    /* MAIN LAYOUT */
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 35px 22px 60px;
     }
 
-    h3 {
-      margin: 12px 0;
-      color: var(--white);
-    }
-
-    p {
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .intro {
+    .database-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 42px;
       margin-bottom: 35px;
+      background:
+        linear-gradient(115deg, #172b43 0%, #142238 52%, #361b27 100%);
+      border: 2px solid #05070b;
+      border-radius: 8px;
+      box-shadow: 7px 7px 0 var(--red), 11px 11px 0 #05070b;
+    }
+
+    .database-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .13;
+      background-image: radial-gradient(#fff 1px, transparent 1.5px);
+      background-size: 9px 9px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 6px 11px;
+      background: var(--red);
+      border: 2px solid #080a0e;
+      box-shadow: 3px 3px 0 var(--blue);
+      font-size: 11px;
+      font-weight: 1000;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .database-hero h1 {
+      margin: 20px 0 12px;
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: .98;
+      font-weight: 1000;
+      letter-spacing: -.045em;
+      text-transform: uppercase;
+      text-shadow: 4px 4px 0 #05070b;
+    }
+
+    .database-hero h1 span {
+      color: #ff555a;
+    }
+
+    .database-hero p {
+      max-width: 620px;
+      margin: 0;
+      color: #dce4ef;
+      font-size: 16px;
+    }
+
+    .catalogue-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .stat {
+      min-width: 145px;
+      padding: 11px 15px;
+      background: #0b111dcc;
+      border: 1px solid #65738a;
+      border-left: 4px solid var(--blue);
+      border-radius: 4px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 23px;
+      line-height: 1.2;
+      font-weight: 1000;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    /* TABS */
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin: 35px 0 25px;
+    }
+
+    .tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      min-height: 85px;
+      padding: 15px;
+      background: linear-gradient(145deg, var(--panel2), var(--panel));
+      color: var(--white);
+      border: 2px solid #46546a;
+      border-radius: 6px;
+      box-shadow: 4px 4px 0 #05070b;
+      cursor: pointer;
+      text-align: left;
+      transition: .18s;
+    }
+
+    .tab:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+    }
+
+    .tab.active {
+      background: linear-gradient(120deg, #8f171f, #e62429);
+      border-color: #ff656a;
+      box-shadow: 4px 4px 0 var(--blue);
+    }
+
+    .tab-icon {
+      font-size: 29px;
+      line-height: 1;
+    }
+
+    .tab-copy strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 1000;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+
+    .tab-copy small {
+      display: block;
+      color: #d6deea;
+      font-size: 11px;
+    }
+
+    /* CATALOGUE */
+
+    .catalogue-panel {
+      padding: 25px;
+      background: #151c28e8;
+      border: 1px solid #35445a;
+      border-radius: 8px;
+      box-shadow: 0 8px 25px #0005;
+    }
+
+    .catalogue-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .catalogue-heading h2 {
+      margin: 0;
+      font-size: clamp(23px, 3vw, 32px);
+      font-weight: 1000;
+      letter-spacing: -.03em;
+      text-transform: uppercase;
+    }
+
+    .catalogue-heading h2::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 25px;
+      margin-right: 10px;
+      vertical-align: -4px;
+      background: var(--red);
+      box-shadow: 4px 0 0 var(--blue);
+    }
+
+    .catalogue-heading p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .result-count {
+      color: var(--red2);
+      font-weight: 900;
+      font-size: 13px;
+      margin: 0 0 14px;
     }
 
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin: 15px 0;
+      gap: 9px;
+      margin-bottom: 20px;
     }
 
     input,
     select {
-      padding: 13px 15px;
-      border-radius: 6px;
-      border: 1px solid #46546a;
+      min-height: 43px;
+      padding: 10px 13px;
       background: var(--panel);
       color: var(--white);
-      font-size: 15px;
+      border: 1px solid #46546a;
+      border-radius: 5px;
+      font: inherit;
+      font-size: 13px;
       max-width: 100%;
     }
 
     input {
-      width: min(100%, 420px);
+      flex: 1 1 230px;
+      min-width: 180px;
     }
 
     select {
-      min-width: 140px;
+      flex: 0 1 165px;
     }
 
     input:focus,
@@ -118,63 +368,195 @@
       border-color: var(--blue);
     }
 
-    .count {
-      color: var(--red2);
-      font-weight: bold;
-      margin: 15px 0;
-    }
+    /* CARDS */
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 18px;
-      margin-top: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 17px;
     }
 
     .item {
-      background: linear-gradient(145deg, var(--panel2), var(--panel));
-      padding: 15px;
-      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      padding: 13px;
+      background: linear-gradient(145deg, #29384d, #171e2b 80%);
+      border: 1px solid #45546a;
       border-bottom: 4px solid var(--red);
-      border-radius: 9px;
+      border-radius: 6px;
+      box-shadow: 0 5px 14px #0006;
       text-align: center;
-      box-shadow: 0 5px 14px var(--shadow);
-      transition: transform 0.2s, border-color 0.2s;
-      overflow-wrap: anywhere;
+      transition: transform .18s, border-color .18s, filter .18s;
     }
 
-    .item:hover {
-      transform: translateY(-4px);
+    .item:nth-child(3n + 2) {
       border-bottom-color: var(--blue);
     }
 
-    .item img {
+    .item:hover {
+      transform: translateY(-5px);
+      filter: brightness(1.12);
+    }
+
+    .item-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 155px;
+      margin: -13px -13px 12px;
+      padding: 10px;
+      background:
+        radial-gradient(circle at 50% 30%, #40536d, #172333 75%);
+      border-bottom: 1px solid #45546a;
+    }
+
+    .item-image img {
       width: 100%;
-      height: 145px;
+      height: 100%;
       object-fit: contain;
-      margin-bottom: 8px;
+      filter: drop-shadow(3px 4px 3px #0009);
+    }
+
+    .item h3 {
+      margin: 9px 0;
+      color: var(--white);
+      font-size: 15px;
+      line-height: 1.25;
+      font-weight: 950;
+      text-transform: uppercase;
     }
 
     .item p {
-      font-size: 13px;
-      margin: 6px 0;
+      margin: 5px 0;
+      color: #c5cfdd;
+      font-size: 12px;
     }
 
     .item small {
-      color: var(--muted);
+      display: inline-block;
+      margin-top: 7px;
+      color: #9fcfff;
+      font-size: 10px;
     }
 
     .empty {
       grid-column: 1 / -1;
-      padding: 25px;
-      text-align: center;
+      padding: 35px 15px;
+      color: var(--muted);
       background: var(--panel);
-      border-radius: 8px;
+      border: 1px dashed #536176;
+      border-radius: 6px;
+      text-align: center;
     }
 
-    @media (max-width: 600px) {
-      body {
-        padding: 18px;
+    .loading {
+      color: var(--muted);
+      text-align: center;
+      padding: 30px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* FOOTER */
+
+    footer {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px 22px 35px;
+      color: #7f8da1;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      .header-inner {
+        padding: 9px 13px;
+      }
+
+      .brand img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand strong {
+        font-size: 15px;
+      }
+
+      .brand small {
+        font-size: 8px;
+      }
+
+      nav {
+        gap: 2px;
+      }
+
+      nav a {
+        padding: 8px 7px;
+        font-size: 10px;
+      }
+
+      main {
+        padding: 23px 13px 40px;
+      }
+
+      .database-hero {
+        padding: 27px 20px;
+      }
+
+      .catalogue-panel {
+        padding: 16px;
+      }
+
+      .catalogue-heading {
+        display: block;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .item {
+        padding: 9px;
+      }
+
+      .item-image {
+        height: 120px;
+        margin: -9px -9px 9px;
+      }
+
+      .item h3 {
+        font-size: 12px;
+      }
+
+      .item p {
+        font-size: 11px;
+      }
+
+      .stat {
+        min-width: 120px;
+      }
+
+      .tab {
+        min-height: 75px;
+        gap: 7px;
+        padding: 10px 6px;
+      }
+
+      .tab-icon {
+        font-size: 22px;
+      }
+
+      .tab-copy strong {
+        font-size: 12px;
+      }
+
+      .tab-copy small {
+        font-size: 9px;
       }
 
       .filters {
@@ -191,46 +573,111 @@
         width: 100%;
         min-width: 0;
       }
-
-      .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .item {
-        padding: 10px;
-      }
-
-      .item img {
-        height: 115px;
-      }
     }
   </style>
 </head>
 
 <body>
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="database.html">Database</a>
-  </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="benny-bricks-logo.webp" alt="Benny Bricks logo">
+        <span>
+          <strong>BENNY BRICKS</strong>
+          <small>LEGO Marvel database</small>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="database.html" class="nav-active">Database</a>
+        <a href="minifiguremystery.html">Play now</a>
+      </nav>
+    </div>
+  </header>
 
   <main>
-    <h1>BENNY BRICKS DATABASE</h1>
-    <p class="intro">
-      Explore the LEGO Marvel minifigure and set catalogues.
-      Search, browse and discover the LEGO Marvel collection.
-    </p>
 
-    <section>
-      <h2>Minifigures</h2>
-      <p id="figure-count" class="count">Loading minifigures...</p>
+    <section class="database-hero">
+      <div class="hero-content">
+        <span class="kicker">The Benny Bricks archive</span>
+
+        <h1>LEGO MARVEL<br><span>DATABASE</span></h1>
+
+        <p>
+          Explore the LEGO Marvel collection. Discover minifigures,
+          compare sets and browse the history of LEGO Marvel.
+        </p>
+
+        <div class="catalogue-stats">
+          <div class="stat">
+            <strong id="hero-figure-count">590</strong>
+            <span>Minifigures</span>
+          </div>
+
+          <div class="stat">
+            <strong id="hero-set-count">374</strong>
+            <span>Sets</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Database categories">
+      <button
+        class="tab active"
+        id="figures-tab"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="figures-panel"
+        data-tab="figures"
+      >
+        <span class="tab-icon">🦸</span>
+        <span class="tab-copy">
+          <strong>Minifigures</strong>
+          <small>Browse the character catalogue</small>
+        </span>
+      </button>
+
+      <button
+        class="tab"
+        id="sets-tab"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="sets-panel"
+        data-tab="sets"
+      >
+        <span class="tab-icon">🧱</span>
+        <span class="tab-copy">
+          <strong>LEGO Sets</strong>
+          <small>Explore the set catalogue</small>
+        </span>
+      </button>
+    </div>
+
+    <section
+      class="catalogue-panel"
+      id="figures-panel"
+      role="tabpanel"
+      aria-labelledby="figures-tab"
+    >
+      <div class="catalogue-heading">
+        <div>
+          <h2>Minifigure Catalogue</h2>
+          <p>Explore characters from across LEGO Marvel.</p>
+        </div>
+      </div>
+
+      <p id="figure-count" class="result-count">Loading minifigures...</p>
 
       <div class="filters">
         <input
           id="figure-search"
           type="search"
-          placeholder="Search minifigures..."
+          placeholder="Search characters..."
           aria-label="Search minifigures"
         >
 
@@ -251,19 +698,33 @@
         </select>
       </div>
 
-      <div id="figure-grid" class="grid"></div>
+      <div id="figure-grid" class="grid">
+        <p class="loading">Loading minifigures...</p>
+      </div>
     </section>
 
-    <section>
-      <h2>LEGO Marvel Sets</h2>
-      <p id="set-count" class="count">Loading sets...</p>
+    <section
+      class="catalogue-panel"
+      id="sets-panel"
+      role="tabpanel"
+      aria-labelledby="sets-tab"
+      hidden
+    >
+      <div class="catalogue-heading">
+        <div>
+          <h2>LEGO Set Catalogue</h2>
+          <p>Browse LEGO Marvel sets by name, number and release year.</p>
+        </div>
+      </div>
+
+      <p id="set-count" class="result-count">Loading sets...</p>
 
       <div class="filters">
         <input
           id="set-search"
           type="search"
-          placeholder="Search LEGO Marvel sets..."
-          aria-label="Search LEGO Marvel sets"
+          placeholder="Search LEGO sets..."
+          aria-label="Search LEGO sets"
         >
 
         <select id="set-year" aria-label="Filter by release year">
@@ -271,13 +732,50 @@
         </select>
       </div>
 
-      <div id="set-grid" class="grid"></div>
+      <div id="set-grid" class="grid">
+        <p class="loading">Loading sets...</p>
+      </div>
     </section>
+
   </main>
+
+  <footer>
+    Benny Bricks is an independent LEGO Marvel fan project.
+    Not affiliated with or endorsed by LEGO or Marvel.
+  </footer>
 
   <script>
     let allFigures = [];
     let allSets = [];
+
+    /* TAB SWITCHING */
+
+    function switchTab(tabName) {
+      const figuresTab = document.getElementById("figures-tab");
+      const setsTab = document.getElementById("sets-tab");
+
+      const figuresPanel = document.getElementById("figures-panel");
+      const setsPanel = document.getElementById("sets-panel");
+
+      const showFigures = tabName === "figures";
+
+      figuresTab.classList.toggle("active", showFigures);
+      setsTab.classList.toggle("active", !showFigures);
+
+      figuresTab.setAttribute("aria-selected", String(showFigures));
+      setsTab.setAttribute("aria-selected", String(!showFigures));
+
+      figuresPanel.hidden = !showFigures;
+      setsPanel.hidden = showFigures;
+    }
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        switchTab(tab.dataset.tab);
+      });
+    });
+
+    /* HTML SAFETY */
 
     function escapeHTML(value) {
       return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -299,12 +797,18 @@
       return "";
     }
 
+    /* FILTERS */
+
     function populateFilter(id, values) {
       const select = document.getElementById(id);
 
       const sorted = [...new Set(
         values
-          .filter(value => value !== null && value !== undefined && value !== "")
+          .filter(value =>
+            value !== null &&
+            value !== undefined &&
+            value !== ""
+          )
           .map(String)
       )].sort((a, b) =>
         a.localeCompare(b, undefined, { numeric: true })
@@ -345,6 +849,8 @@
       );
     }
 
+    /* MINIFIGURES */
+
     function displayFigures() {
       const search = document
         .getElementById("figure-search")
@@ -382,24 +888,25 @@
       });
 
       document.getElementById("figure-count").textContent =
-        `Showing ${filtered.length} of ${allFigures.length} minifigures`;
+        `SHOWING ${filtered.length} OF ${allFigures.length} MINIFIGURES`;
 
       document.getElementById("figure-grid").innerHTML =
         filtered.map(fig => `
           <article class="item">
-            <img
-              src="${safeImage(fig.image)}"
-              alt="${escapeHTML(fig.name)}"
-              loading="lazy"
-              onerror="this.style.visibility='hidden'"
-            >
+            <div class="item-image">
+              <img
+                src="${safeImage(fig.image)}"
+                alt="${escapeHTML(fig.name)}"
+                loading="lazy"
+                onerror="this.style.visibility='hidden'"
+              >
+            </div>
 
             <h3>${escapeHTML(fig.name)}</h3>
 
             <p>${escapeHTML(fig.year)} · ${escapeHTML(fig.universe)}</p>
             <p>${escapeHTML(fig.role)}</p>
-            <p>Team(s): ${escapeHTML((fig.teams || []).join(", ") || "None listed")}</p>
-            <p>Legs: ${escapeHTML(fig.legs)}</p>
+            <p>${escapeHTML((fig.teams || []).join(", ") || "No team listed")}</p>
             <p>Appears in ${escapeHTML(fig.sets)} set(s)</p>
 
             <small>ID: ${escapeHTML(fig.id)}</small>
@@ -408,6 +915,8 @@
           <p class="empty">No minifigures found. Try changing your search or filters.</p>
         `;
     }
+
+    /* SETS */
 
     function displaySets() {
       const search = document
@@ -424,8 +933,7 @@
           set.setNumber,
           set.releaseYear,
           set.pieceCount,
-          set.numberOfFiguresIncluded,
-          set.catalogueStatus
+          set.numberOfFiguresIncluded
         ].join(" ").toLowerCase();
 
         return searchable.includes(search)
@@ -433,17 +941,19 @@
       });
 
       document.getElementById("set-count").textContent =
-        `Showing ${filtered.length} of ${allSets.length} sets`;
+        `SHOWING ${filtered.length} OF ${allSets.length} SETS`;
 
       document.getElementById("set-grid").innerHTML =
         filtered.map(set => `
           <article class="item">
-            <img
-              src="${safeImage(set.imageUrl)}"
-              alt="${escapeHTML(set.setName)}"
-              loading="lazy"
-              onerror="this.style.visibility='hidden'"
-            >
+            <div class="item-image">
+              <img
+                src="${safeImage(set.imageUrl)}"
+                alt="${escapeHTML(set.setName)}"
+                loading="lazy"
+                onerror="this.style.visibility='hidden'"
+              >
+            </div>
 
             <h3>${escapeHTML(set.setName)}</h3>
 
@@ -456,6 +966,8 @@
           <p class="empty">No sets found. Try changing your search or filters.</p>
         `;
     }
+
+    /* EVENT LISTENERS */
 
     function connectFilters() {
       [
@@ -483,6 +995,8 @@
       });
     }
 
+    /* LOAD CATALOGUES */
+
     async function loadDatabase() {
       try {
         const [figureResponse, setResponse] = await Promise.all([
@@ -491,18 +1005,24 @@
         ]);
 
         if (!figureResponse.ok || !setResponse.ok) {
-          throw new Error("Could not load the catalogue files.");
+          throw new Error("Could not load catalogue files.");
         }
 
         const figures = await figureResponse.json();
         const sets = await setResponse.json();
 
         if (!Array.isArray(figures) || !Array.isArray(sets)) {
-          throw new Error("Catalogue data is not in the expected format.");
+          throw new Error("Invalid catalogue data.");
         }
 
         allFigures = figures;
         allSets = sets;
+
+        document.getElementById("hero-figure-count").textContent =
+          allFigures.length;
+
+        document.getElementById("hero-set-count").textContent =
+          allSets.length;
 
         setupFilters();
         connectFilters();
@@ -511,7 +1031,7 @@
         displaySets();
 
       } catch (error) {
-        console.error("Database loading error:", error);
+        console.error("Database error:", error);
 
         document.getElementById("figure-count").textContent =
           "Could not load minifigures.";
@@ -520,10 +1040,10 @@
           "Could not load sets.";
 
         document.getElementById("figure-grid").innerHTML =
-          '<p class="empty">There was a problem loading the minifigure catalogue.</p>';
+          '<p class="empty">Could not load the minifigure catalogue.</p>';
 
         document.getElementById("set-grid").innerHTML =
-          '<p class="empty">There was a problem loading the set catalogue.</p>';
+          '<p class="empty">Could not load the set catalogue.</p>';
       }
     }
 
