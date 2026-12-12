@@ -338,14 +338,426 @@ async function loadDatabase() {
 [
   "figure-search", "figure-universe", "figure-role",
   "figure-year", "figure-team"
-].forEach(id => {
-  document.getElementById(id).addEventListener("input", displayFigures);
-});
 
-["set-search", "set-year"].forEach(id => {
-  document.getElementById(id).addEventListener("input", displaySets);
-});
-loadDatabase();
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benny Bricks Database</title>
+
+  <style>
+    :root {
+      --bg: #10131b;
+      --bg2: #171d29;
+      --panel: #202938;
+      --panel2: #293548;
+      --red: #e62429;
+      --red2: #ff4147;
+      --blue: #1787df;
+      --white: #f8f8fb;
+      --muted: #b7c0ce;
+      --line: #05070b;
+      --shadow: #05070bbf;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px;
+      background:
+        radial-gradient(ellipse at top, #202b40 0%, transparent 55%),
+        var(--bg);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    nav a:hover {
+      color: var(--red2);
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      text-transform: uppercase;
+      border-left: 6px solid var(--red);
+      padding-left: 15px;
+    }
+
+    h2 {
+      margin-top: 45px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--blue);
+      text-transform: uppercase;
+    }
+
+    h3 {
+      margin: 12px 0;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    input, select {
+      padding: 13px 15px;
+      margin: 8px 5px 8px 0;
+      border-radius: 6px;
+      border: 1px solid #46546a;
+      background: var(--panel);
+      color: var(--white);
+      font-size: 15px;
+      max-width: 100%;
+    }
+
+    input {
+      width: min(100%, 420px);
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--blue);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .item {
+      background: linear-gradient(145deg, var(--panel2), var(--panel));
+      padding: 15px;
+      border: 1px solid #35445a;
+      border-bottom: 4px solid var(--red);
+      border-radius: 9px;
+      text-align: center;
+      box-shadow: 0 5px 14px var(--shadow);
+      transition: transform 0.2s, border-color 0.2s;
+      overflow-wrap: anywhere;
+    }
+
+    .item:hover {
+      transform: translateY(-4px);
+      border-bottom-color: var(--blue);
+    }
+
+    .item img {
+      width: 100%;
+      height: 145px;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+
+    .item p {
+      font-size: 13px;
+      margin: 6px 0;
+    }
+
+    .item small {
+      color: var(--muted);
+    }
+
+    #figure-count, #set-count {
+      color: var(--red2);
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 18px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .item {
+        padding: 10px;
+      }
+
+      .item img {
+        height: 115px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="database.html">Database</a>
+  </nav>
+
+  <h1>BENNY BRICKS DATABASE</h1>
+  <p>Explore the LEGO Marvel minifigure and set catalogues.</p>
+
+  <h2>Minifigures</h2>
+  <p id="figure-count">Loading figures...</p>
+
+  <input id="figure-search" placeholder="Search minifigures...">
+
+  <select id="figure-universe">
+    <option value="">All universes</option>
+  </select>
+
+  <select id="figure-role">
+    <option value="">All roles</option>
+  </select>
+
+  <select id="figure-year">
+    <option value="">All years</option>
+  </select>
+
+  <select id="figure-team">
+    <option value="">All teams</option>
+  </select>
+
+  <div id="figure-grid" class="grid"></div>
+
+  <h2>LEGO Marvel Sets</h2>
+  <p id="set-count">Loading sets...</p>
+
+  <input id="set-search" placeholder="Search sets...">
+
+  <select id="set-year">
+    <option value="">All release years</option>
+  </select>
+
+  <div id="set-grid" class="grid"></div>
+
+  <script>
+    let allFigures = [];
+    let allSets = [];
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function populateFilter(id, values) {
+      const select = document.getElementById(id);
+
+      const sorted = [...new Set(values.filter(Boolean))]
+        .sort((a, b) =>
+          String(a).localeCompare(String(b), undefined, {
+            numeric: true
+          })
+        );
+
+      sorted.forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        select.appendChild(option);
+      });
+    }
+
+    function setupFilters() {
+      populateFilter(
+        "figure-universe",
+        allFigures.map(f => f.universe)
+      );
+
+      populateFilter(
+        "figure-role",
+        allFigures.map(f => f.role)
+      );
+
+      populateFilter(
+        "figure-year",
+        allFigures.map(f => f.year)
+      );
+
+      populateFilter(
+        "figure-team",
+        allFigures.flatMap(f => f.teams || [])
+      );
+
+      populateFilter(
+        "set-year",
+        allSets.map(s => s.releaseYear)
+      );
+    }
+
+    function displayFigures() {
+      const search = document
+        .getElementById("figure-search")
+        .value.toLowerCase();
+
+      const universe =
+        document.getElementById("figure-universe").value;
+
+      const role =
+        document.getElementById("figure-role").value;
+
+      const year =
+        document.getElementById("figure-year").value;
+
+      const team =
+        document.getElementById("figure-team").value;
+
+      const filtered = allFigures.filter(fig => {
+        const searchable = [
+          fig.name,
+          fig.id,
+          fig.year,
+          fig.universe,
+          fig.role,
+          ...(fig.teams || [])
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(search)
+          && (!universe || fig.universe === universe)
+          && (!role || fig.role === role)
+          && (!year || String(fig.year) === year)
+          && (!team || (fig.teams || []).includes(team));
+      });
+
+      document.getElementById("figure-count").textContent =
+        `Showing ${filtered.length} of ${allFigures.length} minifigures`;
+
+      document.getElementById("figure-grid").innerHTML =
+        filtered.map(fig => `
+          <article class="item">
+            <img
+              src="${escapeHTML(fig.image)}"
+              alt="${escapeHTML(fig.name)}"
+              loading="lazy"
+            >
+            <h3>${escapeHTML(fig.name)}</h3>
+            <p>${escapeHTML(fig.year)} · ${escapeHTML(fig.universe)}</p>
+            <p>${escapeHTML(fig.role)}</p>
+            <p>Teams: ${escapeHTML((fig.teams || []).join(", ") || "None listed")}</p>
+            <p>Appears in ${escapeHTML(fig.sets)} set(s)</p>
+            <small>ID: ${escapeHTML(fig.id)}</small>
+          </article>
+        `).join("") || "<p>No minifigures found.</p>";
+    }
+
+    function displaySets() {
+      const search = document
+        .getElementById("set-search")
+        .value.toLowerCase();
+
+      const year =
+        document.getElementById("set-year").value;
+
+      const filtered = allSets.filter(set => {
+        const searchable = [
+          set.setName,
+          set.setNumber,
+          set.releaseYear,
+          set.pieceCount
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(search)
+          && (!year || String(set.releaseYear) === year);
+      });
+
+      document.getElementById("set-count").textContent =
+        `Showing ${filtered.length} of ${allSets.length} sets`;
+
+      document.getElementById("set-grid").innerHTML =
+        filtered.map(set => `
+          <article class="item">
+            <img
+              src="${escapeHTML(set.imageUrl)}"
+              alt="${escapeHTML(set.setName)}"
+              loading="lazy"
+            >
+            <h3>${escapeHTML(set.setName)}</h3>
+            <p>Set ${escapeHTML(set.setNumber)}</p>
+            <p>Released: ${escapeHTML(set.releaseYear)}</p>
+            <p>${escapeHTML(set.pieceCount)} pieces</p>
+            <p>${escapeHTML(set.numberOfFiguresIncluded)} minifigure(s)</p>
+          </article>
+        `).join("") || "<p>No sets found.</p>";
+    }
+
+    async function loadDatabase() {
+      try {
+        const [figureResponse, setResponse] = await Promise.all([
+          fetch("figures.json"),
+          fetch("sets.json")
+        ]);
+
+        if (!figureResponse.ok || !setResponse.ok) {
+          throw new Error("Could not load catalogue files.");
+        }
+
+        allFigures = await figureResponse.json();
+        allSets = await setResponse.json();
+
+        setupFilters();
+        displayFigures();
+        displaySets();
+
+      } catch (error) {
+        console.error(error);
+
+        document.getElementById("figure-count").textContent =
+          "Could not load minifigures.";
+
+        document.getElementById("set-count").textContent =
+          "Could not load sets.";
+      }
+    }
+
+    [
+      "figure-search",
+      "figure-universe",
+      "figure-role",
+      "figure-year",
+      "figure-team"
+    ].forEach(id => {
+      const element = document.getElementById(id);
+      element.addEventListener(
+        element.tagName === "SELECT" ? "change" : "input",
+        displayFigures
+      );
+    });
+
+    ["set-search", "set-year"].forEach(id => {
+      const element = document.getElementById(id);
+      element.addEventListener(
+        element.tagName === "SELECT" ? "change" : "input",
+        displaySets
+      );
+    });
+
+    loadDatabase();
+  </script>
+
+</body>
+</html>
+
       </script>
 </body>
 </html>
