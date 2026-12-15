@@ -1416,6 +1416,113 @@ function renderCollection() {
   updateCollectionStats();
 }
 
+// GOOGLE SIGN-IN
+document.getElementById("collection-sign-in").addEventListener("click", async () => {
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (error) {
+    console.error("Google sign-in failed:", error);
+    updateCollectionStatus("Sign-in failed. Please try again.");
+  }
+});
+
+document.getElementById("collection-sign-out").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    console.error("Sign-out failed:", error);
+    updateCollectionStatus("Could not sign out. Please try again.");
+  }
+});
+
+// LOAD THE USER'S CLOUD COLLECTION
+onAuthStateChanged(auth, async user => {
+  collectionUser = user;
+  collectionReady = false;
+
+  if (!user) {
+    ownedFigureIds = new Set();
+    ownedSetNumbers = new Set();
+
+    document.getElementById("collection-sign-in").hidden = false;
+    document.getElementById("collection-sign-out").hidden = true;
+
+    updateCollectionStatus("Sign in to sync your collection.");
+    renderCollection();
+    return;
+  }
+
+  document.getElementById("collection-sign-in").hidden = true;
+  document.getElementById("collection-sign-out").hidden = false;
+
+  updateCollectionStatus("Loading your collection...");
+
+  try {
+    const ref = doc(db, "users", user.uid, "collections", "lego-marvel");
+    const snapshot = await getDoc(ref);
+    const data = snapshot.exists() ? snapshot.data() : {};
+
+    ownedFigureIds = new Set(
+      (data.ownedFigures || []).map(String)
+    );
+
+    ownedSetNumbers = new Set(
+      (data.ownedSets || []).map(String)
+    );
+
+    collectionReady = true;
+    updateCollectionStatus("Signed in as " + user.email + ". Changes will sync automatically.");
+    renderCollection();
+  } catch (error) {
+    console.error("Could not load collection:", error);
+    updateCollectionStatus("Could not load your cloud collection.");
+  }
+});
+
+// COLLECTION FILTERS
+[
+  "collection-search",
+  "collection-type",
+  "collection-sort",
+  "collection-filter"
+].forEach(id => {
+  document.getElementById(id).addEventListener(
+    id === "collection-search" ? "input" : "change",
+    renderCollection
+  );
+});
+
+// OWNERSHIP BUTTONS
+document.getElementById("collection-grid").addEventListener("click", event => {
+  const button = event.target.closest(".collection-toggle");
+  if (!button) return;
+
+  if (!collectionUser || !collectionReady) {
+    updateCollectionStatus("Sign in before changing your collection.");
+    return;
+  }
+
+  const id = String(button.dataset.itemId);
+  const isFigure = button.dataset.itemType === "figures";
+  const owned = isFigure ? ownedFigureIds : ownedSetNumbers;
+
+  if (owned.has(id)) {
+    owned.delete(id);
+  } else {
+    owned.add(id);
+  }
+
+  renderCollection();
+  saveCollection();
+});
+
+// DATABASE TABS
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    switchTab(tab.dataset.tab);
+  });
+});
+
     /* LOAD CATALOGUES */
 
     async function loadDatabase() {
@@ -1459,7 +1566,7 @@ buildConnectionIndexes();
 
         displayFigures();
         displaySets();
-
+        renderCollection();
       } catch (error) {
         console.error("Database error:", error);
 
