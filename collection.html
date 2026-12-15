@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131b">
+<title>My Collection | Benny Bricks</title>
+<style>
+:root {
+  --bg:#10131b;
+  --panel:#202938;
+  --panel2:#293548;
+  --red:#e62429;
+  --blue:#1787df;
+  --white:#f8f8fb;
+  --muted:#b7c0ce;
+  --line:#35445a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font:15px/1.5 system-ui,Arial,sans-serif;
+}
+a{color:inherit}
+header{
+  position:sticky;top:0;z-index:5;
+  background:#0d1119ed;border-bottom:3px solid var(--red);
+}
+.header-inner{
+  max-width:1200px;margin:auto;padding:12px 22px;
+  display:flex;justify-content:space-between;align-items:center;gap:15px;
+}
+.brand{text-decoration:none;font-weight:1000;font-size:19px}
+nav{display:flex;gap:12px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:12px;font-weight:900}
+nav a:hover{color:#9fcfff}
+main{max-width:1200px;margin:auto;padding:35px 22px 60px}
+.hero{
+  padding:35px;background:linear-gradient(115deg,#172b43,#361b27);
+  border:2px solid #05070b;border-radius:8px;
+  box-shadow:6px 6px 0 var(--red);
+}
+.kicker{color:#9fcfff;font-size:11px;font-weight:900;letter-spacing:.14em}
+h1{font-size:clamp(34px,6vw,58px);line-height:1;margin:12px 0}
+.hero p{color:#dce4ef;max-width:650px}
+.account{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;margin:25px 0;
+  padding:16px;background:var(--panel);border:1px solid var(--line);
+  border-radius:8px;
+}
+button,input,select{font:inherit}
+button{
+  border:0;border-radius:5px;padding:11px 16px;
+  font-weight:900;cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:var(--red);color:white}
+.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}
+.google{background:white;color:#202124}
+.stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;margin:22px 0;
+}
+.stat{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:7px}
+.stat strong{display:block;font-size:25px}
+.stat span{font-size:11px;color:var(--muted);font-weight:900}
+.progress-track{height:9px;background:#0b1019;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress-fill{height:100%;width:0;background:var(--blue);transition:width .2s}
+.tabs{display:flex;gap:10px;margin:30px 0 16px}
+.tab.active{background:var(--red);color:white}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar input,.toolbar select{
+  background:var(--panel);color:white;border:1px solid var(--line);
+  border-radius:5px;padding:11px;min-width:180px;
+}
+#item-count{color:var(--muted);font-size:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.item{
+  min-width:0;background:var(--panel);border:1px solid var(--line);
+  border-radius:7px;padding:10px;display:flex;flex-direction:column;
+}
+.item.owned{border-color:#238a61}
+.item img{
+  width:100%;height:125px;object-fit:contain;
+  background:#141c29;border-radius:4px;margin-bottom:9px;
+}
+.item-name{font-size:12px;font-weight:900;line-height:1.35;flex:1}
+.item-meta{font-size:10px;color:var(--muted);margin:5px 0 10px}
+.item button{font-size:10px;padding:9px 5px}
+.item.owned button{background:#176b4c;color:white}
+#load-more{display:block;margin:24px auto}
+#login-message{text-align:center;padding:40px 15px;color:var(--muted)}
+#collection-content[hidden],#login-message[hidden]{display:none}
+#sync-status{font-size:12px;color:var(--muted)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding:24px}
+  .header-inner{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">BENNY BRICKS</a>
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="database.html">DATABASE</a>
+      <a href="collection.html">MY COLLECTION</a>
+      <a href="minifiguremystery.html">PLAY NOW</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="kicker">YOUR LEGO MARVEL COLLECTION</span>
+    <h1>MY COLLECTION</h1>
+    <p>Keep track of the LEGO Marvel minifigures and sets you own. Your collection syncs with your Google account.</p>
+  </section>
+
+  <section class="account">
+    <div>
+      <strong id="account-status">Sign in to access your collection.</strong>
+      <div id="sync-status">Cloud sync is not connected.</div>
+    </div>
+    <div>
+      <button class="google" id="sign-in">SIGN IN WITH GOOGLE</button>
+      <button class="secondary" id="sign-out" hidden>SIGN OUT</button>
+    </div>
+  </section>
+
+  <section id="login-message">
+    <h2>Your collection starts here.</h2>
+    <p>Sign in with Google to track your owned sets and minifigures across devices.</p>
+  </section>
+
+  <section id="collection-content" hidden>
+    <div class="stats">
+      <div class="stat">
+        <strong id="figure-owned">0 / 590</strong>
+        <span>MINIFIGURES OWNED</span>
+        <div class="progress-track"><div class="progress-fill" id="figure-progress"></div></div>
+      </div>
+      <div class="stat">
+        <strong id="set-owned">0 / 272</strong>
+        <span>SETS OWNED</span>
+        <div class="progress-track"><div class="progress-fill" id="set-progress"></div></div>
+      </div>
+      <div class="stat">
+        <strong id="total-owned">0</strong>
+        <span>TOTAL ITEMS OWNED</span>
+      </div>
+      <div class="stat">
+        <strong id="completion">0%</strong>
+        <span>OVERALL COMPLETION</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="figures-tab">MINIFIGURES</button>
+      <button class="tab secondary" id="sets-tab">SETS</button>
+    </div>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search collection...">
+      <select id="ownership-filter">
+        <option value="all">All items</option>
+        <option value="owned">Owned</option>
+        <option value="missing">Not owned</option>
+      </select>
+      <select id="sort">
+        <option value="name">Sort: Name</option>
+        <option value="year">Sort: Release year</option>
+      </select>
+    </div>
+
+    <div id="item-count"></div>
+    <div class="grid" id="items"></div>
+    <button class="secondary" id="load-more" hidden>LOAD MORE</button>
+  </section>
+</main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,GoogleAuthProvider,signInWithPopup,signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {
+  getFirestore,doc,getDoc,setDoc
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCeaL2GGFnIpx9nBt1SpJfumPBgSdnXJzo",
+  authDomain: "benny-bricks-marvel-mystery.firebaseapp.com",
+  projectId: "benny-bricks-marvel-mystery",
+  storageBucket: "benny-bricks-marvel-mystery.firebasestorage.app",
+  messagingSenderId: "884248626726",
+  appId: "1:884248626726:web:10e2f65c62001c40d688e7"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const provider=new GoogleAuthProvider();
+const $=id=>document.getElementById(id);
+
+let figures=[];
+let sets=[];
+let user=null;
+let cloudReady=false;
+let activeTab="figures";
+let visibleLimit=50;
+let ownedFigures=new Set();
+let ownedSets=new Set();
+let saveQueue=Promise.resolve();
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function getActiveItems(){
+  return activeTab==="figures"?figures:sets;
+}
+
+function getOwnedSet(){
+  return activeTab==="figures"?ownedFigures:ownedSets;
+}
+
+function updateStats(){
+  const figureCount=ownedFigures.size;
+  const setCount=ownedSets.size;
+  const figureTotal=figures.length;
+  const setTotal=sets.length;
+  const total=figureCount+setCount;
+  const all=figureTotal+setTotal;
+
+  $("figure-owned").textContent=`${figureCount} / ${figureTotal}`;
+  $("set-owned").textContent=`${setCount} / ${setTotal}`;
+  $("total-owned").textContent=total;
+  $("completion").textContent=all?`${Math.round(total/all*100)}%`:"0%";
+
+  $("figure-progress").style.width=
+    `${figureTotal?figureCount/figureTotal*100:0}%`;
+  $("set-progress").style.width=
+    `${setTotal?setCount/setTotal*100:0}%`;
+}
+
+function updateCloudStatus(text){
+  $("sync-status").textContent=text;
+}
+
+function saveCollection(){
+  if(!user||!cloudReady)return;
+
+  updateCloudStatus("Saving to your account…");
+
+  const snapshot={
+    ownedFigures:[...ownedFigures],
+    ownedSets:[...ownedSets],
+    updatedAt:Date.now()
+  };
+
+  const ref=doc(db,"users",user.uid,"collections","lego-marvel");
+
+  saveQueue=saveQueue
+    .then(()=>setDoc(ref,snapshot))
+    .then(()=>updateCloudStatus("All changes synced to your account."))
+    .catch(error=>{
+      console.error("Collection save failed:",error);
+      updateCloudStatus("Cloud save failed. Please try again.");
+    });
+}
+
+function toggleOwned(id){
+  const owned=getOwnedSet();
+  if(owned.has(id))owned.delete(id);
+  else owned.add(id);
+
+  updateStats();
+  renderItems();
+  saveCollection();
+}
+
+function renderItems(){
+  const items=getActiveItems();
+  const owned=getOwnedSet();
+  const search=$("search").value.trim().toLowerCase();
+  const filter=$("ownership-filter").value;
+  const sort=$("sort").value;
+
+  let filtered=items.filter(item=>{
+    const id=activeTab==="figures"?item.id:item.setNumber;
+    const name=activeTab==="figures"?item.name:item.setName;
+    const isOwned=owned.has(id);
+    const searchable=activeTab==="figures"
+      ?[item.name,item.id,item.year,item.universe,item.role,...(item.teams||[])].join(" ")
+      :[item.setName,item.setNumber,item.releaseYear].join(" ");
+
+    return searchable.toLowerCase().includes(search)
+      &&(filter==="all"||(filter==="owned"&&isOwned)||(filter==="missing"&&!isOwned));
+  });
+
+  filtered.sort((a,b)=>{
+    if(sort==="year"){
+      const yearA=Number(activeTab==="figures"?a.year:a.releaseYear)||0;
+      const yearB=Number(activeTab==="figures"?b.year:b.releaseYear)||0;
+      return yearA-yearB;
+    }
+    const nameA=activeTab==="figures"?a.name:a.setName;
+    const nameB=activeTab==="figures"?b.name:b.setName;
+    return nameA.localeCompare(nameB);
+  });
+
+  $("item-count").textContent=`Showing ${Math.min(visibleLimit,filtered.length)} of ${filtered.length} items`;
+
+  $("items").innerHTML=filtered.slice(0,visibleLimit).map(item=>{
+    const id=activeTab==="figures"?item.id:item.setNumber;
+    const name=activeTab==="figures"?item.name:item.setName;
+    const year=activeTab==="figures"?item.year:item.releaseYear;
+    const image=activeTab==="figures"?item.image:item.imageUrl;
+    const isOwned=owned.has(id);
+
+    return `
+      <article class="item ${isOwned?"owned":""}">
+        <img src="${escapeHTML(image)}" alt="${escapeHTML(name)}" loading="lazy">
+        <div class="item-name">${escapeHTML(name)}</div>
+        <div class="item-meta">${escapeHTML(year)} · ${activeTab==="figures"?"Minifigure":"Set"}</div>
+        <button class="${isOwned?"":"secondary"}" data-item-id="${escapeHTML(id)}">
+          ${isOwned?"✓ OWNED":"+ MARK AS OWNED"}
+        </button>
+      </article>
+    `;
+  }).join("")||"<p>No matching items found.</p>";
+
+  $("load-more").hidden=visibleLimit>=filtered.length;
+}
+
+function switchTab(tab){
+  activeTab=tab;
+  visibleLimit=50;
+  $("figures-tab").className=tab==="figures"?"tab active":"tab secondary";
+  $("sets-tab").className=tab==="sets"?"tab active":"tab secondary";
+  renderItems();
+}
+
+$("items").addEventListener("click",event=>{
+  const button=event.target.closest("button[data-item-id]");
+  if(!button)return;
+  toggleOwned(button.dataset.itemId);
+});
+
+$("figures-tab").addEventListener("click",()=>switchTab("figures"));
+$("sets-tab").addEventListener("click",()=>switchTab("sets"));
+
+$("search").addEventListener("input",()=>{
+  visibleLimit=50;
+  renderItems();
+});
+$("ownership-filter").addEventListener("change",()=>{
+  visibleLimit=50;
+  renderItems();
+});
+$("sort").addEventListener("change",renderItems);
+
+$("load-more").addEventListener("click",()=>{
+  visibleLimit+=50;
+  renderItems();
+});
+
+$("sign-in").addEventListener("click",async()=>{
+  try{
+    await signInWithPopup(auth,provider);
+  }catch(error){
+    console.error(error);
+    $("account-status").textContent="Sign-in failed. Please try again.";
+  }
+});
+
+$("sign-out").addEventListener("click",async()=>{
+  try{
+    await signOut(auth);
+  }catch(error){
+    console.error(error);
+  }
+});
+
+async function loadCatalogues(){
+  const [figureResponse,setResponse]=await Promise.all([
+    fetch("./figures.json"),
+    fetch("./sets.json")
+  ]);
+
+  if(!figureResponse.ok||!setResponse.ok){
+    throw new Error("Could not load the collection catalogues.");
+  }
+
+  const [figureData,setData]=await Promise.all([
+    figureResponse.json(),
+    setResponse.json()
+  ]);
+
+  if(!Array.isArray(figureData)||!Array.isArray(setData)){
+    throw new Error("Invalid catalogue data.");
+  }
+
+  figures=figureData;
+  sets=setData;
+}
+
+onAuthStateChanged(auth,async signedInUser=>{
+  user=signedInUser;
+  cloudReady=false;
+
+  if(!user){
+    ownedFigures=new Set();
+    ownedSets=new Set();
+
+    $("sign-in").hidden=false;
+    $("sign-out").hidden=true;
+    $("collection-content").hidden=true;
+    $("login-message").hidden=false;
+    $("account-status").textContent="Sign in to access your collection.";
+    updateCloudStatus("Cloud sync is not connected.");
+    return;
+  }
+
+  $("sign-in").hidden=true;
+  $("sign-out").hidden=false;
+  $("account-status").textContent=`Signed in as ${user.displayName||"Google user"}`;
+  updateCloudStatus("Loading your collection…");
+
+  try{
+    await loadCatalogues();
+
+    const ref=doc(db,"users",user.uid,"collections","lego-marvel");
+    const snapshot=await getDoc(ref);
+    const data=snapshot.exists()?snapshot.data():{};
+
+    ownedFigures=new Set(
+      Array.isArray(data.ownedFigures)?data.ownedFigures:[]
+    );
+    ownedSets=new Set(
+      Array.isArray(data.ownedSets)?data.ownedSets:[]
+    );
+
+    cloudReady=true;
+    $("collection-content").hidden=false;
+    $("login-message").hidden=true;
+    $("account-status").textContent=`Signed in as ${user.displayName||"Google user"}`;
+    updateCloudStatus("Your collection is synced to your Google account.");
+
+    updateStats();
+    switchTab("figures");
+  }catch(error){
+    console.error("Collection loading failed:",error);
+    $("account-status").textContent="Could not load your collection.";
+    updateCloudStatus("Check your connection and refresh the page.");
+  }
+});
+</script>
+</body>
+</html>
