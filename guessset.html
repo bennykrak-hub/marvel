@@ -356,11 +356,21 @@ async function startFirebaseSync(){
       if(user){
         $('account-status').textContent=`Signed in as ${user.displayName||user.email}. Syncing progress…`;
         try{
-          const ref=docFn(db,'users',user.uid,'games','guessset'),snap=await getDocFn(ref);
-          if(snap.exists())progress=mergeProgress(progress,snap.data());
-          cloudReady=true;localSave();
-          $('account-status').textContent=`Signed in as ${user.displayName||user.email}. Progress sync is on.`;
-          $('sync-label').textContent='Cloud synced';
+          const ref = docFn(db, 'users', user.uid, 'games', 'guessset');
+const snap = await getDocFn(ref);
+
+if (snap.exists()) {
+  progress = mergeProgress(progress, snap.data());
+}
+
+await setDocFn(ref, JSON.parse(JSON.stringify(progress)), { merge: true });
+
+cloudReady = true;
+localSave();
+
+$('account-status').textContent =
+  `Signed in as ${user.displayName || user.email}. Progress sync is on.`;
+$('sync-label').textContent = 'Cloud synced';
           if(!progress.current||progress.current.date!==dateKey())await loadGame();
           else{renderGame();renderDashboard()}
         }catch(e){console.error(e);$('account-status').textContent='Signed in, but cloud sync could not load. Local progress is kept.';$('sync-label').textContent='Sync unavailable'}
