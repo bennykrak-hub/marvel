@@ -264,17 +264,6 @@
     "note": null
   },
   {
-    "setNumber": "L0002284-1",
-    "figureId": "fig-017886",
-    "minifigureName": "Anti-Venom, Neck Bracket",
-    "setName": "Anti-Venom",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76323-1",
     "figureId": "fig-016248",
     "minifigureName": "Ant-Man",
@@ -583,17 +572,6 @@
     "note": null
   },
   {
-    "setNumber": "242316-1",
-    "figureId": "fig-012417",
-    "minifigureName": "Black Panther",
-    "setName": "Black Panther with Jet",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76310-1",
     "figureId": "fig-015924",
     "minifigureName": "Black Panther",
@@ -621,28 +599,6 @@
     "minifigureName": "Black Panther",
     "setName": "Avengers: Endgame Final Battle",
     "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "L0002276-1",
-    "figureId": "fig-015924",
-    "minifigureName": "Black Panther",
-    "setName": "Black Panther with Hoverboard",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
-    "setNumber": "10791-1",
-    "figureId": "fig-013528",
-    "minifigureName": "Black Panther, Medium Legs",
-    "setName": "Team Spidey's Mobile Headquarters",
-    "setReleaseYear": 2023,
     "qtyOfFigInSet": 1,
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
@@ -781,17 +737,6 @@
     "note": null
   },
   {
-    "setNumber": "242505-1",
-    "figureId": "fig-014441",
-    "minifigureName": "Black Widow, Black Jumpsuit, Printed Legs (20877 Hair)",
-    "setName": "Black Widow",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76313-1",
     "figureId": "fig-015930",
     "minifigureName": "Black Widow, Black Jumpsuit, Printed Legs (85974 Hair)",
@@ -856,17 +801,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242109-1",
-    "figureId": "fig-008920",
-    "minifigureName": "Black Widow, Black Jumpsuit, Silver Highlights",
-    "setName": "Black Widow",
-    "setReleaseYear": 2021,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76196-1",
@@ -1155,28 +1089,6 @@
     "note": null
   },
   {
-    "setNumber": "242212-1",
-    "figureId": "fig-012603",
-    "minifigureName": "Captain America, Mask, Neck Bracket",
-    "setName": "Captain America",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
-    "setNumber": "242106-1",
-    "figureId": "fig-011587",
-    "minifigureName": "Captain America, Medium Nougat Hair, Red Hand, Beard",
-    "setName": "Captain America",
-    "setReleaseYear": 2021,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76291-1",
     "figureId": "fig-015391",
     "minifigureName": "Captain America, Neck Bracket",
@@ -1186,17 +1098,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242503-1",
-    "figureId": "fig-016521",
-    "minifigureName": "Captain America, Neck Bracket",
-    "setName": "Captain America",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76319-1",
@@ -1252,28 +1153,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242506-1",
-    "figureId": "fig-017049",
-    "minifigureName": "Captain America, Sam Wilson, Plain Legs",
-    "setName": "Captain America",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
-    "setNumber": "242506-2",
-    "figureId": "fig-017049",
-    "minifigureName": "Captain America, Sam Wilson, Plain Legs",
-    "setName": "Captain America [Captain America's Shield Tin]",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "TOYFAIR2012-1",
@@ -1518,17 +1397,6 @@
     "note": null
   },
   {
-    "setNumber": "242321-1",
-    "figureId": "fig-014388",
-    "minifigureName": "Captain Marvel, Mid-length Tan Hair",
-    "setName": "Captain Marvel",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76232-1",
     "figureId": "fig-014388",
     "minifigureName": "Captain Marvel, Mid-length Tan Hair",
@@ -1538,17 +1406,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242003-1",
-    "figureId": "fig-009397",
-    "minifigureName": "Captain Marvel, Red Helmet with Mohawk",
-    "setName": "Captain Marvel",
-    "setReleaseYear": 2020,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76153-1",
@@ -1681,17 +1538,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242216-1",
-    "figureId": "fig-010832",
-    "minifigureName": "Carnage with Short Tentacles",
-    "setName": "Carnage",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76126-1",
@@ -2024,17 +1870,6 @@
     "note": null
   },
   {
-    "setNumber": "242317-1",
-    "figureId": "fig-012090",
-    "minifigureName": "Doctor Strange, Plastic Cape, High Medallion",
-    "setName": "Doctor Strange",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "30652-1",
     "figureId": "fig-012090",
     "minifigureName": "Doctor Strange, Plastic Cape, High Medallion",
@@ -2066,17 +1901,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "L0002280-1",
-    "figureId": "fig-018298",
-    "minifigureName": "Doctor Strange, Plastic Cape, High Medallion, Plain Hair",
-    "setName": "Doctor Strange",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76108-1",
@@ -2255,39 +2079,6 @@
     "note": null
   },
   {
-    "setNumber": "682401-1",
-    "figureId": "fig-014706",
-    "minifigureName": "Dr. Octopus / Doc Ock, Dark Green Outfit, Robot Arms",
-    "setName": "Dr. Octopus",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
-    "setNumber": "10783-1",
-    "figureId": "fig-012106",
-    "minifigureName": "Dr. Octopus / Doc Ock, Female, Flat Silver Arms",
-    "setName": "Spider-Man at Doc Ock's Lab",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10789-1",
-    "figureId": "fig-013579",
-    "minifigureName": "Dr. Octopus / Doc Ock, Female, Light Bluish Gray Arms",
-    "setName": "Spider-Man's Car and Doc Ock",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "76321-1",
     "figureId": "fig-016619",
     "minifigureName": "Dr. Octopus / Doc Ock Four-pointed Tentancles",
@@ -2326,17 +2117,6 @@
     "minifigureName": "Dr. Octopus / Doc Ock in Green Outfit with Small Back Arms",
     "setName": "Spider-Man: Doc Ock Diamond Heist",
     "setReleaseYear": 2019,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11207-1",
-    "figureId": "fig-017253",
-    "minifigureName": "Dr. Octopus / Doc Ock, Medium Legs",
-    "setName": "Spidey: Underwater Vehicles",
-    "setReleaseYear": 2026,
     "qtyOfFigInSet": 1,
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
@@ -2640,17 +2420,6 @@
     "note": null
   },
   {
-    "setNumber": "10790-1",
-    "figureId": "fig-013581",
-    "minifigureName": "Flint Marco / Sandman",
-    "setName": "Team Spidey at Green Goblin's Lighthouse",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "76261-1",
     "figureId": "fig-014217",
     "minifigureName": "Friendly Neighborhood Spider-Man",
@@ -2805,61 +2574,6 @@
     "note": null
   },
   {
-    "setNumber": "10783-1",
-    "figureId": "fig-012105",
-    "minifigureName": "Ghost-Spider / Spider-Gwen, Medium Legs",
-    "setName": "Spider-Man at Doc Ock's Lab",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10784-1",
-    "figureId": "fig-012105",
-    "minifigureName": "Ghost-Spider / Spider-Gwen, Medium Legs",
-    "setName": "Spider-Man Webquarters Hangout",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10790-1",
-    "figureId": "fig-013580",
-    "minifigureName": "Ghost-Spider / Spider-Gwen, Medium Legs, Bubble Helmet",
-    "setName": "Team Spidey at Green Goblin's Lighthouse",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11200-1",
-    "figureId": "fig-015911",
-    "minifigureName": "Ghost-Spider / Spider-Gwen, Medium Legs, Lime Spider Print",
-    "setName": "Spidey and Gobby's Raptor Battle at Tree House HQ",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10791-1",
-    "figureId": "fig-013527",
-    "minifigureName": "Ghost-Spider / Spider-Gwen, Medium Legs, White Spider Print",
-    "setName": "Team Spidey's Mobile Headquarters",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "76311-1",
     "figureId": "fig-015916",
     "minifigureName": "Ghost-Spider / Spider-Gwen, Open Front Hood, Magenta Hands",
@@ -2893,17 +2607,6 @@
     "note": null
   },
   {
-    "setNumber": "682405-1",
-    "figureId": "fig-010828",
-    "minifigureName": "Ghost-Spider / Spider-Gwen, Open Front Hood, White Hands",
-    "setName": "Ghost-Spider and Spider Robot",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76279-1",
     "figureId": "fig-010828",
     "minifigureName": "Ghost-Spider / Spider-Gwen, Open Front Hood, White Hands",
@@ -2926,17 +2629,6 @@
     "note": null
   },
   {
-    "setNumber": "682506-1",
-    "figureId": "fig-010828",
-    "minifigureName": "Ghost-Spider / Spider-Gwen, Open Front Hood, White Hands",
-    "setName": "Ghost-Spider",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76324-1",
     "figureId": "fig-010828",
     "minifigureName": "Ghost-Spider / Spider-Gwen, Open Front Hood, White Hands",
@@ -2946,17 +2638,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "5907762001465-1",
-    "figureId": "fig-010828",
-    "minifigureName": "Ghost-Spider / Spider-Gwen, Open Front Hood, White Hands",
-    "setName": "Marvel: Odkryj Spider-Moce",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 2,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Book (excluded from sets list)"
   },
   {
     "setNumber": "76338-1",
@@ -3124,50 +2805,6 @@
     "note": null
   },
   {
-    "setNumber": "10781-1",
-    "figureId": "fig-012100",
-    "minifigureName": "Green Goblin, Medium Legs",
-    "setName": "Spider-Man's Techno Trike",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10784-1",
-    "figureId": "fig-012100",
-    "minifigureName": "Green Goblin, Medium Legs",
-    "setName": "Spider-Man Webquarters Hangout",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10790-1",
-    "figureId": "fig-012100",
-    "minifigureName": "Green Goblin, Medium Legs",
-    "setName": "Team Spidey at Green Goblin's Lighthouse",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11208-1",
-    "figureId": "fig-017257",
-    "minifigureName": "Green Goblin, Medium Legs, Tricorn",
-    "setName": "Team Spidey Pirate Ship",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "76219-1",
     "figureId": "fig-012418",
     "minifigureName": "Green Goblin, Plain Legs",
@@ -3179,55 +2816,11 @@
     "note": null
   },
   {
-    "setNumber": "682304-1",
-    "figureId": "fig-012418",
-    "minifigureName": "Green Goblin, Plain Legs",
-    "setName": "Green Goblin",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76293-1",
     "figureId": "fig-012418",
     "minifigureName": "Green Goblin, Plain Legs",
     "setName": "Spider-Man Advent Calendar 2024",
     "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "682505-1",
-    "figureId": "fig-012418",
-    "minifigureName": "Green Goblin, Plain Legs",
-    "setName": "Green Goblin",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
-    "setNumber": "10793-1",
-    "figureId": "fig-014825",
-    "minifigureName": "Green Goblin, Short Legs",
-    "setName": "Spidey vs. Green Goblin",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "76064-1",
-    "figureId": "fig-005372",
-    "minifigureName": "Green Goblin with Short Legs",
-    "setName": "Mighty Micros: Spider-Man vs. Green Goblin",
-    "setReleaseYear": 2016,
     "qtyOfFigInSet": 1,
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
@@ -3256,17 +2849,6 @@
     "note": null
   },
   {
-    "setNumber": "242319-1",
-    "figureId": "fig-011393",
-    "minifigureName": "Groot, Teen",
-    "setName": "Groot",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76253-1",
     "figureId": "fig-013668",
     "minifigureName": "Groot, Teen with Shoulder Pads",
@@ -3283,50 +2865,6 @@
     "minifigureName": "Gwen Stacy",
     "setName": "Daily Bugle",
     "setReleaseYear": 2021,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10794-1",
-    "figureId": "fig-014827",
-    "minifigureName": "Gwen Stacy / Ghost-Spider, Short Legs",
-    "setName": "Team Spidey Web Spinner Headquarters",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10793-1",
-    "figureId": "fig-014822",
-    "minifigureName": "Gwen Stacy / Ghost-Spider, Short Legs, Bat Wings",
-    "setName": "Spidey vs. Green Goblin",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11207-1",
-    "figureId": "fig-017254",
-    "minifigureName": "Gwen Stacy / Spider-Gwen, Medium Legs",
-    "setName": "Spidey: Underwater Vehicles",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11208-1",
-    "figureId": "fig-017256",
-    "minifigureName": "Gwen Stacy / Spider-Gwen, Medium Legs, Bicorn",
-    "setName": "Team Spidey Pirate Ship",
-    "setReleaseYear": 2026,
     "qtyOfFigInSet": 1,
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
@@ -3520,17 +3058,6 @@
     "note": null
   },
   {
-    "setNumber": "L0002286-1",
-    "figureId": "fig-016645",
-    "minifigureName": "Hobgoblin, Rubber Cape",
-    "setName": "Hobgoblin",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76350-1",
     "figureId": "fig-017668",
     "minifigureName": "Hotdog Vendor",
@@ -3707,33 +3234,11 @@
     "note": null
   },
   {
-    "setNumber": "L0002278-1",
-    "figureId": "fig-017882",
-    "minifigureName": "Hulk, Dark Purple Legs",
-    "setName": "Hulk vs. Red Hulk",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76287-1",
     "figureId": "fig-015356",
     "minifigureName": "Hulk, Dark Purple Pants, Dual Molded Legs, Smile",
     "setName": "Iron Man with Bike and The Hulk",
     "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10782-1",
-    "figureId": "fig-012102",
-    "minifigureName": "Hulk, Dark Purple Pants, Dual Molded Legs, Smirk",
-    "setName": "Hulk vs. Rhino Truck Showdown",
-    "setReleaseYear": 2022,
     "qtyOfFigInSet": 1,
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
@@ -3960,17 +3465,6 @@
     "note": null
   },
   {
-    "setNumber": "11211-1",
-    "figureId": "fig-017698",
-    "minifigureName": "Ironheart, Helmet, Short Legs",
-    "setName": "Loki vs. Team Iron Man",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "76211-1",
     "figureId": "fig-013137",
     "minifigureName": "Ironheart MK1",
@@ -3993,17 +3487,6 @@
     "note": null
   },
   {
-    "setNumber": "11211-1",
-    "figureId": "fig-017697",
-    "minifigureName": "Iron Hulk",
-    "setName": "Loki vs. Team Iron Man",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "76288-1",
     "figureId": "fig-015362",
     "minifigureName": "Iron Legion, Dark Blue Head",
@@ -4013,17 +3496,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242501-1",
-    "figureId": "fig-016037",
-    "minifigureName": "Iron Legion, Dark Blue Head, Neck Bracket",
-    "setName": "Iron Legion",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76038-1",
@@ -4323,28 +3795,6 @@
     "note": null
   },
   {
-    "setNumber": "9781837252510-1",
-    "figureId": "fig-017279",
-    "minifigureName": "Iron Man Mark 43 Armor, Sunglasses",
-    "setName": "Marvel Super Heroes: Iron-Man: Hero in Action",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Book (excluded from sets list)"
-  },
-  {
-    "setNumber": "242002-1",
-    "figureId": "fig-005593",
-    "minifigureName": "Iron Man Mark 43 Armor, Visor Printed on Helmet",
-    "setName": "Iron Man",
-    "setReleaseYear": 2020,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76140-1",
     "figureId": "fig-005593",
     "minifigureName": "Iron Man Mark 43 Armor, Visor Printed on Helmet",
@@ -4409,17 +3859,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242210-1",
-    "figureId": "fig-005593",
-    "minifigureName": "Iron Man Mark 43 Armor, Visor Printed on Helmet",
-    "setName": "Iron Man",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76167-1",
@@ -4631,17 +4070,6 @@
     "note": null
   },
   {
-    "setNumber": "10721-1",
-    "figureId": "fig-004592",
-    "minifigureName": "Iron Man Mark 7 Armor, No Red Panels",
-    "setName": "Iron Man vs. Loki",
-    "setReleaseYear": 2016,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "76248-1",
     "figureId": "fig-013393",
     "minifigureName": "Iron Man Mark 7 Armor, Red Panels",
@@ -4664,17 +4092,6 @@
     "note": null
   },
   {
-    "setNumber": "242406-1",
-    "figureId": "fig-013393",
-    "minifigureName": "Iron Man Mark 7 Armor, Red Panels",
-    "setName": "Iron Man",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76192-1",
     "figureId": "fig-013191",
     "minifigureName": "Iron Man Mark 85 Armor, Black Hair",
@@ -4684,17 +4101,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242320-1",
-    "figureId": "fig-014288",
-    "minifigureName": "Iron Man Mark 85 Armor, Pearl Gold Arms, Angular Helmet",
-    "setName": "Iron Man",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76267-1",
@@ -4717,28 +4123,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "L0002277-1",
-    "figureId": "fig-017862",
-    "minifigureName": "Iron Man Mark 85 Armor, Pearl Gold Arms, Angular Helmet, Neck Bracket",
-    "setName": "Iron Man",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
-    "setNumber": "L0002277-2",
-    "figureId": "fig-017862",
-    "minifigureName": "Iron Man Mark 85 Armor, Pearl Gold Arms, Angular Helmet, Neck Bracket",
-    "setName": "Iron Man [Helmet Tin]",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76131-1",
@@ -4768,28 +4152,6 @@
     "minifigureName": "Iron Man Mark 85 Armor, Pearl Gold Arms, Trans-Light Blue Head",
     "setName": "Iron Man Armory",
     "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11209-1",
-    "figureId": "fig-017700",
-    "minifigureName": "Iron Man, Medium Legs",
-    "setName": "Ultron vs. Iron Man",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11211-1",
-    "figureId": "fig-017700",
-    "minifigureName": "Iron Man, Medium Legs",
-    "setName": "Loki vs. Team Iron Man",
-    "setReleaseYear": 2026,
     "qtyOfFigInSet": 1,
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
@@ -4851,17 +4213,6 @@
     "note": null
   },
   {
-    "setNumber": "10794-1",
-    "figureId": "fig-014826",
-    "minifigureName": "Iron Man (Spidey & His Amazing Friends)",
-    "setName": "Team Spidey Web Spinner Headquarters",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "TOYFAIR2012-1",
     "figureId": "fig-013188",
     "minifigureName": "Iron Man (Toy Fair 2012 Exclusive)",
@@ -4904,17 +4255,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "L0002279-1",
-    "figureId": "fig-018059",
-    "minifigureName": "Iron Patriot MK1, Black Neckbracket",
-    "setName": "Iron Patriot",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76315-1",
@@ -5003,17 +4343,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242108-1",
-    "figureId": "fig-011097",
-    "minifigureName": "Iron Spider with Neck Bracket and Two-Piece Mechanical Arms",
-    "setName": "Iron Spider",
-    "setReleaseYear": 2021,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76175-1",
@@ -5346,17 +4675,6 @@
     "note": null
   },
   {
-    "setNumber": "10721-1",
-    "figureId": "fig-004581",
-    "minifigureName": "Loki, Dark Bluish Gray Outfit",
-    "setName": "Iron Man vs. Loki",
-    "setReleaseYear": 2016,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "76152-1",
     "figureId": "fig-009580",
     "minifigureName": "Loki, Dark Green Outfit",
@@ -5366,17 +4684,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242211-1",
-    "figureId": "fig-009580",
-    "minifigureName": "Loki, Dark Green Outfit",
-    "setName": "Loki",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76248-1",
@@ -5401,33 +4708,11 @@
     "note": null
   },
   {
-    "setNumber": "242405-1",
-    "figureId": "fig-015396",
-    "minifigureName": "Loki, Rubber Cape",
-    "setName": "Loki",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76290-1",
     "figureId": "fig-015396",
     "minifigureName": "Loki, Rubber Cape",
     "setName": "The Avengers vs. The Leviathan",
     "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11211-1",
-    "figureId": "fig-017699",
-    "minifigureName": "Loki, Rubber Cape, Pearl Gold Outfit",
-    "setName": "Loki vs. Team Iron Man",
-    "setReleaseYear": 2026,
     "qtyOfFigInSet": 1,
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
@@ -5654,28 +4939,6 @@
     "note": null
   },
   {
-    "setNumber": "10792-1",
-    "figureId": "fig-014821",
-    "minifigureName": "Max Dillon / Electro",
-    "setName": "Drill Spinner Vehicle",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11198-1",
-    "figureId": "fig-014821",
-    "minifigureName": "Max Dillon / Electro",
-    "setName": "Spin and Electro Dinosaur Vehicle Chase",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "76214-1",
     "figureId": "fig-013140",
     "minifigureName": "M'Baku",
@@ -5731,55 +4994,11 @@
     "note": null
   },
   {
-    "setNumber": "242318-1",
-    "figureId": "fig-012575",
-    "minifigureName": "Mighty Thor",
-    "setName": "Mighty Thor",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
-    "setNumber": "11208-1",
-    "figureId": "fig-017255",
-    "minifigureName": "Miles Morales, Bicorn",
-    "setName": "Team Spidey Pirate Ship",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "SMMM-1",
     "figureId": "fig-011290",
     "minifigureName": "Miles Morales, Classic Suit",
     "setName": "Classic Suit Miles Morales",
     "setReleaseYear": 2020,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10792-1",
-    "figureId": "fig-014820",
-    "minifigureName": "Miles Morales, Medium Legs",
-    "setName": "Drill Spinner Vehicle",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10794-1",
-    "figureId": "fig-014820",
-    "minifigureName": "Miles Morales, Medium Legs",
-    "setName": "Team Spidey Web Spinner Headquarters",
-    "setReleaseYear": 2024,
     "qtyOfFigInSet": 1,
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
@@ -5863,17 +5082,6 @@
     "note": null
   },
   {
-    "setNumber": "10784-1",
-    "figureId": "fig-012107",
-    "minifigureName": "Ms. Marvel, Medium Legs",
-    "setName": "Spider-Man Webquarters Hangout",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "76128-1",
     "figureId": "fig-005577",
     "minifigureName": "Mysterio, Dark Green Outfit",
@@ -5927,17 +5135,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "682403-1",
-    "figureId": "fig-011297",
-    "minifigureName": "Mysterio, Green Outfit, Opal Trans-Light Blue Helmet",
-    "setName": "Mysterio",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76342-1",
@@ -6479,17 +5676,6 @@
     "note": null
   },
   {
-    "setNumber": "242217-1",
-    "figureId": "fig-010250",
-    "minifigureName": "Pepper Potts / Rescue, Red Armour",
-    "setName": "Rescue",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76007-1",
     "figureId": "fig-004884",
     "minifigureName": "Pepper Potts, White Suit",
@@ -6677,17 +5863,6 @@
     "note": null
   },
   {
-    "setNumber": "L0002278-1",
-    "figureId": "fig-015923",
-    "minifigureName": "Red Hulk",
-    "setName": "Hulk vs. Red Hulk",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76078-1",
     "figureId": "fig-005343",
     "minifigureName": "Red Hulk (Big Fig)",
@@ -6820,39 +5995,6 @@
     "note": null
   },
   {
-    "setNumber": "10782-1",
-    "figureId": "fig-012101",
-    "minifigureName": "Rhino, White Horn",
-    "setName": "Hulk vs. Rhino Truck Showdown",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10791-1",
-    "figureId": "fig-012101",
-    "minifigureName": "Rhino, White Horn",
-    "setName": "Team Spidey's Mobile Headquarters",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11206-1",
-    "figureId": "fig-017252",
-    "minifigureName": "Rhino, White Horn, Metallic Blue Chest Plate",
-    "setName": "Spidey on his Motorcycle vs. Rhino",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "76082-1",
     "figureId": "fig-005386",
     "minifigureName": "Robber with Captain America Mask",
@@ -6917,17 +6059,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242404-1",
-    "figureId": "fig-013669",
-    "minifigureName": "Rocket Raccoon, Dark Blue Outfit, Reddish Brown Fur",
-    "setName": "Rocket Raccoon",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76193-1",
@@ -7315,17 +6446,6 @@
     "note": null
   },
   {
-    "setNumber": "10754-1",
-    "figureId": "fig-005327",
-    "minifigureName": "Scorpion",
-    "setName": "Spider-Man vs. Scorpion Street Showdown",
-    "setReleaseYear": 2018,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "76350-1",
     "figureId": "fig-017672",
     "minifigureName": "Scorpion, Dark Green Suit",
@@ -7557,193 +6677,6 @@
     "note": null
   },
   {
-    "setNumber": "75005-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Rancor Pit",
-    "setReleaseYear": 2013,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
-    "setNumber": "40122-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Trick or Treat",
-    "setReleaseYear": 2015,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
-    "setNumber": "40260-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Halloween Haunt",
-    "setReleaseYear": 2017,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
-    "setNumber": "70608-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Master Falls",
-    "setReleaseYear": 2017,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
-    "setNumber": "31084-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Pirate Roller Coaster",
-    "setReleaseYear": 2018,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
-    "setNumber": "70420-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Graveyard Mystery",
-    "setReleaseYear": 2019,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
-    "setNumber": "21322-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Pirates of Barracuda Bay",
-    "setReleaseYear": 2020,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
-    "setNumber": "31109-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Pirate Ship",
-    "setReleaseYear": 2020,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
-    "setNumber": "40423-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Halloween Hayride",
-    "setReleaseYear": 2020,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
-    "setNumber": "5006883-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Halloween Ideas",
-    "setReleaseYear": 2020,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
-    "setNumber": "70431-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "The Lighthouse of Darkness",
-    "setReleaseYear": 2020,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
-    "setNumber": "76151-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Venomosaurus Ambush",
-    "setReleaseYear": 2020,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "31120-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Medieval Castle",
-    "setReleaseYear": 2021,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
-    "setNumber": "40513-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Spooky VIP Add On Pack",
-    "setReleaseYear": 2021,
-    "qtyOfFigInSet": 6,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
-    "setNumber": "30562-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Monkie Kid's Underwater Journey",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 2,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
-    "setNumber": "40515-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Pirates and Treasure VIP Add On Pack",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 2,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
-    "setNumber": "80034-1",
-    "figureId": "fig-002892",
-    "minifigureName": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "setName": "Nezha's Fire Ring",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Not a Marvel set (generic skeleton only; excluded from sets list)"
-  },
-  {
     "setNumber": "76057-1",
     "figureId": "fig-005328",
     "minifigureName": "Spider-Girl",
@@ -7931,17 +6864,6 @@
     "note": null
   },
   {
-    "setNumber": "10754-1",
-    "figureId": "fig-001953",
-    "minifigureName": "Spider-Man",
-    "setName": "Spider-Man vs. Scorpion Street Showdown",
-    "setReleaseYear": 2018,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "30451-1",
     "figureId": "fig-001953",
     "minifigureName": "Spider-Man",
@@ -8041,61 +6963,6 @@
     "note": null
   },
   {
-    "setNumber": "10793-1",
-    "figureId": "fig-014824",
-    "minifigureName": "Spider-Man, Medium Legs",
-    "setName": "Spidey vs. Green Goblin",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10794-1",
-    "figureId": "fig-014824",
-    "minifigureName": "Spider-Man, Medium Legs",
-    "setName": "Team Spidey Web Spinner Headquarters",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11206-1",
-    "figureId": "fig-017251",
-    "minifigureName": "Spider-Man, Medium Legs",
-    "setName": "Spidey on his Motorcycle vs. Rhino",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11207-1",
-    "figureId": "fig-017251",
-    "minifigureName": "Spider-Man, Medium Legs",
-    "setName": "Spidey: Underwater Vehicles",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11208-1",
-    "figureId": "fig-017258",
-    "minifigureName": "Spider-Man, Medium Legs, Bicorn",
-    "setName": "Team Spidey Pirate Ship",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "76113-1",
     "figureId": "fig-005497",
     "minifigureName": "Spider-Man (Miles Morales), Black Hands",
@@ -8129,17 +6996,6 @@
     "note": null
   },
   {
-    "setNumber": "682503-1",
-    "figureId": "fig-014588",
-    "minifigureName": "Spider-Man (Miles Morales), Dark Red Hoodie",
-    "setName": "Miles Morales with Pizza",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76324-1",
     "figureId": "fig-014588",
     "minifigureName": "Spider-Man (Miles Morales), Dark Red Hoodie",
@@ -8149,17 +7005,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "L0002287-1",
-    "figureId": "fig-014588",
-    "minifigureName": "Spider-Man (Miles Morales), Dark Red Hoodie",
-    "setName": "Miles Morales and Spider-Woman",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76171-1",
@@ -8182,17 +7027,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "682303-1",
-    "figureId": "fig-010825",
-    "minifigureName": "Spider-Man (Miles Morales), Dark Red Hoodie, Dual Molded Legs",
-    "setName": "Miles Morales",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76337-1",
@@ -8226,17 +7060,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "682402-1",
-    "figureId": "fig-013381",
-    "minifigureName": "Spider-Man (Miles Morales), Red Hands, Gray Face Webbing",
-    "setName": "Miles Morales",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76036-1",
@@ -8327,17 +7150,6 @@
     "note": null
   },
   {
-    "setNumber": "242214-1",
-    "figureId": "fig-010827",
-    "minifigureName": "Spider-Man, Printed Arms",
-    "setName": "Spider-Man",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76219-1",
     "figureId": "fig-010827",
     "minifigureName": "Spider-Man, Printed Arms",
@@ -8347,28 +7159,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "682306-1",
-    "figureId": "fig-010827",
-    "minifigureName": "Spider-Man, Printed Arms",
-    "setName": "Spider-Man",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
-    "setNumber": "682404-1",
-    "figureId": "fig-010827",
-    "minifigureName": "Spider-Man, Printed Arms",
-    "setName": "Spider-Man with Spider-Crawler",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76275-1",
@@ -8413,17 +7203,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "682504-1",
-    "figureId": "fig-010827",
-    "minifigureName": "Spider-Man, Printed Arms",
-    "setName": "Spiderman",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76308-1",
@@ -8536,28 +7315,6 @@
     "note": null
   },
   {
-    "setNumber": "9780794454463-1",
-    "figureId": "fig-010827",
-    "minifigureName": "Spider-Man, Printed Arms",
-    "setName": "Marvel Super Heroes: Spider-Man in Action",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "Book (excluded from sets list)"
-  },
-  {
-    "setNumber": "L0002283-1",
-    "figureId": "fig-010827",
-    "minifigureName": "Spider-Man, Printed Arms",
-    "setName": "Spider-Man with Spider-Crawler",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76178-1",
     "figureId": "fig-011242",
     "minifigureName": "Spider-Man, Printed Arms, Red Boots",
@@ -8635,72 +7392,6 @@
     "note": null
   },
   {
-    "setNumber": "10782-1",
-    "figureId": "fig-012104",
-    "minifigureName": "Spider-Man (Spidey), Medium Legs",
-    "setName": "Hulk vs. Rhino Truck Showdown",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10783-1",
-    "figureId": "fig-012104",
-    "minifigureName": "Spider-Man (Spidey), Medium Legs",
-    "setName": "Spider-Man at Doc Ock's Lab",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10784-1",
-    "figureId": "fig-012104",
-    "minifigureName": "Spider-Man (Spidey), Medium Legs",
-    "setName": "Spider-Man Webquarters Hangout",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11199-1",
-    "figureId": "fig-015914",
-    "minifigureName": "Spider-Man (Spidey), Medium Legs, Lime Spider Print",
-    "setName": "Team Spidey Dino Crawler Rescue",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10789-1",
-    "figureId": "fig-013526",
-    "minifigureName": "Spider-Man (Spidey), Medium Legs, White Spider Print",
-    "setName": "Spider-Man's Car and Doc Ock",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10791-1",
-    "figureId": "fig-013526",
-    "minifigureName": "Spider-Man (Spidey), Medium Legs, White Spider Print",
-    "setName": "Team Spidey's Mobile Headquarters",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "76346-1",
     "figureId": "fig-017666",
     "minifigureName": "Spider-Man, Suit with Bue 'Ribs', Plain Legs",
@@ -8743,28 +7434,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "L0002285-1",
-    "figureId": "fig-015929",
-    "minifigureName": "Spider-Man, Suit with Detailed Black Trim, Plain Legs",
-    "setName": "Spider-Man",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
-    "setNumber": "L0002285-2",
-    "figureId": "fig-015929",
-    "minifigureName": "Spider-Man, Suit with Detailed Black Trim, Plain Legs",
-    "setName": "Spider-Man [Mask Tin]",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76218-1",
@@ -8888,17 +7557,6 @@
     "note": null
   },
   {
-    "setNumber": "242001-1",
-    "figureId": "fig-005566",
-    "minifigureName": "Spider-Man with Dark Red Webbing and Plain Blue Legs",
-    "setName": "Spider-Man",
-    "setReleaseYear": 2020,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76146-1",
     "figureId": "fig-005566",
     "minifigureName": "Spider-Man with Dark Red Webbing and Plain Blue Legs",
@@ -9020,17 +7678,6 @@
     "note": null
   },
   {
-    "setNumber": "L0002287-1",
-    "figureId": "fig-016613",
-    "minifigureName": "Spider-Woman",
-    "setName": "Miles Morales and Spider-Woman",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76309-1",
     "figureId": "fig-015920",
     "minifigureName": "Spider-Woman (Julia Carpenter)",
@@ -9047,72 +7694,6 @@
     "minifigureName": "Spider-Woman, SDCC Exclusive",
     "setName": "Spider-Woman",
     "setReleaseYear": 2013,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10791-1",
-    "figureId": "fig-013530",
-    "minifigureName": "Spin / Spider-Man (Miles Morales), Medium Black Legs",
-    "setName": "Team Spidey's Mobile Headquarters",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11198-1",
-    "figureId": "fig-015913",
-    "minifigureName": "Spin / Spider-Man (Miles Morales), Medium Black Legs, Lime Spider",
-    "setName": "Spin and Electro Dinosaur Vehicle Chase",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11199-1",
-    "figureId": "fig-015913",
-    "minifigureName": "Spin / Spider-Man (Miles Morales), Medium Black Legs, Lime Spider",
-    "setName": "Team Spidey Dino Crawler Rescue",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10781-1",
-    "figureId": "fig-012099",
-    "minifigureName": "Spin / Spider-Man (Miles Morales), Medium Red Legs",
-    "setName": "Spider-Man's Techno Trike",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10784-1",
-    "figureId": "fig-012099",
-    "minifigureName": "Spin / Spider-Man (Miles Morales), Medium Red Legs",
-    "setName": "Spider-Man Webquarters Hangout",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "10790-1",
-    "figureId": "fig-013583",
-    "minifigureName": "Spin / Spider-Man (Miles Morales), Medium Red Legs, Bubble Helmet",
-    "setName": "Team Spidey at Green Goblin's Lighthouse",
-    "setReleaseYear": 2023,
     "qtyOfFigInSet": 1,
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
@@ -9216,17 +7797,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242402-1",
-    "figureId": "fig-013662",
-    "minifigureName": "Star-Lord (Peter Quill), Dark Blue Outfit",
-    "setName": "Star-Lord",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76107-1",
@@ -9502,17 +8072,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242215-1",
-    "figureId": "fig-011095",
-    "minifigureName": "Thanos in Dark Blue and Gold Outfit (Plain Legs)",
-    "setName": "Thanos",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76237-1",
@@ -9955,17 +8514,6 @@
     "note": null
   },
   {
-    "setNumber": "242403-1",
-    "figureId": "fig-012329",
-    "minifigureName": "Thor, Tan Hair, Black Armor, Red Cape",
-    "setName": "Thor",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76269-1",
     "figureId": "fig-014430",
     "minifigureName": "Thor, Tan Hair, Black Armor, Red Cape",
@@ -9975,17 +8523,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242504-1",
-    "figureId": "fig-014430",
-    "minifigureName": "Thor, Tan Hair, Black Armor, Red Cape",
-    "setName": "Thor with Mjolnir",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76126-1",
@@ -10085,17 +8622,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242105-1",
-    "figureId": "fig-005591",
-    "minifigureName": "Thor with Printed Cape Front and Pearl Dark Gray Legs",
-    "setName": "Thor",
-    "setReleaseYear": 2021,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "30163-1",
@@ -10241,17 +8767,6 @@
     "note": null
   },
   {
-    "setNumber": "11200-1",
-    "figureId": "fig-015910",
-    "minifigureName": "Trapster",
-    "setName": "Spidey and Gobby's Raptor Battle at Tree House HQ",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
     "setNumber": "76175-1",
     "figureId": "fig-011100",
     "minifigureName": "Ultimate Spider-Man",
@@ -10279,17 +8794,6 @@
     "minifigureName": "Ultron",
     "setName": "Avengers: Age of Ultron Quinjet",
     "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  },
-  {
-    "setNumber": "11209-1",
-    "figureId": "fig-017702",
-    "minifigureName": "Ultron (Iron Man and His Awesome Friends)",
-    "setName": "Ultron vs. Iron Man",
-    "setReleaseYear": 2026,
     "qtyOfFigInSet": 1,
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
@@ -10494,28 +8998,6 @@
     "note": null
   },
   {
-    "setNumber": "682502-1",
-    "figureId": "fig-016198",
-    "minifigureName": "Venom Doc Ock",
-    "setName": "Venomised Dr. Octopus",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
-    "setNumber": "682406-1",
-    "figureId": "fig-014595",
-    "minifigureName": "Venom Green Goblin",
-    "setName": "Venomized Green Goblin",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76279-1",
     "figureId": "fig-014595",
     "minifigureName": "Venom Green Goblin",
@@ -10536,17 +9018,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "682305-1",
-    "figureId": "fig-014259",
-    "minifigureName": "Venom, Open Mouth, Tentacles",
-    "setName": "Venom",
-    "setReleaseYear": 2023,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76178-1",
@@ -10646,39 +9117,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "682501-1",
-    "figureId": "fig-005492",
-    "minifigureName": "Venom with Open Mouth",
-    "setName": "Venom",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
-    "setNumber": "L0002282-1",
-    "figureId": "fig-005492",
-    "minifigureName": "Venom with Open Mouth",
-    "setName": "Venom with Mech",
-    "setReleaseYear": 2026,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
-    "setNumber": "242104-1",
-    "figureId": "fig-011080",
-    "minifigureName": "Venom with Two Different Tentacles",
-    "setName": "Venom",
-    "setReleaseYear": 2021,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76309-1",
@@ -10802,28 +9240,6 @@
     "note": null
   },
   {
-    "setNumber": "242502-1",
-    "figureId": "fig-016237",
-    "minifigureName": "War Machine, Black Neck Bracket",
-    "setName": "War Machine",
-    "setReleaseYear": 2025,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
-    "setNumber": "242213-1",
-    "figureId": "fig-012854",
-    "minifigureName": "War Machine, Black Outfit with 2 Neck Brackets",
-    "setName": "War Machine",
-    "setReleaseYear": 2022,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
-  },
-  {
     "setNumber": "76153-1",
     "figureId": "fig-009398",
     "minifigureName": "War Machine, Black Outfit with Neck Bracket",
@@ -10833,17 +9249,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242107-1",
-    "figureId": "fig-009398",
-    "minifigureName": "War Machine, Black Outfit with Neck Bracket",
-    "setName": "War Machine",
-    "setReleaseYear": 2021,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76216-1",
@@ -10888,17 +9293,6 @@
     "inSetsList": "Yes",
     "connectionStatus": "Main catalogue",
     "note": null
-  },
-  {
-    "setNumber": "242401-1",
-    "figureId": "fig-014730",
-    "minifigureName": "War Machine, Trans-Clear Neck Bracket, Dark Bluish Gray Hands",
-    "setName": "War Machine",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "No",
-    "connectionStatus": "Excluded",
-    "note": "European paper bag (excluded from sets list)"
   },
   {
     "setNumber": "76320-1",
@@ -11219,15 +9613,4 @@
     "connectionStatus": "Main catalogue",
     "note": null
   },
-  {
-    "setNumber": "10794-1",
-    "figureId": "fig-014828",
-    "minifigureName": "Zola",
-    "setName": "Team Spidey Web Spinner Headquarters",
-    "setReleaseYear": 2024,
-    "qtyOfFigInSet": 1,
-    "inSetsList": "Yes",
-    "connectionStatus": "Main catalogue",
-    "note": null
-  }
 ]
