@@ -292,7 +292,8 @@
 
     .tabs {
       display: grid;
-grid-template-columns: repeat(3, minmax(0, 1fr));      gap: 13px;
+grid-template-columns: repeat(3, minmax(0, 1fr));     
+      gap: 13px;
       margin: 35px 0 25px;
     }
 
@@ -920,31 +921,33 @@ function buildConnectionIndexes() {
 }
     /* TAB SWITCHING */
 
-    function switchTab(tabName) {
-      const figuresTab = document.getElementById("figures-tab");
-      const setsTab = document.getElementById("sets-tab");
-
-      const figuresPanel = document.getElementById("figures-panel");
-      const setsPanel = document.getElementById("sets-panel");
-
-      const showFigures = tabName === "figures";
-
-      figuresTab.classList.toggle("active", showFigures);
-      setsTab.classList.toggle("active", !showFigures);
-
-      figuresTab.setAttribute("aria-selected", String(showFigures));
-      setsTab.setAttribute("aria-selected", String(!showFigures));
-
-      figuresPanel.hidden = !showFigures;
-      setsPanel.hidden = showFigures;
+   
+function switchTab(tabName) {
+  const tabs = {
+    figures: {
+      tab: document.getElementById("figures-tab"),
+      panel: document.getElementById("figures-panel")
+    },
+    sets: {
+      tab: document.getElementById("sets-tab"),
+      panel: document.getElementById("sets-panel")
+    },
+    collection: {
+      tab: document.getElementById("collection-tab"),
+      panel: document.getElementById("collection-panel")
     }
+  };
 
-    document.querySelectorAll(".tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        switchTab(tab.dataset.tab);
-      });
-    });
+  if (!tabs[tabName]) return;
 
+  Object.entries(tabs).forEach(([name, elements]) => {
+    const active = name === tabName;
+
+    elements.tab.classList.toggle("active", active);
+    elements.tab.setAttribute("aria-selected", String(active));
+    elements.panel.hidden = !active;
+  });
+}
     /* HTML SAFETY */
 
     function escapeHTML(value) {
