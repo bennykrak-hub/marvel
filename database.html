@@ -1034,172 +1034,113 @@ function renderSetConnections(set) {
     </details>
   `;
 }
-    function displayFigures() {
-      const search = document
-        .getElementById("figure-search")
-        .value.trim()
-        .toLowerCase();
+   function displayFigures() {
+  const search = document
+    .getElementById("figure-search")
+    .value.trim()
+    .toLowerCase();
 
-      const universe =
-        document.getElementById("figure-universe").value;
+  const universe = document.getElementById("figure-universe").value;
+  const role = document.getElementById("figure-role").value;
+  const year = document.getElementById("figure-year").value;
+  const team = document.getElementById("figure-team").value;
 
-      const role =
-        document.getElementById("figure-role").value;
+  const filtered = allFigures.filter(fig => {
+    const searchable = [
+      fig.name,
+      fig.id,
+      fig.year,
+      fig.universe,
+      fig.role,
+      fig.legs,
+      ...(fig.teams || [])
+    ].join(" ").toLowerCase();
 
-      const year =
-        document.getElementById("figure-year").value;
+    return searchable.includes(search)
+      && (!universe || String(fig.universe) === universe)
+      && (!role || String(fig.role) === role)
+      && (!year || String(fig.year) === year)
+      && (!team || (fig.teams || []).includes(team));
+  });
 
-      const team =
-        document.getElementById("figure-team").value;
+  document.getElementById("figure-count").textContent =
+    `SHOWING ${filtered.length} OF ${allFigures.length} MINIFIGURES`;
 
-      const filtered = allFigures.filter(fig => {
-        const searchable = [
-          fig.name,
-          fig.id,
-          fig.year,
-          fig.universe,
-          fig.role,
-          fig.legs,
-          ...(fig.teams || [])
-        ].join(" ").toLowerCase();
+  document.getElementById("figure-grid").innerHTML =
+    filtered.map(fig => `
+      <article class="item">
+        <div class="item-image">
+          <img
+            src="${safeImage(fig.image)}"
+            alt="${escapeHTML(fig.name)}"
+            loading="lazy"
+            onerror="this.style.visibility='hidden'"
+          >
+        </div>
 
-        return searchable.includes(search)
-          && (!universe || String(fig.universe) === universe)
-          && (!role || String(fig.role) === role)
-          && (!year || String(fig.year) === year)
-          && (!team || (fig.teams || []).includes(team));
-      });
+        <h3>${escapeHTML(fig.name)}</h3>
+        <p>${escapeHTML(fig.year)} · ${escapeHTML(fig.universe)}</p>
+        <p>${escapeHTML(fig.role)}</p>
+        <p>${escapeHTML((fig.teams || []).join(", ") || "No team listed")}</p>
+        <small>ID: ${escapeHTML(fig.id)}</small>
 
-      document.getElementById("figure-count").textContent =
-        `SHOWING ${filtered.length} OF ${allFigures.length} MINIFIGURES`;
-
-      document.getElementById("figure-grid").innerHTML =
-  filtered.map(fig => `
-    <article class="item">
-      <div class="item-image">
-        <img
-          src="${safeImage(fig.image)}"
-          alt="${escapeHTML(fig.name)}"
-          loading="lazy"
-          onerror="this.style.visibility='hidden'"
-        >
-      </div>
-
-      <h3>${escapeHTML(fig.name)}</h3>
-      <p>${escapeHTML(fig.year)} · ${escapeHTML(fig.universe)}</p>
-      <p>${escapeHTML(fig.role)}</p>
-      <p>${escapeHTML((fig.teams || []).join(", ") || "No team listed")}</p>
-      <small>ID: ${escapeHTML(fig.id)}</small>
-
-      ${renderFigureConnections(fig)}
-    </article>
-  `).join("") || `
-    <p class="empty">No minifigures found. Try changing your search or filters.</p>
-  `;
-    </div>
-
-    <h3>${escapeHTML(fig.name)}</h3>
-
-    <p>${escapeHTML(fig.year)} · ${escapeHTML(fig.universe)}</p>
-    <p>${escapeHTML(fig.role)}</p>
-    <p>${escapeHTML((fig.teams || []).join(", ") || "No team listed")}</p>
-
-    <small>ID: ${escapeHTML(fig.id)}</small>
-
-    ${renderFigureConnections(fig)}
-  </article>
-`).join("")
-            </div>
-
-            <h3>${escapeHTML(fig.name)}</h3>
-
-            <p>${escapeHTML(fig.year)} · ${escapeHTML(fig.universe)}</p>
-            <p>${escapeHTML(fig.role)}</p>
-            <p>${escapeHTML((fig.teams || []).join(", ") || "No team listed")}</p>
-            <p>Appears in ${escapeHTML(fig.sets)} set(s)</p>
-
-            <small>ID: ${escapeHTML(fig.id)}</small>
-          </article>
-        `).join("") || `
-          <p class="empty">No minifigures found. Try changing your search or filters.</p>
-        `;
-    }
+        ${renderFigureConnections(fig)}
+      </article>
+    `).join("") || `
+      <p class="empty">No minifigures found. Try changing your search or filters.</p>
+    `;
+}
 
     /* SETS */
 
     function displaySets() {
-      const search = document
-        .getElementById("set-search")
-        .value.trim()
-        .toLowerCase();
+  const search = document
+    .getElementById("set-search")
+    .value.trim()
+    .toLowerCase();
 
-      const year =
-        document.getElementById("set-year").value;
+  const year = document.getElementById("set-year").value;
 
-      const filtered = allSets.filter(set => {
-        const searchable = [
-          set.setName,
-          set.setNumber,
-          set.releaseYear,
-          set.pieceCount,
-          set.numberOfFiguresIncluded
-        ].join(" ").toLowerCase();
+  const filtered = allSets.filter(set => {
+    const searchable = [
+      set.setName,
+      set.setNumber,
+      set.releaseYear,
+      set.pieceCount,
+      set.numberOfFiguresIncluded
+    ].join(" ").toLowerCase();
 
-        return searchable.includes(search)
-          && (!year || String(set.releaseYear) === year);
-      });
+    return searchable.includes(search)
+      && (!year || String(set.releaseYear) === year);
+  });
 
-      document.getElementById("set-count").textContent =
-        `SHOWING ${filtered.length} OF ${allSets.length} SETS`;
+  document.getElementById("set-count").textContent =
+    `SHOWING ${filtered.length} OF ${allSets.length} SETS`;
 
-     document.getElementById("set-grid").innerHTML =
-  filtered.map(set => `
-    <article class="item">
-      <div class="item-image">
-        <img
-          src="${safeImage(set.imageUrl)}"
-          alt="${escapeHTML(set.setName)}"
-          loading="lazy"
-          onerror="this.style.visibility='hidden'"
-        >
-      </div>
+  document.getElementById("set-grid").innerHTML =
+    filtered.map(set => `
+      <article class="item">
+        <div class="item-image">
+          <img
+            src="${safeImage(set.imageUrl)}"
+            alt="${escapeHTML(set.setName)}"
+            loading="lazy"
+            onerror="this.style.visibility='hidden'"
+          >
+        </div>
 
-      <h3>${escapeHTML(set.setName)}</h3>
-      <p>Set ${escapeHTML(set.setNumber)}</p>
-      <p>Released: ${escapeHTML(set.releaseYear)}</p>
-      <p>${escapeHTML(set.pieceCount)} pieces</p>
-      <p>${escapeHTML(set.numberOfFiguresIncluded)} minifigure(s)</p>
+        <h3>${escapeHTML(set.setName)}</h3>
+        <p>Set ${escapeHTML(set.setNumber)}</p>
+        <p>Released: ${escapeHTML(set.releaseYear)}</p>
+        <p>${escapeHTML(set.pieceCount)} pieces</p>
+        <p>${escapeHTML(set.numberOfFiguresIncluded)} minifigure(s)</p>
 
-      ${renderSetConnections(set)}
-    </article>
-  `).join("") || `
-    <p class="empty">No sets found. Try changing your search or filters.</p>
-  `;
-    </div>
-
-    <h3>${escapeHTML(set.setName)}</h3>
-
-    <p>Set ${escapeHTML(set.setNumber)}</p>
-    <p>Released: ${escapeHTML(set.releaseYear)}</p>
-    <p>${escapeHTML(set.pieceCount)} pieces</p>
-    <p>${escapeHTML(set.numberOfFiguresIncluded)} minifigure(s)</p>
-
-    ${renderSetConnections(set)}
-  </article>
-`).join("")
-            </div>
-
-            <h3>${escapeHTML(set.setName)}</h3>
-
-            <p>Set ${escapeHTML(set.setNumber)}</p>
-            <p>Released: ${escapeHTML(set.releaseYear)}</p>
-            <p>${escapeHTML(set.pieceCount)} pieces</p>
-            <p>${escapeHTML(set.numberOfFiguresIncluded)} minifigure(s)</p>
-          </article>
-        `).join("") || `
-          <p class="empty">No sets found. Try changing your search or filters.</p>
-        `;
-    }
+        ${renderSetConnections(set)}
+      </article>
+    `).join("") || `
+      <p class="empty">No sets found. Try changing your search or filters.</p>
+    `;
+}
 
     /* EVENT LISTENERS */
 
