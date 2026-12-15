@@ -85,6 +85,7 @@ const ACHIEVEMENTS = [
 let challengeSets=[], placements=Array(5).fill(null), selectedSetId=null, currentUser=null;
 let progress={version:2,history:[],achievements:{},current:null,updatedAt:0};
 let cloudReady=false, saveQueue=Promise.resolve(), gameLoaded=false;
+  let midnightTimer = null;
 
 function dateKeyLocal(){
   const now = new Date();
@@ -115,22 +116,102 @@ function finishChallenge(won,score){const c=progress.current;if(!c||c.finished)r
 function submitAttempt(){if(isLocked()||placements.some(x=>!x))return;const expected=[...challengeSets].map(x=>Number(x.releaseYear)).sort((a,b)=>a-b);const correctPositions=[];placements.forEach((set,i)=>{if(Number(set.releaseYear)===expected[i])correctPositions.push(i)});const score=correctPositions.length;const c=progress.current;c.attemptsUsed=(c.attemptsUsed||0)+1;c.lastCorrectPositions=correctPositions;c.bestScore=Math.max(c.bestScore||0,score);if(score===5){finishChallenge(true,5)}else if(c.attemptsUsed>=3){finishChallenge(false,c.bestScore)}else{persistCurrent();renderAll();message.textContent=`${score} of 5 positions are correct. You have ${3-c.attemptsUsed} ${3-c.attemptsUsed===1?'attempt':'attempts'} left. Green borders mark the positions currently correct.`}}
 submitButton.addEventListener('click',submitAttempt);resetButton.addEventListener('click',()=>{if(isLocked())return;placements=Array(5).fill(null);selectedSetId=null;progress.current.lastCorrectPositions=[];persistCurrent();renderAll();message.textContent='Your order has been reset. Try again!'});
 $('google-sign-in').addEventListener('click',async()=>{try{await signInWithPopup(auth,provider)}catch(e){console.error(e);message.textContent='Google sign-in failed. Please try again.'}});$('google-sign-out').addEventListener('click',async()=>{try{await signOut(auth)}catch(e){console.error(e)}});
-function scheduleMidnightRefresh(){
+function scheduleMidnightRefresh() {
+  if (midnightTimer !== null) {
+    clearTimeout(midnightTimer);
+  }
+  const scheduledDate = dateKeyLocal();
   const now = new Date();
   const nextMidnight = new Date(
     now.getFullYear(),
     now.getMonth(),
     now.getDate() + 1
   );
-
-  setTimeout(async () => {
+  const delay = Math.max(
+    0,
+    nextMidnight.getTime() - now.getTime() + 1000
+  );
+  midnightTimer = setTimeout(async () => {
+    midnightTimer = null;
+    // Don't switch challenges unless the local date has changed.
+    if (dateKeyLocal() === scheduledDate) {
+      scheduleMidnightRefresh();
+      return;
+    }
     await loadGame();
     scheduleMidnightRefresh();
-  }, nextMidnight - now + 1000);
+  }, delay);
 }
   async function loadGame(){const key=dateKeyLocal();$('challenge-date').textContent=`DAILY CHALLENGE · ${key} (Local Time)`;try{const response=await fetch('./sets.json',{cache:'no-store'});if(!response.ok)throw new Error('Could not load sets.json');const data=await response.json();const pool=data.filter(s=>s.catalogueStatus==='Main catalogue'&&Number.isFinite(Number(s.releaseYear))&&s.imageUrl&&/^https:\/\/.+/i.test(s.imageUrl));if(pool.length<5)throw new Error('Not enough eligible sets');const random=seededRandom('benny-bricks-timeline-'+key);challengeSets=shuffle(pool,random).slice(0,5);challengeSets=shuffle(challengeSets,random);if(!progress.current||progress.current.date!==key){progress.current={date:key,placements:[null,null,null,null,null],attemptsUsed:0,finished:false,lastCorrectPositions:[],bestScore:0};placements=Array(5).fill(null);saveProgress()}else{const ids=progress.current.placements||[];placements=Array(5).fill(null);ids.forEach((id,i)=>{const set=challengeSets.find(s=>setId(s)===id);if(set&&i<5&&!placements.some(x=>x&&setId(x)===id))placements[i]=set})}gameLoaded=true;renderAll();if(isLocked()){showAnswer();$('score').textContent=`${progress.current.score??progress.current.bestScore??0} / 5 correct`;$('result-note').textContent=progress.current.won?'You already completed today’s challenge.':'You used all three attempts on today’s challenge.';message.textContent='Today’s challenge is complete. Come back tomorrow for a new one.'}else{message.textContent=progress.current.attemptsUsed?`Welcome back! Your order and ${3-progress.current.attemptsUsed} remaining attempts have been restored.`:'All set! Arrange the five boxes from oldest to newest.'}renderDashboard()}catch(e){console.error(e);message.textContent='The set database could not be loaded. Check that sets.json is beside timeline.html, then refresh.'}}
 function mergeProgress(local,cloud){const l=safeProgress(local),c=safeProgress(cloud);const byDate=new Map();[...c.history,...l.history].forEach(x=>{const old=byDate.get(x.date);if(!old||(!old.won&&x.won)||Number(x.score)>Number(old.score))byDate.set(x.date,x)});return {...c,history:[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date)),achievements:{...c.achievements,...l.achievements},current:(l.current?.updatedAt||0)>(c.current?.updatedAt||0)?l.current:c.current,updatedAt:Math.max(l.updatedAt,c.updatedAt)}}
-onAuthStateChanged(auth,async user=>{currentUser=user;cloudReady=false;if(user){$('google-sign-in').style.display='none';$('google-sign-out').style.display='inline-block';$('account-status').textContent='Signed in as '+(user.displayName||'Google user')+' · syncing Timeline progress…';$('sync-label').textContent='Syncing…';try{const ref=doc(db,'users',user.uid,'games','timeline');const snap=await getDoc(ref);const local=safeProgress(JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'));progress=snap.exists()?mergeProgress(local,snap.data()):local;cloudReady=true;saveProgress();$('account-status').textContent='Signed in as '+(user.displayName||'Google user')+' · Timeline sync is on';$('sync-label').textContent='Synced to your account';await loadGame()}catch(e){console.error(e);progress=safeProgress(JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'));$('account-status').textContent='Signed in, but cloud sync failed. Local progress is still available.';$('sync-label').textContent='Local copy';await loadGame()}}else{$('google-sign-in').style.display='inline-block';$('google-sign-out').style.display='none';$('account-status').textContent='Progress saves on this device. Sign in to sync between devices.';$('sync-label').textContent='Local progress';cloudReady=false;progress=safeProgress(JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'));await loadGame();scheduleMidnightRefresh();renderDashboard()}});
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  cloudReady = false;
 
+  if (user) {
+    $('google-sign-in').style.display = 'none';
+    $('google-sign-out').style.display = 'inline-block';
+    $('account-status').textContent =
+      'Signed in as ' + (user.displayName || 'Google user') +
+      ' · syncing Timeline progress…';
+    $('sync-label').textContent = 'Syncing…';
+
+    try {
+      const ref = doc(db, 'users', user.uid, 'games', 'timeline');
+      const snap = await getDoc(ref);
+
+      const local = safeProgress(
+        JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')
+      );
+
+      progress = snap.exists()
+        ? mergeProgress(local, snap.data())
+        : local;
+
+      cloudReady = true;
+      saveProgress();
+
+      $('account-status').textContent =
+        'Signed in as ' + (user.displayName || 'Google user') +
+        ' · Timeline sync is on';
+      $('sync-label').textContent = 'Synced to your account';
+
+      await loadGame();
+
+    } catch (e) {
+      console.error(e);
+
+      progress = safeProgress(
+        JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')
+      );
+
+      $('account-status').textContent =
+        'Signed in, but cloud sync failed. Local progress is still available.';
+      $('sync-label').textContent = 'Local copy';
+
+      await loadGame();
+    }
+
+  } else {
+    $('google-sign-in').style.display = 'inline-block';
+    $('google-sign-out').style.display = 'none';
+
+    $('account-status').textContent =
+      'Progress saves on this device. Sign in to sync between devices.';
+    $('sync-label').textContent = 'Local progress';
+
+    cloudReady = false;
+
+    progress = safeProgress(
+      JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')
+    );
+
+    await loadGame();
+    renderDashboard();
+  }
+
+  // Schedule the next local midnight for signed-in AND signed-out users.
+  scheduleMidnightRefresh();
+});
 </script>
 </body></html>
