@@ -32,7 +32,7 @@
   <div class="section-title"><h2>YOUR TIMELINE</h2><span>Oldest → Newest</span></div><div class="slots" id="slots" aria-label="Timeline positions"></div>
   <div class="controls"><button class="primary" id="submit-button" disabled>SUBMIT TIMELINE</button><button class="secondary" id="reset-button">RESET MY ORDER</button></div>
   <div class="message" id="message" role="status" aria-live="polite">Loading the set database…</div>
-  <section class="results" id="results" aria-live="polite"><div class="eyebrow">Challenge complete</div><h2>Your result</h2><div class="score" id="score"></div><p id="result-note"></p><h3>Correct release order</h3><ol class="answer-list" id="answer-list"></ol></section>
+  <section class="results" id="results" aria-live="polite"><div class="eyebrow">Challenge complete</div><h2>Your result</h2><div class="score" id="score"></div><p id="result-note"></p><button class="secondary" id="share-result" type="button">SHARE RESULT</button><h3>Correct release order</h3><ol class="answer-list" id="answer-list"></ol></section>
   <div class="section-title"><h2>YOUR STATS</h2><span id="sync-label">Local progress</span></div>
   <div class="dashboard">
     <div class="stat"><div class="stat-value" id="stat-played">0</div><div class="stat-label">Challenges played</div></div>
@@ -112,9 +112,47 @@ function renderAll(){renderTray();renderSlots();const count=placements.filter(Bo
 function placeSet(id,index){if(isLocked())return;const set=challengeSets.find(x=>setId(x)===id);if(!set)return;placements=placements.map(x=>x&&setId(x)===id?null:x);placements[index]=set;selectedSetId=null;progress.current.lastCorrectPositions=[];renderAll();persistCurrent();message.textContent='Set placed. Keep going!'}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escapeAttr(v){return escapeHtml(v)}
 function showAnswer(){const ordered=[...challengeSets].sort((a,b)=>Number(a.releaseYear)-Number(b.releaseYear)||String(a.setName).localeCompare(String(b.setName)));const list=$('answer-list');list.innerHTML='';ordered.forEach(set=>{const li=document.createElement('li');li.innerHTML=`<img src="${escapeAttr(set.imageUrl)}" alt=""><span><strong>${escapeHtml(set.setName)}</strong><br>${escapeHtml(set.releaseYear)} · Set ${escapeHtml(set.setNumber||'')}</span>`;list.appendChild(li)});results.classList.add('show')}
-function finishChallenge(won,score){const c=progress.current;if(!c||c.finished)return;c.finished=true;c.won=won;c.score=score;c.finishedAt=new Date().toISOString();const record={date:c.date,score,attempts:c.attemptsUsed,won,perfect:score===5};const idx=progress.history.findIndex(x=>x.date===c.date);if(idx>=0)progress.history[idx]=record;else progress.history.push(record);unlockAchievements();saveProgress();renderAll();showAnswer();$('score').textContent=`${score} / 5 correct`; $('result-note').textContent=won?(c.attemptsUsed===1?'Perfect! You got it on your first attempt.':'You solved the timeline!'):'That was your third attempt. Here is the correct release order.';message.textContent='Today’s challenge is complete. Come back tomorrow for a new one.'}
+function shareResult() {
+  const c = progress.current;
+  if (!c || !c.finished) return;
+
+  const resultText = [
+    '🧱 BENNY BRICKS — TIMELINE CHALLENGE',
+    `📅 ${c.date}`,
+    '',
+    `🎯 Score: ${c.score}/5`,
+    `🔄 Attempts: ${c.attemptsUsed}/3`,
+    c.won ? '🏆 I completed the timeline!' : '❌ I ran out of attempts!',
+    '',
+    'Can you beat my score?',
+    window.location.href
+  ].join('\n');
+
+  if (navigator.share) {
+    navigator.share({
+      title: 'Benny Bricks - Timeline Challenge',
+      text: resultText
+    }).catch(err => {
+      if (err.name !== 'AbortError') {
+        console.error('Sharing failed:', err);
+      }
+    });
+  } else if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(resultText)
+      .then(() => {
+        $('share-result').textContent = 'COPIED!';
+        setTimeout(() => {
+          $('share-result').textContent = 'SHARE RESULT';
+        }, 2000);
+      })
+      .catch(() => window.prompt('Copy your result:', resultText));
+  } else {
+    window.prompt('Copy your result:', resultText);
+  }
+}
+  function finishChallenge(won,score){const c=progress.current;if(!c||c.finished)return;c.finished=true;c.won=won;c.score=score;c.finishedAt=new Date().toISOString();const record={date:c.date,score,attempts:c.attemptsUsed,won,perfect:score===5};const idx=progress.history.findIndex(x=>x.date===c.date);if(idx>=0)progress.history[idx]=record;else progress.history.push(record);unlockAchievements();saveProgress();renderAll();showAnswer();$('score').textContent=`${score} / 5 correct`; $('result-note').textContent=won?(c.attemptsUsed===1?'Perfect! You got it on your first attempt.':'You solved the timeline!'):'That was your third attempt. Here is the correct release order.';message.textContent='Today’s challenge is complete. Come back tomorrow for a new one.'}
 function submitAttempt(){if(isLocked()||placements.some(x=>!x))return;const expected=[...challengeSets].map(x=>Number(x.releaseYear)).sort((a,b)=>a-b);const correctPositions=[];placements.forEach((set,i)=>{if(Number(set.releaseYear)===expected[i])correctPositions.push(i)});const score=correctPositions.length;const c=progress.current;c.attemptsUsed=(c.attemptsUsed||0)+1;c.lastCorrectPositions=correctPositions;c.bestScore=Math.max(c.bestScore||0,score);if(score===5){finishChallenge(true,5)}else if(c.attemptsUsed>=3){finishChallenge(false,c.bestScore)}else{persistCurrent();renderAll();message.textContent=`${score} of 5 positions are correct. You have ${3-c.attemptsUsed} ${3-c.attemptsUsed===1?'attempt':'attempts'} left. Green borders mark the positions currently correct.`}}
-submitButton.addEventListener('click',submitAttempt);resetButton.addEventListener('click',()=>{if(isLocked())return;placements=Array(5).fill(null);selectedSetId=null;progress.current.lastCorrectPositions=[];persistCurrent();renderAll();message.textContent='Your order has been reset. Try again!'});
+submitButton.addEventListener('click',submitAttempt);$('share-result').addEventListener('click', shareResult);resetButton.addEventListener('click',()=>{if(isLocked())return;placements=Array(5).fill(null);selectedSetId=null;progress.current.lastCorrectPositions=[];persistCurrent();renderAll();message.textContent='Your order has been reset. Try again!'});
 $('google-sign-in').addEventListener('click',async()=>{try{await signInWithPopup(auth,provider)}catch(e){console.error(e);message.textContent='Google sign-in failed. Please try again.'}});$('google-sign-out').addEventListener('click',async()=>{try{await signOut(auth)}catch(e){console.error(e)}});
 function scheduleMidnightRefresh() {
   if (midnightTimer !== null) {
