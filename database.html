@@ -918,6 +918,11 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
+  let collectionUser = null;
+let collectionReady = false;
+let ownedFigureIds = new Set();
+let ownedSetNumbers = new Set();
+let collectionSaveQueue = Promise.resolve();
   let allFigures = [];
 let allSets = [];
 let allConnections = [];
@@ -1283,6 +1288,133 @@ function renderSetConnections(set) {
         );
       });
     }
+
+function updateCollectionStatus(message) {
+  document.getElementById("collection-auth-status").textContent = message;
+}
+
+function updateCollectionStats() {
+  document.getElementById("owned-figure-count").textContent =
+    ownedFigureIds.size;
+
+  document.getElementById("owned-set-count").textContent =
+    ownedSetNumbers.size;
+}
+
+function saveCollection() {
+  if (!collectionUser || !collectionReady) return;
+
+  updateCollectionStatus("Saving your collection...");
+
+  const data = {
+    ownedFigures: [...ownedFigureIds],
+    ownedSets: [...ownedSetNumbers],
+    updatedAt: Date.now()
+  };
+
+  const ref = doc(
+    db,
+    "users",
+    collectionUser.uid,
+    "collections",
+    "lego-marvel"
+  );
+
+  collectionSaveQueue = collectionSaveQueue
+    .then(() => setDoc(ref, data))
+    .then(() => {
+      updateCollectionStatus("All changes synced to your Google account.");
+    })
+    .catch(error => {
+      console.error("Collection save failed:", error);
+      updateCollectionStatus("Cloud save failed. Please try again.");
+    });
+}
+
+function renderCollection() {
+  const type = document.getElementById("collection-type").value;
+  const search = document.getElementById("collection-search").value
+    .trim()
+    .toLowerCase();
+  const sort = document.getElementById("collection-sort").value;
+  const filter = document.getElementById("collection-filter").value;
+
+  const isFigures = type === "figures";
+  const items = isFigures ? allFigures : allSets;
+  const owned = isFigures ? ownedFigureIds : ownedSetNumbers;
+
+  let filtered = items.filter(item => {
+    const id = String(isFigures ? item.id : item.setNumber);
+    const name = isFigures ? item.name : item.setName;
+    const year = isFigures ? item.year : item.releaseYear;
+    const isOwned = owned.has(id);
+
+    const searchable = isFigures
+      ? [item.name, item.id, item.year, item.universe, item.role,
+         ...(item.teams || [])].join(" ")
+      : [item.setName, item.setNumber, item.releaseYear].join(" ");
+
+    return searchable.toLowerCase().includes(search)
+      && (
+        filter === "all"
+        || (filter === "owned" && isOwned)
+        || (filter === "unowned" && !isOwned)
+      );
+  });
+
+  filtered.sort((a, b) => {
+    if (sort === "year") {
+      const yearA = Number(isFigures ? a.year : a.releaseYear) || 0;
+      const yearB = Number(isFigures ? b.year : b.releaseYear) || 0;
+      return yearA - yearB;
+    }
+
+    const nameA = isFigures ? a.name : a.setName;
+    const nameB = isFigures ? b.name : b.setName;
+    return nameA.localeCompare(nameB);
+  });
+
+  document.getElementById("collection-count").textContent =
+    `Showing ${filtered.length} of ${items.length} ${isFigures ? "minifigures" : "sets"}`;
+
+  document.getElementById("collection-grid").innerHTML =
+    filtered.map(item => {
+      const id = String(isFigures ? item.id : item.setNumber);
+      const name = isFigures ? item.name : item.setName;
+      const year = isFigures ? item.year : item.releaseYear;
+      const image = isFigures ? item.image : item.imageUrl;
+      const isOwned = owned.has(id);
+      const imageUrl = safeImage(image);
+
+      return `
+        <article class="item ${isOwned ? "owned" : ""}">
+          <div class="item-image">
+            ${imageUrl ? `
+              <img
+                src="${imageUrl}"
+                alt="${escapeHTML(name)}"
+                loading="lazy"
+                onerror="this.style.visibility='hidden'"
+              >
+            ` : ""}
+          </div>
+          <h3>${escapeHTML(name)}</h3>
+          <p>${escapeHTML(year)}</p>
+          <small>${escapeHTML(id)}</small>
+          <button
+            type="button"
+            class="collection-toggle"
+            data-item-id="${escapeHTML(id)}"
+            data-item-type="${type}"
+          >
+            ${isOwned ? "✓ Owned" : "+ Mark as owned"}
+          </button>
+        </article>
+      `;
+    }).join("") || '<p class="empty">No matching items found.</p>';
+
+  updateCollectionStats();
+}
 
     /* LOAD CATALOGUES */
 
