@@ -1074,15 +1074,28 @@ function renderSetConnections(set) {
         `SHOWING ${filtered.length} OF ${allFigures.length} MINIFIGURES`;
 
       document.getElementById("figure-grid").innerHTML =
-        filtered.map(fig => `
-          <article class="item">
-            <div class="item-image">
-              <img
-                src="${safeImage(fig.image)}"
-                alt="${escapeHTML(fig.name)}"
-                loading="lazy"
-                onerror="this.style.visibility='hidden'"
-              >
+       filtered.map(fig => `
+  <article class="item">
+    <div class="item-image">
+      <img
+        src="${safeImage(fig.image)}"
+        alt="${escapeHTML(fig.name)}"
+        loading="lazy"
+        onerror="this.style.visibility='hidden'"
+      >
+    </div>
+
+    <h3>${escapeHTML(fig.name)}</h3>
+
+    <p>${escapeHTML(fig.year)} · ${escapeHTML(fig.universe)}</p>
+    <p>${escapeHTML(fig.role)}</p>
+    <p>${escapeHTML((fig.teams || []).join(", ") || "No team listed")}</p>
+
+    <small>ID: ${escapeHTML(fig.id)}</small>
+
+    ${renderFigureConnections(fig)}
+  </article>
+`).join("")
             </div>
 
             <h3>${escapeHTML(fig.name)}</h3>
@@ -1127,15 +1140,27 @@ function renderSetConnections(set) {
         `SHOWING ${filtered.length} OF ${allSets.length} SETS`;
 
       document.getElementById("set-grid").innerHTML =
-        filtered.map(set => `
-          <article class="item">
-            <div class="item-image">
-              <img
-                src="${safeImage(set.imageUrl)}"
-                alt="${escapeHTML(set.setName)}"
-                loading="lazy"
-                onerror="this.style.visibility='hidden'"
-              >
+       filtered.map(set => `
+  <article class="item">
+    <div class="item-image">
+      <img
+        src="${safeImage(set.imageUrl)}"
+        alt="${escapeHTML(set.setName)}"
+        loading="lazy"
+        onerror="this.style.visibility='hidden'"
+      >
+    </div>
+
+    <h3>${escapeHTML(set.setName)}</h3>
+
+    <p>Set ${escapeHTML(set.setNumber)}</p>
+    <p>Released: ${escapeHTML(set.releaseYear)}</p>
+    <p>${escapeHTML(set.pieceCount)} pieces</p>
+    <p>${escapeHTML(set.numberOfFiguresIncluded)} minifigure(s)</p>
+
+    ${renderSetConnections(set)}
+  </article>
+`).join("")
             </div>
 
             <h3>${escapeHTML(set.setName)}</h3>
@@ -1182,24 +1207,33 @@ function renderSetConnections(set) {
 
     async function loadDatabase() {
       try {
-        const [figureResponse, setResponse] = await Promise.all([
-          fetch("./figures.json"),
-          fetch("./sets.json")
-        ]);
+       const [figureResponse, setResponse, connectionResponse] = await Promise.all([
+  fetch("./figures.json"),
+  fetch("./sets.json"),
+  fetch("./connections.json")
+]);
 
-        if (!figureResponse.ok || !setResponse.ok) {
-          throw new Error("Could not load catalogue files.");
-        }
+       if (!figureResponse.ok || !setResponse.ok || !connectionResponse.ok) {
+  throw new Error("Could not load database files.");
+}
 
         const figures = await figureResponse.json();
         const sets = await setResponse.json();
+        const connections = await connectionResponse.json();
 
-        if (!Array.isArray(figures) || !Array.isArray(sets)) {
-          throw new Error("Invalid catalogue data.");
-        }
+       if (
+  !Array.isArray(figures) ||
+  !Array.isArray(sets) ||
+  !Array.isArray(connections)
+) {
+  throw new Error("Invalid database data.");
+}
 
         allFigures = figures;
         allSets = sets;
+        allConnections = connections;
+
+buildConnectionIndexes();
 
         document.getElementById("hero-figure-count").textContent =
           allFigures.length;
