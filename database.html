@@ -812,6 +812,72 @@ grid-template-columns: repeat(3, minmax(0, 1fr));      gap: 13px;
       </div>
     </section>
 
+<section
+  class="catalogue-panel"
+  id="collection-panel"
+  role="tabpanel"
+  aria-labelledby="collection-tab"
+  hidden
+>
+  <div class="catalogue-heading">
+    <div>
+      <h2>My LEGO Marvel Collection</h2>
+      <p>Track the minifigures and sets you own.</p>
+    </div>
+  </div>
+
+  <div class="collection-account">
+    <p id="collection-auth-status">Sign in to sync your collection.</p>
+    <button id="collection-sign-in" type="button">
+      Sign in with Google
+    </button>
+    <button id="collection-sign-out" type="button" hidden>
+      Sign out
+    </button>
+  </div>
+
+  <div class="collection-stats">
+    <div class="stat">
+      <strong id="owned-figure-count">0</strong>
+      <span>Minifigures owned</span>
+    </div>
+    <div class="stat">
+      <strong id="owned-set-count">0</strong>
+      <span>Sets owned</span>
+    </div>
+  </div>
+
+  <div class="filters">
+    <input
+      id="collection-search"
+      type="search"
+      placeholder="Search your collection..."
+      aria-label="Search collection"
+    >
+    <select id="collection-type" aria-label="Collection type">
+      <option value="figures">Minifigures</option>
+      <option value="sets">LEGO Sets</option>
+    </select>
+    <select id="collection-sort" aria-label="Sort collection">
+      <option value="name">Name A–Z</option>
+      <option value="year">Release year</option>
+    </select>
+    <select id="collection-filter" aria-label="Ownership filter">
+      <option value="all">All items</option>
+      <option value="owned">Owned only</option>
+      <option value="unowned">Not owned</option>
+    </select>
+  </div>
+
+  <p id="collection-count" class="result-count">
+    Loading collection...
+  </p>
+
+  <div id="collection-grid" class="grid">
+    <p class="loading">Loading collection...</p>
+  </div>
+</section>
+
   </main>
 
   <footer>
