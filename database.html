@@ -8,6 +8,67 @@
   <title>LEGO Marvel Database | Benny Bricks</title>
 
   <style>
+    /* CONNECTIONS */
+
+.connections {
+  margin-top: 13px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  text-align: left;
+}
+
+.connections summary {
+  color: #9fcfff;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  text-transform: uppercase;
+  list-style-position: inside;
+}
+
+.connections summary:hover {
+  color: var(--white);
+}
+
+.connection-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.connection-entry {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  background: #101722;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.connection-entry img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.connection-entry div {
+  min-width: 0;
+}
+
+.connection-entry strong {
+  display: block;
+  color: var(--white);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.connection-entry small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
     :root {
       --bg: #10131b;
       --bg2: #171d29;
@@ -745,9 +806,38 @@
   </footer>
 
   <script>
-    let allFigures = [];
-    let allSets = [];
+  let allFigures = [];
+let allSets = [];
+let allConnections = [];
 
+let connectionsByFigure = new Map();
+let connectionsBySet = new Map();
+let figuresById = new Map();
+
+function buildConnectionIndexes() {
+  connectionsByFigure.clear();
+  connectionsBySet.clear();
+
+  figuresById = new Map(
+    allFigures.map(fig => [String(fig.id), fig])
+  );
+
+  allConnections.forEach(connection => {
+    const figureId = String(connection.figureId);
+    const setNumber = String(connection.setNumber);
+
+    if (!connectionsByFigure.has(figureId)) {
+      connectionsByFigure.set(figureId, []);
+    }
+
+    if (!connectionsBySet.has(setNumber)) {
+      connectionsBySet.set(setNumber, []);
+    }
+
+    connectionsByFigure.get(figureId).push(connection);
+    connectionsBySet.get(setNumber).push(connection);
+  });
+}
     /* TAB SWITCHING */
 
     function switchTab(tabName) {
@@ -850,7 +940,100 @@
     }
 
     /* MINIFIGURES */
+function renderFigureConnections(fig) {
+  const connections = connectionsByFigure.get(String(fig.id)) || [];
 
+  if (!connections.length) {
+    return `
+      <details class="connections">
+        <summary>No set connections found</summary>
+      </details>
+    `;
+  }
+
+  const entries = connections
+    .slice()
+    .sort((a, b) =>
+      Number(a.setReleaseYear) - Number(b.setReleaseYear)
+    )
+    .map(connection => `
+      <div class="connection-entry">
+        <div>
+          <strong>${escapeHTML(connection.setName)}</strong>
+          <small>
+            Set ${escapeHTML(connection.setNumber)}
+            · ${escapeHTML(connection.setReleaseYear)}
+            ${Number(connection.qtyOfFigInSet) > 1
+              ? ` · Quantity: ${escapeHTML(connection.qtyOfFigInSet)}`
+              : ""}
+          </small>
+        </div>
+      </div>
+    `).join("");
+
+  return `
+    <details class="connections">
+      <summary>Appears in ${connections.length} set(s)</summary>
+      <div class="connection-list">
+        ${entries}
+      </div>
+    </details>
+  `;
+}
+
+function renderSetConnections(set) {
+  const connections = connectionsBySet.get(String(set.setNumber)) || [];
+
+  if (!connections.length) {
+    return `
+      <details class="connections">
+        <summary>No minifigure connections found</summary>
+      </details>
+    `;
+  }
+
+  const entries = connections
+    .slice()
+    .sort((a, b) =>
+      a.minifigureName.localeCompare(b.minifigureName)
+    )
+    .map(connection => {
+      const figure = figuresById.get(String(connection.figureId));
+      const image = figure ? safeImage(figure.image) : "";
+
+      return `
+        <div class="connection-entry">
+          ${image ? `
+            <img
+              src="${image}"
+              alt="${escapeHTML(connection.minifigureName)}"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            >
+          ` : ""}
+
+          <div>
+            <strong>${escapeHTML(connection.minifigureName)}</strong>
+            <small>
+              ${escapeHTML(connection.figureId)}
+              ${Number(connection.qtyOfFigInSet) > 1
+                ? ` · Quantity: ${escapeHTML(connection.qtyOfFigInSet)}`
+                : ""}
+            </small>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+  return `
+    <details class="connections">
+      <summary>Includes ${connections.length} minifigure connection(s)</summary>
+      <div class="connection-list">
+        ${entries}
+      </div>
+    </details>
+  `;
+}
     function displayFigures() {
       const search = document
         .getElementById("figure-search")
