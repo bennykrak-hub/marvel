@@ -886,7 +886,38 @@ grid-template-columns: repeat(3, minmax(0, 1fr));
     Not affiliated with or endorsed by LEGO or Marvel.
   </footer>
 
-  <script>
+<script type="module">
+  
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+  
+const firebaseConfig = {
+  apiKey: "AIzaSyCeaL2GGFnIpx9nBt1SpJfumPBgSdnXJzo",
+  authDomain: "benny-bricks-marvel-mystery.firebaseapp.com",
+  projectId: "benny-bricks-marvel-mystery",
+  storageBucket: "benny-bricks-marvel-mystery.firebasestorage.app",
+  messagingSenderId: "884248626726",
+  appId: "1:884248626726:web:10e2f65c62001c40d688e7"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
   let allFigures = [];
 let allSets = [];
 let allConnections = [];
