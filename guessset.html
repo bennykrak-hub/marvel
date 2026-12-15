@@ -80,8 +80,14 @@ main{width:min(1080px,calc(100% - 32px));margin:34px auto 70px}.eyebrow{text-ali
     <div class="attempts" id="attempts"><span>ATTEMPTS LEFT</span></div>
     <div class="message" id="message" role="status" aria-live="polite">Today's challenge is loading…</div>
     <div class="guesses" id="guesses"></div>
-    <section class="result" id="result"><h2 id="result-heading">Today's answer</h2><p id="result-note"></p><div class="answer" id="answer"></div></section>
-  </section>
+<section class="result" id="result">
+  <h2 id="result-heading">Today's answer</h2>
+  <p id="result-note"></p>
+  <div class="answer" id="answer"></div>
+  <button class="secondary" id="share-result" type="button" hidden>
+    SHARE RESULT
+  </button>
+</section>  </section>
   <div class="section-title"><h2>YOUR STATS</h2><span id="sync-label">Local progress</span></div>
   <div class="dashboard">
     <div class="stat"><div class="stat-value" id="stat-played">0</div><div class="stat-label">Challenges played</div></div>
@@ -148,6 +154,52 @@ function isLocked(){return !!progress.current?.finished}
 function renderAttempts(){const used=progress.current?.attemptsUsed||0;$('attempts').innerHTML='<span>ATTEMPTS LEFT</span>'+[0,1,2].map(i=>`<i class="attempt-dot ${i<used?'used':''}"></i>`).join('')+`<span>${Math.max(0,3-used)} remaining</span>`}
 function renderGuesses(){const box=$('guesses');box.innerHTML='';(progress.current?.guesses||[]).forEach((g,i)=>{const el=document.createElement('div');el.className='guess-line';el.textContent=`Guess ${i+1}: ${g}`;box.appendChild(el)})}
 function showAnswer(won){$('result').classList.add('show');$('result-heading').textContent=won?'You got it!':'Today’s answer';$('result-note').textContent=won?'Nice work — you identified today’s LEGO Marvel set.':'That was your third guess. Here is the set you were looking for.';$('answer').innerHTML=`<img src="${escapeAttr(dailySet.box)}" alt="Set box art"><div><strong>${escapeHtml(dailySet.name)}</strong><small>Set ${escapeHtml(dailySet.number)} · ${dailySet.year}</small></div>`;const boxImg=$('answer').querySelector('img');boxImg.onerror=()=>{boxImg.remove();const note=document.createElement('small');note.textContent='Set image could not load.';$('answer').appendChild(note)}}
+function shareResult() {
+  const c = progress.current;
+
+  if (!c || !c.finished) return;
+
+  const resultGrid = c.won
+    ? '🟥'.repeat(c.attemptsUsed - 1) + '🟩' + '⬜'.repeat(3 - c.attemptsUsed)
+    : '🟥🟥🟥';
+
+  const resultText = [
+    '🧱 BENNY BRICKS — GUESS THE SET',
+    `📅 ${c.date}`,
+    '',
+    c.won
+      ? `🎉 I guessed it in ${c.attemptsUsed}/3 guesses!`
+      : '❌ I couldn't guess today's set!',
+    resultGrid,
+    '',
+    'Can you beat my score?',
+    window.location.href
+  ].join('\n');
+
+  if (navigator.share) {
+    navigator.share({
+      title: 'Benny Bricks - Guess the Set',
+      text: resultText
+    }).catch(err => {
+      if (err.name !== 'AbortError') {
+        console.error('Sharing failed:', err);
+      }
+    });
+  } else if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(resultText)
+      .then(() => {
+        $('share-result').textContent = 'COPIED!';
+        setTimeout(() => {
+          $('share-result').textContent = 'SHARE RESULT';
+        }, 2000);
+      })
+      .catch(() => {
+        window.prompt('Copy your result:', resultText);
+      });
+  } else {
+    window.prompt('Copy your result:', resultText);
+  }
+}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function escapeAttr(v){return escapeHtml(v)}
 function renderGame(){const grid=$('figure-grid');grid.innerHTML='';dailySet.figures.forEach((f,i)=>{const card=document.createElement('div');card.className='figure-card';card.innerHTML=`<img src="${escapeAttr(f.image)}" alt="Minifigure ${i+1}" loading="lazy">`;const figImg=card.querySelector('img');figImg.onerror=()=>{figImg.removeAttribute('src');figImg.alt='Image unavailable';card.classList.add('image-missing')};grid.appendChild(card)});$('figure-count').textContent=`${dailySet.figures.length} ${dailySet.figures.length===1?'minifigure':'minifigures'} in today's lineup`;const input=$('guess-input');
@@ -159,6 +211,7 @@ renderAttempts();
 renderGuesses();
 if(isLocked()) showAnswer(progress.current.won);
 else $('result').classList.remove('show');
+$('share-result').hidden = !isLocked();
 }
 function finish(won){const c=progress.current;if(!c||c.finished)return;c.finished=true;c.won=won;c.finishedAt=new Date().toISOString();c.score=won?4-c.attemptsUsed:0;const record={date:c.date,attempts:c.attemptsUsed,won,score:c.score};const i=progress.history.findIndex(x=>x.date===c.date);if(i>=0)progress.history[i]=record;else progress.history.push(record);unlockAchievements();saveProgress();renderGame();showAnswer(won);$('message').textContent='Today’s challenge is complete. Come back tomorrow for a new set.'}
 
@@ -261,6 +314,7 @@ guessInput.addEventListener('blur',()=>{
 });
 
 $('submit-guess').addEventListener('click',submitGuess);
+  $('share-result').addEventListener('click', shareResult);
 $('guess-input').addEventListener('change',()=>{
   $('message').textContent='';
 });
