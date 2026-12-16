@@ -316,7 +316,8 @@ $('archive-date').addEventListener('change',event=>{
 
 $('return-today').addEventListener('click',returnToday);
   function mergeProgress(local,cloud){const l=safeProgress(local),c=safeProgress(cloud);const byDate=new Map();[...c.history,...l.history].forEach(x=>{const old=byDate.get(x.date);if(!old||(!old.won&&x.won)||Number(x.score)>Number(old.score))byDate.set(x.date,x)});return {...c,history:[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date)),achievements:{...c.achievements,...l.achievements},current:(l.current?.updatedAt||0)>(c.current?.updatedAt||0)?l.current:c.current,updatedAt:Math.max(l.updatedAt,c.updatedAt)}}
-onAuthStateChanged(auth, async user => {
+populateArchiveDates();
+  onAuthStateChanged(auth, async user => {
   currentUser = user;
   cloudReady = false;
 
