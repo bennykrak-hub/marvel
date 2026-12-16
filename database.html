@@ -1195,7 +1195,19 @@ function renderSetConnections(set) {
       && (!year || String(fig.year) === year)
       && (!team || (fig.teams || []).includes(team));
   });
+const sort = document.getElementById("figure-sort").value;
 
+filtered.sort((a, b) => {
+  if (sort === "newest") {
+    return Number(b.year) - Number(a.year);
+  }
+
+  if (sort === "oldest") {
+    return Number(a.year) - Number(b.year);
+  }
+
+  return String(a.name).localeCompare(String(b.name));
+});
   document.getElementById("figure-count").textContent =
     `SHOWING ${filtered.length} OF ${allFigures.length} MINIFIGURES`;
 
@@ -1246,7 +1258,35 @@ function renderSetConnections(set) {
     return searchable.includes(search)
       && (!year || String(set.releaseYear) === year);
   });
+const sort = document.getElementById("set-sort").value;
 
+filtered.sort((a, b) => {
+  if (sort === "newest") {
+    return Number(b.releaseYear) - Number(a.releaseYear);
+  }
+
+  if (sort === "oldest") {
+    return Number(a.releaseYear) - Number(b.releaseYear);
+  }
+
+  if (sort === "most-pieces") {
+    return Number(b.pieceCount) - Number(a.pieceCount);
+  }
+
+  if (sort === "fewest-pieces") {
+    return Number(a.pieceCount) - Number(b.pieceCount);
+  }
+
+  if (sort === "most-figures") {
+    return Number(b.numberOfFiguresIncluded) - Number(a.numberOfFiguresIncluded);
+  }
+
+  if (sort === "fewest-figures") {
+    return Number(a.numberOfFiguresIncluded) - Number(b.numberOfFiguresIncluded);
+  }
+
+  return String(a.setName).localeCompare(String(b.setName));
+});
   document.getElementById("set-count").textContent =
     `SHOWING ${filtered.length} OF ${allSets.length} SETS`;
 
@@ -1283,7 +1323,8 @@ function renderSetConnections(set) {
         "figure-universe",
         "figure-role",
         "figure-year",
-        "figure-team"
+        "figure-team",
+        "figure-sort"
       ].forEach(id => {
         const element = document.getElementById(id);
 
@@ -1293,7 +1334,7 @@ function renderSetConnections(set) {
         );
       });
 
-      ["set-search", "set-year"].forEach(id => {
+      ["set-search", "set-year", "set-sort"].forEach(id => {
         const element = document.getElementById(id);
 
         element.addEventListener(
