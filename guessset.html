@@ -223,7 +223,7 @@ function renderDashboard(){const s=getStats();$('stat-played').textContent=s.pla
 function isLocked(){return !!progress.current?.finished}
 function renderAttempts(){const used=progress.current?.attemptsUsed||0;$('attempts').innerHTML='<span>ATTEMPTS LEFT</span>'+[0,1,2].map(i=>`<i class="attempt-dot ${i<used?'used':''}"></i>`).join('')+`<span>${Math.max(0,3-used)} remaining</span>`}
 function renderGuesses(){const box=$('guesses');box.innerHTML='';(progress.current?.guesses||[]).forEach((g,i)=>{const el=document.createElement('div');el.className='guess-line';el.textContent=`Guess ${i+1}: ${g}`;box.appendChild(el)})}
-function showAnswer(won){$('result').classList.add('show');$$('result-heading').textContent=won?'You got it!':archiveMode?'Archived challenge answer':'Today’s answer';
+function showAnswer(won){$('result').classList.add('show');$('result-heading').textContent=won?'You got it!':archiveMode?'Archived challenge answer':'Today’s answer';
 $('result-note').textContent=archiveMode
   ?(won?'Nice work — you solved this archived challenge.':'That was your third guess. Here is the archived set.')
   :(won?'Nice work — you identified today’s LEGO Marvel set.':'That was your third guess. Here is the set you were looking for.');$('answer').innerHTML=`<img src="${escapeAttr(dailySet.box)}" alt="Set box art"><div><strong>${escapeHtml(dailySet.name)}</strong><small>Set ${escapeHtml(dailySet.number)} · ${dailySet.year}</small></div>`;const boxImg=$('answer').querySelector('img');boxImg.onerror=()=>{boxImg.remove();const note=document.createElement('small');note.textContent='Set image could not load.';$('answer').appendChild(note)}}
@@ -286,7 +286,7 @@ if(isLocked()) showAnswer(progress.current.won);
 else $('result').classList.remove('show');
 $('share-result').hidden = !isLocked();
 }
-function finish(won){const c=progress.current;if(!c||c.finished)return;c.finished=true;c.won=won;c.finishedAt=new Date().toISOString();c.score=won?4-c.attemptsUsed:0;const record={date:c.date,attempts:c.attemptsUsed,won,score:c.score};const i=progress.history.findIndex(x=>x.date===c.date);if(i>=0)progress.history[i]=record;else progress.history.push(record);unlockAchievements();saveProgress();renderGame();showAnswer(won)$('message').textContent=archiveMode
+function finish(won){const c=progress.current;if(!c||c.finished)return;c.finished=true;c.won=won;c.finishedAt=new Date().toISOString();c.score=won?4-c.attemptsUsed:0;const record={date:c.date,attempts:c.attemptsUsed,won,score:c.score};const i=progress.history.findIndex(x=>x.date===c.date);if(i>=0)progress.history[i]=record;else progress.history.push(record);unlockAchievements();saveProgress();renderGame();showAnswer(won);$('message').textContent=archiveMode
   ?'Archived challenge completed. Your daily stats are unchanged.'
   :'Today’s challenge is complete. Come back tomorrow for a new set.';}
 
