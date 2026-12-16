@@ -494,24 +494,36 @@ async function returnToday(){
       if(user){
         $('account-status').textContent=`Signed in as ${user.displayName||user.email}. Syncing progress…`;
         try{
-          const ref = docFn(db, 'users', user.uid, 'games', 'guessset');
+       const ref = docFn(db, 'users', user.uid, 'games', 'guessset');
 const snap = await getDocFn(ref);
 
+let savedProgress = archiveMode ? dailyProgress : progress;
+
 if (snap.exists()) {
-  progress = mergeProgress(progress, snap.data());
+  savedProgress = mergeProgress(savedProgress, snap.data());
 }
 
-await setDocFn(ref, JSON.parse(JSON.stringify(progress)), { merge: true });
+await setDocFn(ref, JSON.parse(JSON.stringify(savedProgress)), { merge: true });
 
 cloudReady = true;
-localSave();
+
+if (archiveMode) {
+  dailyProgress = savedProgress;
+} else {
+  progress = savedProgress;
+  localSave();
+
+  if (!progress.current || progress.current.date !== dateKey()) {
+    await loadGame();
+  } else {
+    renderGame();
+    renderDashboard();
+  }
+}
 
 $('account-status').textContent =
   `Signed in as ${user.displayName || user.email}. Progress sync is on.`;
 $('sync-label').textContent = 'Cloud synced';
-          if(!progress.current||progress.current.date!==dateKey())await loadGame();
-          else{renderGame();renderDashboard()}
-        }catch(e){console.error(e);$('account-status').textContent='Signed in, but cloud sync could not load. Local progress is kept.';$('sync-label').textContent='Sync unavailable'}
       }else{$('account-status').textContent='Progress saves on this device. Sign in to sync between devices.';$('sync-label').textContent='Local progress'}
     });
   }catch(e){
