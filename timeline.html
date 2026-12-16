@@ -103,7 +103,8 @@ const ACHIEVEMENTS = [
   {id:'five_perfect',name:'Release-Date Master',desc:'Get five perfect timelines',icon:'💎'}
 ];
 let challengeSets=[], placements=Array(5).fill(null), selectedSetId=null, currentUser=null;
-let archiveMode=false, archiveProgress=null, dailyChallengeSets=[];let progress={version:2,history:[],achievements:{},current:null,updatedAt:0};
+let archiveMode=false, archiveProgress=null, dailyChallengeSets=[];
+let dailyProgress=null, dailyPlacements=null, dailySelectedSetId=null;let progress={version:2,history:[],achievements:{},current:null,updatedAt:0};
 let cloudReady=false, saveQueue=Promise.resolve(), gameLoaded=false;
   let midnightTimer = null;
 
