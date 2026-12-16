@@ -524,6 +524,11 @@ if (archiveMode) {
 $('account-status').textContent =
   `Signed in as ${user.displayName || user.email}. Progress sync is on.`;
 $('sync-label').textContent = 'Cloud synced';
+                } catch(e) {
+        console.error('Cloud progress sync failed:', e);
+        $('account-status').textContent = 'Cloud sync failed. Local progress is still available.';
+        $('sync-label').textContent = 'Local progress';
+      }
       }else{$('account-status').textContent='Progress saves on this device. Sign in to sync between devices.';$('sync-label').textContent='Local progress'}
     });
   }catch(e){
