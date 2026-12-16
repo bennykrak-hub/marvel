@@ -225,7 +225,97 @@ function scheduleMidnightRefresh() {
   }, delay);
 }
   async function loadGame(){const key=dateKeyLocal();$('challenge-date').textContent=`DAILY CHALLENGE · ${key} (Local Time)`;try{const response=await fetch('./sets.json',{cache:'no-store'});if(!response.ok)throw new Error('Could not load sets.json');const data=await response.json();const pool=data.filter(s=>s.catalogueStatus==='Main catalogue'&&Number.isFinite(Number(s.releaseYear))&&s.imageUrl&&/^https:\/\/.+/i.test(s.imageUrl));if(pool.length<5)throw new Error('Not enough eligible sets');const random=seededRandom('benny-bricks-timeline-'+key);challengeSets=shuffle(pool,random).slice(0,5);challengeSets=shuffle(challengeSets,random);if(!progress.current||progress.current.date!==key){progress.current={date:key,placements:[null,null,null,null,null],attemptsUsed:0,finished:false,lastCorrectPositions:[],bestScore:0};placements=Array(5).fill(null);saveProgress()}else{const ids=progress.current.placements||[];placements=Array(5).fill(null);ids.forEach((id,i)=>{const set=challengeSets.find(s=>setId(s)===id);if(set&&i<5&&!placements.some(x=>x&&setId(x)===id))placements[i]=set})}gameLoaded=true;renderAll();if(isLocked()){showAnswer();$('score').textContent=`${progress.current.score??progress.current.bestScore??0} / 5 correct`;$('result-note').textContent=progress.current.won?'You already completed today’s challenge.':'You used all three attempts on today’s challenge.';message.textContent='Today’s challenge is complete. Come back tomorrow for a new one.'}else{message.textContent=progress.current.attemptsUsed?`Welcome back! Your order and ${3-progress.current.attemptsUsed} remaining attempts have been restored.`:'All set! Arrange the five boxes from oldest to newest.'}renderDashboard()}catch(e){console.error(e);message.textContent='The set database could not be loaded. Check that sets.json is beside timeline.html, then refresh.'}}
-function mergeProgress(local,cloud){const l=safeProgress(local),c=safeProgress(cloud);const byDate=new Map();[...c.history,...l.history].forEach(x=>{const old=byDate.get(x.date);if(!old||(!old.won&&x.won)||Number(x.score)>Number(old.score))byDate.set(x.date,x)});return {...c,history:[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date)),achievements:{...c.achievements,...l.achievements},current:(l.current?.updatedAt||0)>(c.current?.updatedAt||0)?l.current:c.current,updatedAt:Math.max(l.updatedAt,c.updatedAt)}}
+async function openArchiveChallenge(key){
+  if(!key || archiveMode)return;
+
+  dailyProgress=progress;
+  dailyChallengeSets=challengeSets;
+  dailyPlacements=[...placements];
+  dailySelectedSetId=selectedSetId;
+
+  archiveMode=true;
+  archiveProgress=null;
+
+  try{
+    const response=await fetch('./sets.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Could not load sets.json');
+
+    const data=await response.json();
+    const pool=data.filter(s=>
+      s.catalogueStatus==='Main catalogue' &&
+      Number.isFinite(Number(s.releaseYear)) &&
+      s.imageUrl &&
+      /^https:\/\/.+/i.test(s.imageUrl)
+    );
+
+    const random=seededRandom('benny-bricks-timeline-'+key);
+    challengeSets=shuffle(pool,random).slice(0,5);
+    challengeSets=shuffle(challengeSets,random);
+
+    progress={
+      version:2,
+      history:[],
+      achievements:{},
+      current:{
+        date:key,
+        placements:[null,null,null,null,null],
+        attemptsUsed:0,
+        finished:false,
+        lastCorrectPositions:[],
+        bestScore:0
+      },
+      updatedAt:0
+    };
+
+    archiveProgress=progress.current;
+    placements=Array(5).fill(null);
+    selectedSetId=null;
+
+    $('challenge-date').textContent=`ARCHIVE CHALLENGE · ${key}`;
+    results.classList.remove('show');
+    gameLoaded=true;
+    renderAll();
+    message.textContent='Archived challenge loaded. Your attempts will not affect daily stats.';
+  }catch(error){
+    console.error(error);
+    returnToday();
+    message.textContent='Could not load that archived challenge. Please try again.';
+  }
+}
+
+function returnToday(){
+  if(!archiveMode)return;
+
+  progress=dailyProgress;
+  challengeSets=dailyChallengeSets;
+  placements=dailyPlacements;
+  selectedSetId=dailySelectedSetId;
+
+  archiveMode=false;
+  archiveProgress=null;
+  dailyProgress=null;
+  dailyChallengeSets=[];
+  dailyPlacements=null;
+  dailySelectedSetId=null;
+
+  $('archive-date').value='';
+  $('challenge-date').textContent=`DAILY CHALLENGE · ${dateKeyLocal()} (Local Time)`;
+  results.classList.remove('show');
+
+  renderAll();
+  if(isLocked()){
+    showAnswer();
+  }
+  message.textContent='Back to today’s challenge.';
+  renderDashboard();
+}
+
+$('archive-date').addEventListener('change',event=>{
+  if(event.target.value)openArchiveChallenge(event.target.value);
+});
+
+$('return-today').addEventListener('click',returnToday);
+  function mergeProgress(local,cloud){const l=safeProgress(local),c=safeProgress(cloud);const byDate=new Map();[...c.history,...l.history].forEach(x=>{const old=byDate.get(x.date);if(!old||(!old.won&&x.won)||Number(x.score)>Number(old.score))byDate.set(x.date,x)});return {...c,history:[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date)),achievements:{...c.achievements,...l.achievements},current:(l.current?.updatedAt||0)>(c.current?.updatedAt||0)?l.current:c.current,updatedAt:Math.max(l.updatedAt,c.updatedAt)}}
 onAuthStateChanged(auth, async user => {
   currentUser = user;
   cloudReady = false;
