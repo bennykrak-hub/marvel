@@ -1981,16 +1981,20 @@ buildBoard();
 function storageKey(){
   return 'mmm-daily-'+dailyDate;
 }
+
 function saveDaily(){
   if(mode!=='daily')return;
+
   try{
     localStorage.setItem(storageKey(),JSON.stringify({
-      guesses:guesses.map(g=>g.id),
+      answerId: answer?.id ?? null,
+      guesses: guesses.map(g=>g.id),
       finished,
       hintUsed,
       hintText:$('hintText').textContent
     }));
   }catch(e){}
+
   if(auth.currentUser){
     backupLocalProgress(auth.currentUser).catch(error=>{
       console.error('Automatic cloud save failed:',error);
@@ -2003,6 +2007,15 @@ function loadDaily(){
       localStorage.getItem(storageKey())||'null'
     );
     if(data&&Array.isArray(data.guesses)){
+      // Restore the original daily answer if it was saved.
+      if(data.answerId!==undefined && data.answerId!==null){
+        const savedAnswer=figures.find(
+          f=>String(f.id)===String(data.answerId)
+        );
+        if(savedAnswer){
+          answer=savedAnswer;
+        }
+      }
       guesses=data.guesses
         .map(id=>figures.find(f=>String(f.id)===String(id)))
         .filter(Boolean)
@@ -2015,7 +2028,9 @@ function loadDaily(){
           :'';
       $('hintButton').disabled=hintUsed||finished;
     }
-  }catch(e){}
+  }catch(e){
+    console.warn('Could not restore daily challenge:',e);
+  }
 }
   function savePractice(){
   if(mode!=='practice' || !answer)return;
