@@ -98,10 +98,26 @@ def fetch_catalogue() -> list[dict]:
     return result
 
 
+
 def load_overrides():
-    if not OVERRIDES.exists(): return {}
-    try: return json.loads(OVERRIDES.read_text(encoding="utf-8"))
-    except Exception: return {}
+    if not OVERRIDES.exists():
+        return {}
+
+    try:
+        data = json.loads(OVERRIDES.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(
+            f"Could not read {OVERRIDES.name}: invalid JSON. "
+            "Fix the file before updating the catalogue."
+        ) from exc
+
+    if not isinstance(data, dict):
+        raise RuntimeError(
+            f"{OVERRIDES.name} must contain a JSON object."
+        )
+
+    return data
+
 
 
 def main():
@@ -119,16 +135,18 @@ def main():
 
     # Set metadata: set number base -> year. A figure's set appearances are
     # counted by distinct LEGO set numbers, not inventory versions.
-    set_year={}
-    for row in read_gz_rows(DATA_DIR/"sets.csv.gz"):
-        base=row.get("set_num","").split("-")[0]
-        try: year=int(row.get("year") or 0)
-        except ValueError: year=0
-        if base and year: 
-            set_year[base]=min(set_year.get(base,year),year) 
-            inventory_to_set = {}
-    figure_inventory_ids = defaultdict(set)
 
+    set_year = {}
+    inventory_to_set = {}
+    figure_inventory_ids = defaultdict(set)
+    for row in read_gz_rows(DATA_DIR / "sets.csv.gz"):
+        base = row.get("set_num", "").split("-")[0]
+        try:
+            year = int(row.get("year") or 0)
+        except ValueError:
+            year = 0
+        if base and year:
+            set_year[base] = min(set_year.get(base, year), year)
     for row in read_gz_rows(DATA_DIR / "inventories.csv.gz"):
         iid = row.get("id")
         setnum = row.get("set_num", "")
