@@ -415,8 +415,65 @@ if(!archiveMode){
 }    scheduleMidnightRefresh();
   }, nextMidnight - now + 1000);
 }
-  async function loadGame(){const key=dateKey();dailySet=DATA[dailyIndex(key)];$('challenge-date').textContent=`DAILY CHALLENGE · ${key} (Local Time)`;if(!progress.current||progress.current.date!==key){progress.current={date:key,attemptsUsed:0,guesses:[],finished:false,updatedAt:Date.now()};saveProgress()}else{progress.current.guesses=Array.isArray(progress.current.guesses)?progress.current.guesses:[]}gameReady=true;renderGame();$('message').textContent=isLocked()?'Today’s challenge is complete. Come back tomorrow for a new set.':progress.current.attemptsUsed?`Welcome back! Your ${3-progress.current.attemptsUsed} remaining guesses have been restored.`:'Identify the set using the minifigure lineup above.';renderDashboard()}
-function openArchiveChallenge(key){
+async function loadGame(){
+  const key=dateKey();
+
+  dailySet=DATA[dailyIndex(key)];
+
+  $('challenge-date').textContent=
+    `DAILY CHALLENGE · ${key} (Local Time)`;
+
+  if(!progress.current || progress.current.date!==key){
+    progress.current={
+      date:key,
+      setNumber:dailySet.number,
+      attemptsUsed:0,
+      guesses:[],
+      finished:false,
+      updatedAt:Date.now()
+    };
+
+    saveProgress();
+
+  }else{
+    const savedSetNumber=progress.current.setNumber;
+
+    if(savedSetNumber){
+      const savedSet=DATA.find(
+        set=>set.number===savedSetNumber
+      );
+
+      if(!savedSet){
+        throw new Error(
+          `Saved daily set ${savedSetNumber} is missing from DATA.`
+        );
+      }
+
+      dailySet=savedSet;
+
+    }else{
+      // Keep compatibility with progress saved before this update.
+      progress.current.setNumber=dailySet.number;
+      saveProgress();
+    }
+
+    progress.current.guesses=
+      Array.isArray(progress.current.guesses)
+        ?progress.current.guesses
+        :[];
+  }
+
+  gameReady=true;
+  renderGame();
+
+  $('message').textContent=isLocked()
+    ?'Today’s challenge is complete. Come back tomorrow for a new set.'
+    :progress.current.attemptsUsed
+      ?`Welcome back! Your ${3-progress.current.attemptsUsed} remaining guesses have been restored.`
+      :'Identify the set using the minifigure lineup above.';
+
+  renderDashboard();
+}function openArchiveChallenge(key){
   if(!key)return;
 
   if(!archiveMode){
