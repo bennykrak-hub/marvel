@@ -1095,32 +1095,14 @@ function renderFigureConnections(fig) {
     `;
   }
 
-  const entries = connections
-    .slice()
-    .sort((a, b) =>
-      Number(a.setReleaseYear) - Number(b.setReleaseYear)
-    )
-    .map(connection => `
-      <div class="connection-entry">
-        <div>
-          <strong>${escapeHTML(connection.setName)}</strong>
-          <small>
-            Set ${escapeHTML(connection.setNumber)}
-            · ${escapeHTML(connection.setReleaseYear)}
-            ${Number(connection.qtyOfFigInSet) > 1
-              ? ` · Quantity: ${escapeHTML(connection.qtyOfFigInSet)}`
-              : ""}
-          </small>
-        </div>
-      </div>
-    `).join("");
-
   return `
-    <details class="connections">
+    <details
+      class="connections"
+      data-connection-type="figure"
+      data-connection-id="${escapeHTML(fig.id)}"
+    >
       <summary>Appears in ${connections.length} set(s)</summary>
-      <div class="connection-list">
-        ${entries}
-      </div>
+      <div class="connection-list"></div>
     </details>
   `;
 }
@@ -1136,48 +1118,101 @@ function renderSetConnections(set) {
     `;
   }
 
-  const entries = connections
-    .slice()
-    .sort((a, b) =>
-      a.minifigureName.localeCompare(b.minifigureName)
-    )
-    .map(connection => {
-      const figure = figuresById.get(String(connection.figureId));
-      const image = figure ? safeImage(figure.image) : "";
+  return `
+    <details
+      class="connections"
+      data-connection-type="set"
+      data-connection-id="${escapeHTML(set.setNumber)}"
+    >
+      <summary>Includes ${connections.length} minifigure connection(s)</summary>
+      <div class="connection-list"></div>
+    </details>
+  `;
+}
+  document.addEventListener("toggle", event => {
+  const details = event.target;
 
-      return `
+  if (
+    !details ||
+    details.tagName !== "DETAILS" ||
+    !details.matches(".connections") ||
+    !details.open ||
+    details.dataset.loaded === "true"
+  ) {
+    return;
+  }
+
+  const list = details.querySelector(".connection-list");
+  if (!list) return;
+
+  const id = details.dataset.connectionId;
+  const type = details.dataset.connectionType;
+
+  if (type === "figure") {
+    const connections = connectionsByFigure.get(String(id)) || [];
+
+    list.innerHTML = connections
+      .slice()
+      .sort((a, b) =>
+        Number(a.setReleaseYear) - Number(b.setReleaseYear)
+      )
+      .map(connection => `
         <div class="connection-entry">
-          ${image ? `
-            <img
-              src="${image}"
-              alt="${escapeHTML(connection.minifigureName)}"
-              loading="lazy"
-              onerror="this.style.display='none'"
-            >
-          ` : ""}
-
           <div>
-            <strong>${escapeHTML(connection.minifigureName)}</strong>
+            <strong>${escapeHTML(connection.setName)}</strong>
             <small>
-              ${escapeHTML(connection.figureId)}
+              Set ${escapeHTML(connection.setNumber)}
+              · ${escapeHTML(connection.setReleaseYear)}
               ${Number(connection.qtyOfFigInSet) > 1
                 ? ` · Quantity: ${escapeHTML(connection.qtyOfFigInSet)}`
                 : ""}
             </small>
           </div>
         </div>
-      `;
-    }).join("");
+      `).join("");
 
-  return `
-    <details class="connections">
-      <summary>Includes ${connections.length} minifigure connection(s)</summary>
-      <div class="connection-list">
-        ${entries}
-      </div>
-    </details>
-  `;
-}
+  } else if (type === "set") {
+    const connections = connectionsBySet.get(String(id)) || [];
+
+    list.innerHTML = connections
+      .slice()
+      .sort((a, b) =>
+        a.minifigureName.localeCompare(b.minifigureName)
+      )
+      .map(connection => {
+        const figure = figuresById.get(String(connection.figureId));
+        const image = figure ? safeImage(figure.image) : "";
+
+        return `
+          <div class="connection-entry">
+            ${image ? `
+              <img
+                src="${image}"
+                alt="${escapeHTML(connection.minifigureName)}"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              >
+            ` : ""}
+
+            <div>
+              <strong>${escapeHTML(connection.minifigureName)}</strong>
+              <small>
+                ${escapeHTML(connection.figureId)}
+                ${Number(connection.qtyOfFigInSet) > 1
+                  ? ` · Quantity: ${escapeHTML(connection.qtyOfFigInSet)}`
+                  : ""}
+              </small>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+  } else {
+    return;
+  }
+
+  details.dataset.loaded = "true";
+}, true);
    function displayFigures() {
   const search = document
     .getElementById("figure-search")
