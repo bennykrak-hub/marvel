@@ -224,7 +224,110 @@ function scheduleMidnightRefresh() {
     scheduleMidnightRefresh();
   }, delay);
 }
-  async function loadGame(){const key=dateKeyLocal();$('challenge-date').textContent=`DAILY CHALLENGE · ${key} (Local Time)`;try{const response=await fetch('./sets.json',{cache:'no-store'});if(!response.ok)throw new Error('Could not load sets.json');const data=await response.json();const pool=data.filter(s=>s.catalogueStatus==='Main catalogue'&&Number.isFinite(Number(s.releaseYear))&&s.imageUrl&&/^https:\/\/.+/i.test(s.imageUrl));if(pool.length<5)throw new Error('Not enough eligible sets');const random=seededRandom('benny-bricks-timeline-'+key);challengeSets=shuffle(pool,random).slice(0,5);challengeSets=shuffle(challengeSets,random);if(!progress.current||progress.current.date!==key){progress.current={date:key,placements:[null,null,null,null,null],attemptsUsed:0,finished:false,lastCorrectPositions:[],bestScore:0};placements=Array(5).fill(null);saveProgress()}else{const ids=progress.current.placements||[];placements=Array(5).fill(null);ids.forEach((id,i)=>{const set=challengeSets.find(s=>setId(s)===id);if(set&&i<5&&!placements.some(x=>x&&setId(x)===id))placements[i]=set})}gameLoaded=true;renderAll();if(isLocked()){showAnswer();$('score').textContent=`${progress.current.score??progress.current.bestScore??0} / 5 correct`;$('result-note').textContent=progress.current.won?'You already completed today’s challenge.':'You used all three attempts on today’s challenge.';message.textContent='Today’s challenge is complete. Come back tomorrow for a new one.'}else{message.textContent=progress.current.attemptsUsed?`Welcome back! Your order and ${3-progress.current.attemptsUsed} remaining attempts have been restored.`:'All set! Arrange the five boxes from oldest to newest.'}renderDashboard()}catch(e){console.error(e);message.textContent='The set database could not be loaded. Check that sets.json is beside timeline.html, then refresh.'}}
+
+async function loadGame(){
+  const key=dateKeyLocal();
+  $('challenge-date').textContent=
+    `DAILY CHALLENGE · ${key} (Local Time)`;
+
+  try{
+    const response=await fetch('./sets.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Could not load sets.json');
+
+    const data=await response.json();
+    const pool=data.filter(s=>
+      s.catalogueStatus==='Main catalogue' &&
+      Number.isFinite(Number(s.releaseYear)) &&
+      s.imageUrl &&
+      /^https:\/\/.+/i.test(s.imageUrl)
+    );
+
+    if(pool.length<5)throw new Error('Not enough eligible sets');
+
+    const random=seededRandom('benny-bricks-timeline-'+key);
+    const generated=shuffle(pool,random).slice(0,5);
+    const generatedChallenge=shuffle(generated,random);
+
+    if(!progress.current || progress.current.date!==key){
+      challengeSets=generatedChallenge;
+
+      progress.current={
+        date:key,
+        challengeSetIds:challengeSets.map(setId),
+        placements:[null,null,null,null,null],
+        attemptsUsed:0,
+        finished:false,
+        lastCorrectPositions:[],
+        bestScore:0
+      };
+
+      placements=Array(5).fill(null);
+      saveProgress();
+
+    }else{
+      const savedIds=progress.current.challengeSetIds;
+
+      if(Array.isArray(savedIds) && savedIds.length===5){
+        const savedSets=savedIds.map(id=>
+          pool.find(s=>setId(s)===id)
+        );
+
+        if(savedSets.every(Boolean)){
+          challengeSets=savedSets;
+        }else{
+          throw new Error(
+            'Some sets from your saved daily challenge are no longer in sets.json.'
+          );
+        }
+      }else{
+        // Compatibility with progress saved before this update.
+        challengeSets=generatedChallenge;
+        progress.current.challengeSetIds=challengeSets.map(setId);
+        saveProgress();
+      }
+
+      const ids=progress.current.placements||[];
+      placements=Array(5).fill(null);
+
+      ids.forEach((id,i)=>{
+        const set=challengeSets.find(s=>setId(s)===id);
+
+        if(set && i<5 &&
+           !placements.some(x=>x&&setId(x)===id)){
+          placements[i]=set;
+        }
+      });
+    }
+
+    gameLoaded=true;
+    renderAll();
+
+    if(isLocked()){
+      showAnswer();
+      $('score').textContent=
+        `${progress.current.score??progress.current.bestScore??0} / 5 correct`;
+
+      $('result-note').textContent=
+        progress.current.won
+          ?'You already completed today’s challenge.'
+          :'You used all three attempts on today’s challenge.';
+
+      message.textContent=
+        'Today’s challenge is complete. Come back tomorrow for a new one.';
+    }else{
+      message.textContent=progress.current.attemptsUsed
+        ?`Welcome back! Your order and ${3-progress.current.attemptsUsed} remaining attempts have been restored.`
+        :'All set! Arrange the five boxes from oldest to newest.';
+    }
+
+    renderDashboard();
+
+  }catch(e){
+    console.error(e);
+    message.textContent=
+      'The set database could not be loaded. Check that sets.json is beside timeline.html, then refresh.';
+  }
+}
 async function openArchiveChallenge(key){
   if(!key || archiveMode)return;
 
