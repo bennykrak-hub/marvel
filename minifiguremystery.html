@@ -8,11 +8,11 @@
 
 <meta name="description" content="Test your LEGO Marvel knowledge by identifying mystery minifigures in the Benny Bricks Minifigure Mystery challenge.">
 
-<link rel="canonical" href="https://bennykrak-hub.github.io/lego-marvel/minifiguremystery.html">
+<link rel="canonical" href="https://bennykrak-hub.github.io/marvel/minifiguremystery.html">
 
 <meta property="og:title" content="Marvel Minifigure Mystery | Benny Bricks">
 <meta property="og:description" content="Can you identify the mystery LEGO Marvel minifigure? Play the Benny Bricks challenge.">
-<meta property="og:url" content="https://bennykrak-hub.github.io/lego-marvel/minifiguremystery.html"><style>
+<meta property="og:url" content="https://bennykrak-hub.github.io/marvel/minifiguremystery.html"><style>
 :root{
   color-scheme:dark;
   --bg:#10131b;
@@ -2435,7 +2435,7 @@ $('answerDetails').textContent=details.join(' • ');
   els.guess.disabled=true;
   els.search.disabled=true;
 }
-function shareText(){const won=guesses.some(g=>g.id===answer.id);let s=`Marvel Minifigure Mystery · ${mode==='daily'?dailyDate:'Practice Round'}\n${won?guesses.length+'/8':'X/8'}\n`;guesses.forEach(g=>{const cs=clues(g,answer);s+=cs.map(c=>c.status==='good'?'🟩':c.status==='partial'?'🟨':c.status==='bad'?'🟥':'⬜').join('')+'\n'});s+='Play:https://bennykrak-hub.github.io/lego-marvel/';return s}
+function shareText(){const won=guesses.some(g=>g.id===answer.id);let s=`Marvel Minifigure Mystery · ${mode==='daily'?dailyDate:'Practice Round'}\n${won?guesses.length+'/8':'X/8'}\n`;guesses.forEach(g=>{const cs=clues(g,answer);s+=cs.map(c=>c.status==='good'?'🟩':c.status==='partial'?'🟨':c.status==='bad'?'🟥':'⬜').join('')+'\n'});s+='Play:https://bennykrak-hub.github.io/marvel/';return s}
 async function share(){const txt=shareText();try{if(navigator.share)await navigator.share({text:txt});else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);showNotice('Result copied to clipboard!')}else{window.prompt('Copy your result:',txt)}}catch(e){if(e.name!=='AbortError')showNotice('Could not share automatically. You can copy the result from the prompt.')}}
 function newPractice(){
   localStorage.removeItem('mmm-practice');
