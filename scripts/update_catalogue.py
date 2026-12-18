@@ -232,9 +232,22 @@ def main():
         }
         output.append(figure)
     output.sort(key=lambda f:(f["year"] or 0,f["name"].casefold(),f["id"]),reverse=True)
-    OUT.write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding="utf-8")
+  
+    if len(output) < 600:
+        raise RuntimeError(
+            f"Output contains only {len(output)} figures; "
+            "refusing to overwrite the existing catalogue."
+        )
+
+    temp_out = OUT.with_suffix(".json.tmp")
+    temp_out.write_text(
+        json.dumps(output, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+    temp_out.replace(OUT)
+
     print(f"Wrote {len(output)} catalogue figures to {OUT}")
-    if len(output)<600: raise RuntimeError("Output count unexpectedly low; refusing to treat this as a full catalogue.")
+
 
 
 def name_key(value):
