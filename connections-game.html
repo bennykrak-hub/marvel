@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071326">
+  <title>Connections | Benny Bricks</title>
+  <meta name="description" content="Find four groups of four in the Benny Bricks LEGO Marvel Connections game.">
+  <link rel="stylesheet" href="connections-theme.css">
+  <style>
+    .puzzle-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .puzzle-tile {
+      min-height: 90px;
+      padding: 10px 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 2px solid #355577;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #1b3554, #10233d);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .15s ease;
+    }
+
+    .puzzle-tile:hover {
+      border-color: #f5c542;
+      transform: translateY(-2px);
+    }
+
+    .puzzle-tile.selected {
+      color: #071326;
+      background: #f5c542;
+      border-color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .puzzle-tile:disabled {
+      cursor: default;
+      opacity: .5;
+    }
+
+    .solved-groups {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .solved-group {
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      color: #10131b;
+      font-weight: 900;
+    }
+
+    .solved-group h3 {
+      margin: 0 0 5px;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+
+    .solved-group p {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .solved-group.yellow { background: #f5c542; }
+    .solved-group.green { background: #55bd83; }
+    .solved-group.blue { background: #65a9e8; }
+    .solved-group.purple { background: #b69ae8; }
+
+    .game-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mistakes {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mistake-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #f5c542;
+      border: 1px solid #fff8;
+    }
+
+    .mistake-dot.used {
+      background: #39465a;
+      border-color: #596a82;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .message {
+      min-height: 25px;
+      margin: 15px 0;
+      text-align: center;
+      font-weight: 800;
+      color: #f5c542;
+    }
+
+    .instructions {
+      padding: 15px;
+      margin-top: 20px;
+      background: #10233d;
+      border: 1px solid #355577;
+      border-radius: 8px;
+      color: #b5c3d5;
+      line-height: 1.6;
+    }
+
+    .instructions strong {
+      color: white;
+    }
+
+    .game-card {
+      padding: 20px;
+      background: #10233d;
+      border: 1px solid #355577;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .puzzle-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .puzzle-tile {
+        min-height: 75px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">BENNY BRICKS</a>
+    <a class="back" href="index.html">← All games</a>
+  </header>
+
+  <main>
+    <div class="eyebrow">Daily LEGO Marvel puzzle</div>
+    <h1>Connections</h1>
+    <p class="intro">
+      Find the hidden connections! Sort the 16 tiles into four groups
+      of four. Each group has something in common.
+    </p>
+
+    <div class="date-line">FOUR GROUPS. SIXTEEN TILES. FOUR MISTAKES.</div>
+
+    <section class="game-card">
+      <div class="game-heading">
+        <h2>Find the groups</h2>
+        <div>
+          <strong>Mistakes:</strong>
+          <span id="mistake-count">0 / 4</span>
+        </div>
+      </div>
+
+      <div class="mistakes" id="mistake-dots" aria-label="Four mistakes available">
+        <span class="mistake-dot"></span>
+        <span class="mistake-dot"></span>
+        <span class="mistake-dot"></span>
+        <span class="mistake-dot"></span>
+      </div>
+
+      <div class="solved-groups" id="solved-groups"></div>
+
+      <div class="puzzle-board" id="puzzle-board"></div>
+
+      <div class="message" id="message" role="status" aria-live="polite">
+        Select four tiles that belong together.
+      </div>
+
+      <div class="controls">
+        <button class="secondary" id="shuffle-button" type="button">SHUFFLE</button>
+        <button class="secondary" id="deselect-button" type="button">DESELECT ALL</button>
+        <button class="primary" id="submit-button" type="button" disabled>SUBMIT</button>
+      </div>
+    </section>
+
+    <section class="instructions">
+      <strong>How to play:</strong>
+      Select four tiles that share a connection, then press Submit.
+      Find all four groups to win. You can make up to four mistakes.
+      The groups in this first version are a sample puzzle.
+    </section>
+
+    <div class="footer">
+      Benny Bricks Connections · LEGO Marvel fan game
+    </div>
+  </main>
+
+  <script>
+    const groups = [
+      {
+        name: "The Avengers",
+        description: "Hulk · Iron Man · Thor · Captain America",
+        color: "yellow",
+        tiles: ["Hulk", "Iron Man", "Thor", "Captain America"]
+      },
+      {
+        name: "X-Men",
+        description: "Wolverine · Cyclops · Storm · Jean Grey",
+        color: "green",
+        tiles: ["Wolverine", "Cyclops", "Storm", "Jean Grey"]
+      },
+      {
+        name: "Guardians of the Galaxy",
+        description: "Star-Lord · Gamora · Drax · Rocket",
+        color: "blue",
+        tiles: ["Star-Lord", "Gamora", "Drax", "Rocket"]
+      },
+      {
+        name: "Spider-Man villains",
+        description: "Green Goblin · Doctor Octopus · Sandman · Mysterio",
+        color: "purple",
+        tiles: ["Green Goblin", "Doctor Octopus", "Sandman", "Mysterio"]
+      }
+    ];
+
+    let tiles = groups.flatMap(group =>
+      group.tiles.map(name => ({
+        name,
+        group: group.name,
+        solved: false
+      }))
+    );
+
+    let selected = [];
+    let mistakes = 0;
+    let solved = [];
+
+    const board = document.getElementById("puzzle-board");
+    const solvedArea = document.getElementById("solved-groups");
+    const message = document.getElementById("message");
+    const submitButton = document.getElementById("submit-button");
+
+    function shuffle(array) {
+      const copy = [...array];
+
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+
+      return copy;
+    }
+
+    function render() {
+      board.innerHTML = "";
+
+      tiles.filter(tile => !tile.solved).forEach(tile => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "puzzle-tile";
+
+        if (selected.includes(tile.name)) {
+          button.classList.add("selected");
+        }
+
+        button.textContent = tile.name;
+        button.setAttribute("aria-pressed", selected.includes(tile.name));
+
+        button.addEventListener("click", () => toggleTile(tile.name));
+        board.appendChild(button);
+      });
+
+      renderSolvedGroups();
+
+      document.getElementById("mistake-count").textContent =
+        `${mistakes} / 4`;
+
+      document.querySelectorAll(".mistake-dot").forEach((dot, index) => {
+        dot.classList.toggle("used", index < mistakes);
+      });
+
+      submitButton.disabled = selected.length !== 4 || solved.length === 4;
+    }
+
+    function renderSolvedGroups() {
+      solvedArea.innerHTML = "";
+
+      solved.forEach(group => {
+        const panel = document.createElement("div");
+        panel.className = `solved-group ${group.color}`;
+
+        const heading = document.createElement("h3");
+        heading.textContent = group.name;
+
+        const description = document.createElement("p");
+        description.textContent = group.description;
+
+        panel.append(heading, description);
+        solvedArea.appendChild(panel);
+      });
+    }
+
+    function toggleTile(name) {
+      if (solved.length === 4) return;
+
+      if (selected.includes(name)) {
+        selected = selected.filter(tile => tile !== name);
+      } else {
+        if (selected.length === 4) return;
+        selected.push(name);
+      }
+
+      message.textContent = "";
+      render();
+    }
+
+    function submitGuess() {
+      if (selected.length !== 4 || solved.length === 4) return;
+
+      const matchingGroup = groups.find(group =>
+        !solved.some(done => done.name === group.name) &&
+        group.tiles.every(tile => selected.includes(tile))
+      );
+
+      if (matchingGroup) {
+        solved.push(matchingGroup);
+        tiles.forEach(tile => {
+          if (matchingGroup.tiles.includes(tile.name)) {
+            tile.solved = true;
+          }
+        });
+
+        selected = [];
+        message.textContent = `Correct! You found ${matchingGroup.name}.`;
+
+        if (solved.length === 4) {
+          message.textContent = "YOU WON! All four connections found!";
+        }
+      } else {
+        mistakes++;
+        selected = [];
+
+        if (mistakes >= 4) {
+          message.textContent = "Game over! You used all four mistakes.";
+          revealAnswers();
+        } else {
+          message.textContent = "Not quite. Try another combination!";
+        }
+      }
+
+      render();
+
+      if (mistakes >= 4) {
+        submitButton.disabled = true;
+        document.querySelectorAll(".puzzle-tile").forEach(tile => {
+          tile.disabled = true;
+        });
+      }
+    }
+
+    function revealAnswers() {
+      groups.forEach(group => {
+        if (!solved.some(done => done.name === group.name)) {
+          solved.push(group);
+        }
+      });
+      tiles.forEach(tile => tile.solved = true);
+      renderSolvedGroups();
+      board.innerHTML = "";
+    }
+
+    document.getElementById("shuffle-button").addEventListener("click", () => {
+      tiles = shuffle(tiles);
+      render();
+    });
+
+    document.getElementById("deselect-button").addEventListener("click", () => {
+      selected = [];
+      render();
+    });
+
+    submitButton.addEventListener("click", submitGuess);
+
+    tiles = shuffle(tiles);
+    render();
+  </script>
+</body>
+</html>
