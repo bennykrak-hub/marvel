@@ -108,8 +108,7 @@
       projectId: "benny-bricks-marvel-mystery",
       storageBucket: "benny-bricks-marvel-mystery.firebasestorage.app",
       messagingSenderId: "884248626726",
-      appId: "1:884248626:web:10e2f65c62001c40d688e7"
-    };
+appId: "1:884248626726:web:10e2f65c62001c40d688e7"    };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -131,6 +130,8 @@
     let remainingTiles = [];
     let mistakes = 0;
     let finished = false;
+    $("shuffleButton").disabled = false;
+$("deselectButton").disabled = false;
     let currentUser = null;
     let saveQueue = Promise.resolve();
 
