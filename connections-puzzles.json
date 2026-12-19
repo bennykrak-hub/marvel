@@ -1,0 +1,54 @@
+
+{
+  "puzzles": [
+    {
+      "id": "sample-001",
+      "groups": [
+        {
+          "name": "The Avengers",
+          "description": "Hulk · Iron Man · Thor · Captain America",
+          "color": "yellow",
+          "tiles": [
+            "Hulk",
+            "Iron Man",
+            "Thor",
+            "Captain America"
+          ]
+        },
+        {
+          "name": "X-Men",
+          "description": "Wolverine · Cyclops · Storm · Jean Grey",
+          "color": "green",
+          "tiles": [
+            "Wolverine",
+            "Cyclops",
+            "Storm",
+            "Jean Grey"
+          ]
+        },
+        {
+          "name": "Guardians of the Galaxy",
+          "description": "Star-Lord · Gamora · Drax · Rocket",
+          "color": "blue",
+          "tiles": [
+            "Star-Lord",
+            "Gamora",
+            "Drax",
+            "Rocket"
+          ]
+        },
+        {
+          "name": "Spider-Man villains",
+          "description": "Green Goblin · Doctor Octopus · Sandman · Mysterio",
+          "color": "purple",
+          "tiles": [
+            "Green Goblin",
+            "Doctor Octopus",
+            "Sandman",
+            "Mysterio"
+          ]
+        }
+      ]
+    }
+  ]
+}
