@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minifigure Comparison | Benny Bricks</title>
+
+<style>
+:root {
+  --bg:#10131b;
+  --panel:#202938;
+  --red:#e62429;
+  --blue:#1787df;
+  --white:#f8f8fb;
+  --muted:#b7c0ce;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font:15px/1.5 system-ui,sans-serif;
+}
+
+header {
+  padding:18px;
+  background:#0d1119;
+  border-bottom:3px solid var(--red);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+header a { color:white; text-decoration:none; }
+
+main {
+  max-width:1050px;
+  margin:auto;
+  padding:30px 18px;
+}
+
+h1 {
+  text-transform:uppercase;
+  font-size:clamp(30px,5vw,48px);
+  margin-bottom:5px;
+}
+
+.subtitle { color:var(--muted); }
+
+.controls {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin:25px 0;
+}
+
+select,button {
+  width:100%;
+  padding:13px;
+  border-radius:5px;
+  border:1px solid #536176;
+  background:var(--panel);
+  color:white;
+  font:inherit;
+}
+
+button {
+  background:var(--red);
+  border:0;
+  font-weight:900;
+  cursor:pointer;
+}
+
+button:hover { filter:brightness(1.15); }
+
+.comparison {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid #46546a;
+  border-radius:8px;
+  padding:18px;
+  text-align:center;
+  min-width:0;
+}
+
+.card img {
+  height:220px;
+  max-width:100%;
+  object-fit:contain;
+  margin:10px auto;
+}
+
+.card h2 { font-size:19px; }
+
+.card p {
+  padding:8px;
+  margin:5px 0;
+  background:#151c28;
+  border-radius:4px;
+}
+
+.card strong { color:#9fcfff; }
+
+.result {
+  text-align:center;
+  color:var(--muted);
+  margin:20px 0;
+}
+
+@media(max-width:600px) {
+  .controls { grid-template-columns:1fr; }
+  .comparison { grid-template-columns:1fr 1fr; }
+  .card { padding:9px; }
+  .card img { height:150px; }
+  .card h2 { font-size:14px; }
+  .card p { font-size:11px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <strong>BENNY BRICKS</strong>
+  <a href="database.html">← Back to Database</a>
+</header>
+
+<main>
+  <h1>Minifigure Comparison</h1>
+  <p class="subtitle">
+    Choose two LEGO Marvel minifigures and compare them.
+  </p>
+
+  <div class="controls">
+    <select id="figure1">
+      <option value="">Choose first minifigure</option>
+    </select>
+
+    <select id="figure2">
+      <option value="">Choose second minifigure</option>
+    </select>
+  </div>
+
+  <button id="compare">COMPARE MINIFIGURES</button>
+
+  <p class="result" id="status">
+    Select two minifigures to get started.
+  </p>
+
+  <div class="comparison" id="comparison"></div>
+</main>
+
+<script>
+let figures = [];
+
+const first = document.getElementById("figure1");
+const second = document.getElementById("figure2");
+const output = document.getElementById("comparison");
+const status = document.getElementById("status");
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function safeImage(url) {
+  return /^https:\/\//i.test(String(url || ""))
+    ? escapeHTML(url)
+    : "";
+}
+
+async function loadFigures() {
+  try {
+    const response = await fetch("./figures.json");
+
+    if (!response.ok) throw new Error("Database unavailable");
+
+    figures = await response.json();
+
+    if (!Array.isArray(figures)) throw new Error("Invalid data");
+
+    figures.sort((a,b) => a.name.localeCompare(b.name));
+
+    figures.forEach(fig => {
+      [first,second].forEach(select => {
+        const option = document.createElement("option");
+        option.value = fig.id;
+        option.textContent = `${fig.name} (${fig.year})`;
+        select.appendChild(option);
+      });
+    });
+
+    status.textContent = `${figures.length} minifigures available to compare.`;
+
+  } catch(error) {
+    console.error(error);
+    status.textContent = "Could not load the minifigure database.";
+  }
+}
+
+function createCard(fig) {
+  const image = safeImage(fig.image);
+
+  return `
+    <article class="card">
+      <h2>${escapeHTML(fig.name)}</h2>
+
+      ${image ? `
+        <img src="${image}"
+             alt="${escapeHTML(fig.name)}"
+             onerror="this.style.visibility='hidden'">
+      ` : ""}
+
+      <p><strong>Release year:</strong> ${escapeHTML(fig.year)}</p>
+      <p><strong>Universe:</strong> ${escapeHTML(fig.universe)}</p>
+      <p><strong>Role:</strong> ${escapeHTML(fig.role)}</p>
+      <p><strong>Teams:</strong> ${escapeHTML((fig.teams || []).join(", ") || "None listed")}</p>
+      <p><strong>Sets:</strong> ${escapeHTML(fig.sets)}</p>
+      <p><strong>Leg printing:</strong> ${escapeHTML(fig.legs)}</p>
+      <p><strong>ID:</strong> ${escapeHTML(fig.id)}</p>
+    </article>
+  `;
+}
+
+function compareFigures() {
+  const a = figures.find(fig => fig.id === first.value);
+  const b = figures.find(fig => fig.id === second.value);
+
+  if (!a || !b) {
+    status.textContent = "Please select two minifigures.";
+    output.innerHTML = "";
+    return;
+  }
+
+  if (a.id === b.id) {
+    status.textContent = "Choose two different minifigures.";
+    output.innerHTML = "";
+    return;
+  }
+
+  output.innerHTML = createCard(a) + createCard(b);
+
+  status.textContent = "MINIFIGURE COMPARISON";
+}
+
+document.getElementById("compare")
+  .addEventListener("click", compareFigures);
+
+loadFigures();
+</script>
+
+</body>
+</html>
