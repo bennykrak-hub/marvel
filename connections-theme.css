@@ -42,11 +42,80 @@ body {
   background-attachment: fixed;
 }
 
-a {
-  color: inherit;
+/* LEGO MARVEL DECORATIVE IMAGES */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 125px;
+  bottom: 24px;
+  width: clamp(105px, 12vw, 165px);
+  z-index: 0;
+  pointer-events: none;
+
+  background-repeat: no-repeat;
+  background-size:
+    112px auto,
+    105px auto,
+    112px auto,
+    105px auto;
+
+  opacity: .68;
+  filter: drop-shadow(0 8px 12px #0008);
+}
+
+body::before {
+  left: max(12px, calc((100vw - 1320px) / 2));
+
+  background-image:
+    url("https://cdn.rebrickable.com/media/sets/fig-001953.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/fig-013379.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/fig-011407.jpg"),
+    url("https://img.bricklink.com/M/sh1158.jpg");
+
+  background-position:
+    8px 2%,
+    30px 31%,
+    0 61%,
+    28px 88%;
+}
+
+body::after {
+  right: max(12px, calc((100vw - 1320px) / 2));
+
+  background-image:
+    url("https://cdn.rebrickable.com/media/sets/76038-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76005-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76032-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76261-1.jpg");
+
+  background-position:
+    25px 2%,
+    0 31%,
+    25px 61%,
+    0 88%;
+}
+
+/* Keep interface above decoration */
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1180px) {
+  body::before,
+  body::after {
+    display: none;
+  }
 }
 
 /* HEADER */
+
+a {
+  color: inherit;
+}
 
 .site-header {
   display: flex;
@@ -54,7 +123,6 @@ a {
   justify-content: space-between;
   gap: 16px;
   padding: 17px max(5vw, 18px);
-
   background: #061124ed;
   border-bottom: 3px solid var(--red);
   box-shadow: 0 5px 18px #0007;
@@ -121,10 +189,8 @@ h1 {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-
   padding: 12px;
   margin: 18px 0;
-
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 9px;
@@ -160,7 +226,6 @@ h1 {
     radial-gradient(circle, #ffffff0b 2px, transparent 2.5px)
     0 0 / 22px 22px,
     linear-gradient(145deg, #172b46, #0b1423);
-
   border: 2px solid #394b65;
   border-radius: 10px;
   box-shadow: 6px 6px 0 var(--red), 9px 9px 0 #05070b;
@@ -184,7 +249,7 @@ h1 {
   font-size: 13px;
 }
 
-/* MISTAKE INDICATORS */
+/* MISTAKES */
 
 .mistakes {
   display: flex;
@@ -223,22 +288,17 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: 10px 6px;
-
   color: white;
   background: linear-gradient(145deg, #243d5b, #14263e);
-
   border: 2px solid #49617e;
   border-radius: 7px;
   box-shadow: 0 4px 0 #07101d;
-
   font-size: 13px;
   font-weight: 900;
   text-align: center;
   text-transform: uppercase;
   overflow-wrap: anywhere;
-
   cursor: pointer;
   user-select: none;
   transition: transform .13s, background .13s, border-color .13s;
@@ -370,7 +430,7 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* GAME MESSAGES */
+/* MESSAGES */
 
 .message {
   min-height: 25px;
