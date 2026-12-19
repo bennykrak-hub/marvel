@@ -120,7 +120,8 @@ appId: "1:884248626726:web:10e2f65c62001c40d688e7"    };
 
     const $ = id => document.getElementById(id);
 
-    let puzzleBank = [];
+let puzzleBank = [];
+let categoryPool = [];   
     let progress = loadProgress();
     let currentPuzzle = null;
     let currentPuzzleId = "";
@@ -250,75 +251,327 @@ $("deselectButton").disabled = false;
       }
     });
 
-    async function loadPuzzleBank() {
-      try {
-        const response = await fetch("connections-puzzles.json");
-        if (!response.ok) throw new Error("Could not load puzzle file");
+  
+async function loadPuzzleBank() {
+  try {
+    const [figuresResponse, setsResponse] = await Promise.all([
+      fetch("figures.json"),
+      fetch("sets.json")
+    ]);
 
-        const data = await response.json();
-        puzzleBank = data.puzzles || [];
-
-        if (!puzzleBank.length) throw new Error("No puzzles found");
-
-        startDailyPuzzle();
-      } catch (error) {
-        console.error(error);
-        $("puzzleTitle").textContent = "Puzzle loading error";
-        $("message").textContent =
-          "The puzzle file could not be loaded. Check connections-puzzles.json.";
-      }
+    if (!figuresResponse.ok || !setsResponse.ok) {
+      throw new Error("Could not load the figure or set database.");
     }
 
-    function dateString(date = new Date()) {
-      const year = date.getFullYear();
-      const month = String(date.getMonth() + 1).padStart(2, "0");
-      const day = String(date.getDate()).padStart(2, "0");
-      return `${year}-${month}-${day}`;
+    const [figures, sets] = await Promise.all([
+      figuresResponse.json(),
+      setsResponse.json()
+    ]);
+
+    categoryPool = buildCategoryPool(figures, sets);
+
+    if (categoryPool.length < 4) {
+      throw new Error("Not enough valid categories were found.");
     }
 
-    function dayNumber(dateText) {
-      const start = new Date(`${START_DATE}T00:00:00Z`);
-      const target = new Date(`${dateText}T00:00:00Z`);
-      return Math.floor((target - start) / 86400000);
+    startDailyPuzzle();
+
+  } catch (error) {
+    console.error("Puzzle generation error:", error);
+    $("puzzleTitle").textContent = "Puzzle loading error";
+    $("message").textContent =
+      "Could not generate a puzzle. Check figures.json and sets.json.";
+  }
+}
+
+function buildCategoryPool(figures, sets) {
+  const categories = [];
+  const signatures = new Set();
+
+  function addCategory(name, description, kind, records) {
+    const valid = records.filter(item =>
+      item &&
+      typeof item.name === "string" &&
+      item.name.trim() &&
+      typeof item.image === "string" &&
+      item.image.trim()
+    );
+
+    const unique = [...new Map(
+      valid.map(item => [item.name.toLowerCase(), item])
+    ).values()];
+
+    if (unique.length < 4) return;
+
+    const signature = unique
+      .map(item => item.name.toLowerCase())
+      .sort()
+      .join("|");
+
+    if (signatures.has(signature)) return;
+    signatures.add(signature);
+
+    categories.push({
+      name,
+      description,
+      kind,
+      records: unique
+    });
+  }
+
+  function groupFigures(field, label, kind) {
+    const groups = new Map();
+
+    figures.forEach(figure => {
+      const value = figure[field];
+
+      if (value === undefined || value === null || value === "") return;
+
+      const key = String(value);
+
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push({
+        name: figure.name,
+        image: figure.image
+      });
+    });
+
+    groups.forEach((records, value) => {
+      addCategory(
+        `${label}: ${value}`,
+        `LEGO Marvel minifigures with ${label.toLowerCase()} ${value}.`,
+        kind,
+        records
+      );
+    });
+  }
+
+  // Figure categories
+  const teams = new Map();
+
+  figures.forEach(figure => {
+    if (!Array.isArray(figure.teams)) return;
+
+    figure.teams.forEach(team => {
+      if (!teams.has(team)) teams.set(team, []);
+
+      teams.get(team).push({
+        name: figure.name,
+        image: figure.image
+      });
+    });
+  });
+
+  teams.forEach((records, team) => {
+    addCategory(
+      team,
+      `Figures associated with ${team}.`,
+      "team",
+      records
+    );
+  });
+
+  groupFigures("year", "Release year", "year");
+  groupFigures("universe", "Universe", "universe");
+  groupFigures("role", "Character role", "role");
+  groupFigures("legs", "Leg type", "legs");
+  groupFigures("sets", "Number of sets", "set-count");
+
+  // Set categories
+  const validSets = sets.filter(set =>
+    set.catalogueStatus === "Main catalogue"
+  );
+
+  function groupSets(field, label, kind) {
+    const groups = new Map();
+
+    validSets.forEach(set => {
+      const value = set[field];
+
+      if (value === undefined || value === null || value === "") return;
+
+      const key = String(value);
+
+      if (!groups.has(key)) groups.set(key, []);
+
+      groups.get(key).push({
+        name: set.setName,
+        image: set.imageUrl
+      });
+    });
+
+    groups.forEach((records, value) => {
+      addCategory(
+        `${label}: ${value}`,
+        `LEGO Marvel sets with ${label.toLowerCase()} ${value}.`,
+        kind,
+        records
+      );
+    });
+  }
+
+  groupSets("releaseYear", "Set release year", "set-year");
+  groupSets("numberOfFiguresIncluded", "Minifigure count", "figure-count");
+
+  // Piece-count ranges
+  const pieceRanges = [
+    { min: 1, max: 99, label: "Under 100 pieces" },
+    { min: 100, max: 299, label: "100–299 pieces" },
+    { min: 300, max: 599, label: "300–599 pieces" },
+    { min: 600, max: 999, label: "600–999 pieces" },
+    { min: 1000, max: Infinity, label: "1,000+ pieces" }
+  ];
+
+  pieceRanges.forEach(range => {
+    const records = validSets
+      .filter(set =>
+        Number(set.pieceCount) >= range.min &&
+        Number(set.pieceCount) <= range.max
+      )
+      .map(set => ({
+        name: set.setName,
+        image: set.imageUrl
+      }));
+
+    addCategory(
+      range.label,
+      `LEGO Marvel sets with ${range.label.toLowerCase()}.`,
+      "piece-range",
+      records
+    );
+  });
+
+  return categories;
+}
+
+function seededRandom(seed) {
+  let value = seed >>> 0;
+
+  return function() {
+    value = (value * 1664525 + 1013904223) >>> 0;
+    return value / 4294967296;
+  };
+}
+
+function hashSeed(text) {
+  let hash = 2166136261;
+
+  for (let i = 0; i < text.length; i++) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+
+  return hash >>> 0;
+}
+
+function sampleFour(records, random) {
+  const copy = [...records];
+
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+
+  return copy.slice(0, 4);
+}
+
+function generatePuzzle(seed) {
+  const random = seededRandom(seed);
+
+  // Try many combinations to avoid repeated tiles.
+  for (let attempt = 0; attempt < 1500; attempt++) {
+    const available = [...categoryPool];
+
+    // Shuffle categories.
+    for (let i = available.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [available[i], available[j]] = [available[j], available[i]];
     }
 
-    function puzzleForDate(dateText) {
-      const day = dayNumber(dateText);
-      if (day < 0 || !puzzleBank.length) return null;
-      return puzzleBank[day % puzzleBank.length];
+    const chosen = [];
+    const usedNames = new Set();
+    const usedKinds = new Set();
+
+    for (const category of available) {
+      if (chosen.length === 4) break;
+      if (usedKinds.has(category.kind)) continue;
+
+      const options = sampleFour(category.records, random);
+
+      const names = options.map(item => item.name.toLowerCase());
+
+      if (names.some(name => usedNames.has(name))) continue;
+
+      chosen.push({
+        name: category.name,
+        description: category.description,
+        kind: category.kind,
+        tiles: options,
+        color: ["yellow", "green", "blue", "purple"][chosen.length]
+      });
+
+      names.forEach(name => usedNames.add(name));
+      usedKinds.add(category.kind);
     }
 
-    function startDailyPuzzle(dateText = dateString(), archive = false) {
-      const puzzle = puzzleForDate(dateText);
-
-      if (!puzzle) {
-        $("archiveMessage").textContent =
-          "That date is outside the available puzzle archive.";
-        return;
-      }
-
-      currentMode = archive ? "archive" : "daily";
-      currentPuzzleId = `${dateText}-${puzzle.id}`;
-      loadGame(puzzle, dateText);
+    if (chosen.length === 4) {
+      return {
+        id: `generated-${seed}`,
+        groups: chosen
+      };
     }
+  }
 
-    function startPractice() {
-      if (!puzzleBank.length) return;
+  throw new Error(
+    "Could not find four compatible categories. Try again."
+  );
+}
 
-      let choice = puzzleBank[Math.floor(Math.random() * puzzleBank.length)];
+function dateString(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
 
-      if (puzzleBank.length > 1 && currentPuzzle) {
-        let attempts = 0;
-        while (choice.id === currentPuzzle.id && attempts < 10) {
-          choice = puzzleBank[Math.floor(Math.random() * puzzleBank.length)];
-          attempts++;
-        }
-      }
+  return `${year}-${month}-${day}`;
+}
 
-      currentMode = "practice";
-      currentPuzzleId = `practice-${Date.now()}-${choice.id}`;
-      loadGame(choice, null);
-    }
+function puzzleForDate(dateText) {
+  if (!categoryPool.length) return null;
+
+  return generatePuzzle(hashSeed(`daily-${dateText}`));
+}
+
+function startDailyPuzzle(dateText = dateString(), archive = false) {
+  const puzzle = puzzleForDate(dateText);
+
+  if (!puzzle) {
+    $("archiveMessage").textContent =
+      "Could not generate a puzzle for that date.";
+    return;
+  }
+
+  currentMode = archive ? "archive" : "daily";
+  currentPuzzleId = `${dateText}-${puzzle.id}`;
+
+  loadGame(puzzle, dateText);
+}
+
+function startPractice() {
+  if (!categoryPool.length) return;
+
+  try {
+    const seed = Math.floor(Math.random() * 4294967295);
+    const puzzle = generatePuzzle(seed);
+
+    currentMode = "practice";
+    currentPuzzleId = `practice-${Date.now()}-${puzzle.id}`;
+
+    loadGame(puzzle, null);
+  } catch (error) {
+    console.error(error);
+    $("message").textContent = "Could not generate a practice puzzle.";
+  }
+}
 
     function loadGame(puzzle, dateText) {
       currentPuzzle = puzzle;
