@@ -243,6 +243,7 @@ async function loadPuzzleBank() {
       fetch("figures.json"),
       fetch("sets.json")
     ]);
+
     if (!figuresResponse.ok || !setsResponse.ok) {
       throw new Error("Could not load the figure or set database.");
     }
@@ -258,51 +259,13 @@ async function loadPuzzleBank() {
       throw new Error("Not enough valid categories were found.");
     }
 
-   function startDailyPuzzle(dateText = dateString(), archive = false) {
-  const puzzle = puzzleForDate(dateText);
+    startDailyPuzzle();
 
-  if (!puzzle) {
-    $("archiveMessage").textContent =
-      "Could not generate a puzzle for that date.";
-    return;
-  }
-
-  currentMode = archive ? "archive" : "daily";
-  currentPuzzleId = `${dateText}-${puzzle.id}`;
-
-  loadGame(puzzle, dateText);
-
-  // Restore the completed state if this daily puzzle was already played.
-  const savedResult = archive ? null : progress.daily[dateText];
-
-  if (savedResult) {
-    finished = true;
-    mistakes = savedResult.mistakes;
-    solvedGroups = [...puzzle.groups];
-    remainingTiles = [];
-    selectedTiles = [];
-
-    $("mistakeCount").textContent = mistakes;
-    $("message").textContent = "You've already completed today's puzzle.";
-    $("message").className = "message success";
-
-    renderSolvedGroups();
-    renderTiles();
-
-    $("resultPanel").classList.remove("hidden");
-    $("resultTitle").textContent =
-      savedResult.won ? "You solved it!" : "Game over";
-
-    $("resultText").textContent = savedResult.won
-      ? `You found all four groups with ${mistakes} mistake${mistakes === 1 ? "" : "s"}.`
-      : "You've already completed this puzzle. Here are the four groups.";
-
-    $("submitButton").disabled = true;
-    $("shuffleButton").disabled = true;
-    $("deselectButton").disabled = true;
+  } catch (error) {
+    console.error("Puzzle loading failed:", error);
+    $("message").textContent = "Could not load the puzzles. Please refresh.";
   }
 }
-
 function buildCategoryPool(figures, sets) {
   const categories = [];
   const signatures = new Set();
@@ -559,8 +522,7 @@ function puzzleForDate(dateText) {
 
   return generatePuzzle(hashSeed(`daily-${dateText}`));
 }
-
-function startDailyPuzzle(dateText = dateString(), archive = false) {
+    function startDailyPuzzle(dateText = dateString(), archive = false) {
   const puzzle = puzzleForDate(dateText);
 
   if (!puzzle) {
@@ -573,8 +535,37 @@ function startDailyPuzzle(dateText = dateString(), archive = false) {
   currentPuzzleId = `${dateText}-${puzzle.id}`;
 
   loadGame(puzzle, dateText);
-}
 
+  const savedResult = archive ? null : progress.daily[dateText];
+
+  if (!savedResult) return;
+
+  finished = true;
+  mistakes = savedResult.mistakes;
+
+  solvedGroups = [...puzzle.groups];
+  remainingTiles = [];
+  selectedTiles = [];
+
+  $("mistakeCount").textContent = mistakes;
+  $("message").textContent = "You've already completed today's puzzle.";
+  $("message").className = "message success";
+
+  renderSolvedGroups();
+  renderTiles();
+
+  $("resultPanel").classList.remove("hidden");
+  $("resultTitle").textContent =
+    savedResult.won ? "You solved it!" : "Game over";
+
+  $("resultText").textContent = savedResult.won
+    ? `You found all four groups with ${mistakes} mistake${mistakes === 1 ? "" : "s"}.`
+    : "You've already completed this puzzle. Here are the four groups.";
+
+  $("submitButton").disabled = true;
+  $("shuffleButton").disabled = true;
+  $("deselectButton").disabled = true;
+}
 function startPractice() {
   if (!categoryPool.length) return;
 
