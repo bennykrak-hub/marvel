@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection Statistics | Benny Bricks</title>
+
+<style>
+:root {
+  --bg:#10131b;
+  --panel:#202938;
+  --red:#e62429;
+  --blue:#1787df;
+  --white:#f8f8fb;
+  --muted:#b7c0ce;
+  --line:#35445a;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font:15px/1.5 system-ui,sans-serif;
+}
+
+header {
+  padding:16px 22px;
+  background:#0d1119;
+  border-bottom:3px solid var(--red);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+header a {
+  color:white;
+  text-decoration:none;
+}
+
+main {
+  max-width:1100px;
+  margin:auto;
+  padding:30px 18px 60px;
+}
+
+h1 {
+  font-size:clamp(30px,5vw,48px);
+  text-transform:uppercase;
+  margin:0;
+}
+
+.subtitle { color:var(--muted); }
+
+button {
+  padding:12px 18px;
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:5px;
+  font:inherit;
+  font-weight:900;
+  cursor:pointer;
+}
+
+button:hover { filter:brightness(1.15); }
+
+.account {
+  margin:22px 0;
+  padding:18px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:7px;
+}
+
+.account p { color:var(--muted); }
+
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:14px;
+  margin:25px 0;
+}
+
+.stat {
+  padding:20px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:4px solid var(--blue);
+  border-radius:6px;
+}
+
+.stat strong {
+  display:block;
+  font-size:30px;
+  line-height:1.2;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:12px;
+  text-transform:uppercase;
+  font-weight:800;
+}
+
+.progress-track {
+  height:12px;
+  background:#0d1119;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:12px;
+}
+
+.progress-fill {
+  height:100%;
+  background:var(--red);
+  width:0;
+}
+
+.breakdown-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:16px;
+}
+
+.panel {
+  padding:20px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:7px;
+  min-width:0;
+}
+
+.panel h2 {
+  margin-top:0;
+  font-size:19px;
+  text-transform:uppercase;
+}
+
+.bar-row {
+  margin:14px 0;
+}
+
+.bar-label {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+  margin-bottom:5px;
+}
+
+.bar-label span:first-child {
+  overflow-wrap:anywhere;
+}
+
+.bar-track {
+  height:9px;
+  background:#0d1119;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.bar-fill {
+  height:100%;
+  background:var(--blue);
+  border-radius:10px;
+}
+
+.empty {
+  padding:30px;
+  color:var(--muted);
+  text-align:center;
+  background:var(--panel);
+  border:1px dashed var(--line);
+  border-radius:7px;
+}
+
+[hidden] { display:none !important; }
+
+@media(max-width:600px) {
+  header { padding:13px; }
+  main { padding:22px 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <strong>BENNY BRICKS</strong>
+  <a href="database.html">← Back to Database</a>
+</header>
+
+<main>
+  <h1>Collection Statistics</h1>
+  <p class="subtitle">
+    Explore the numbers behind your LEGO Marvel collection.
+  </p>
+
+  <section class="account">
+    <p id="status">Checking your account...</p>
+    <button id="sign-in" hidden>Sign in with Google</button>
+    <button id="sign-out" hidden>Sign out</button>
+  </section>
+
+  <section id="statistics" hidden>
+    <div class="stats-grid">
+      <div class="stat">
+        <strong id="figure-total">0</strong>
+        <span>Minifigures owned</span>
+      </div>
+
+      <div class="stat">
+        <strong id="figure-percent">0%</strong>
+        <span>Of minifigure database</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="figure-progress"></div>
+        </div>
+      </div>
+
+      <div class="stat">
+        <strong id="set-total">0</strong>
+        <span>LEGO sets owned</span>
+      </div>
+
+      <div class="stat">
+        <strong id="set-percent">0%</strong>
+        <span>Of set database</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="set-progress"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="breakdown-grid">
+      <section class="panel">
+        <h2>Minifigures by year</h2>
+        <div id="year-breakdown"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Universes represented</h2>
+        <div id="universe-breakdown"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Teams represented</h2>
+        <div id="team-breakdown"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Characters by role</h2>
+        <div id="role-breakdown"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Sets by release year</h2>
+        <div id="set-year-breakdown"></div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCeaL2GGFnIpx9nBt1SpJfumPBgSdnXJzo",
+  authDomain: "benny-bricks-marvel-mystery.firebaseapp.com",
+  projectId: "benny-bricks-marvel-mystery",
+  storageBucket: "benny-bricks-marvel-mystery.firebasestorage.app",
+  messagingSenderId: "884248626726",
+  appId: "1:884248626726:web:10e2f65c62001c40d688e7"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+let figures = [];
+let sets = [];
+
+const status = document.getElementById("status");
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function renderBreakdown(elementId, values) {
+  const element = document.getElementById(elementId);
+
+  const entries = Object.entries(values)
+    .filter(([name, count]) => name && count > 0)
+    .sort((a,b) => b[1] - a[1])
+    .slice(0,10);
+
+  if (!entries.length) {
+    element.innerHTML = '<p class="subtitle">No data available yet.</p>';
+    return;
+  }
+
+  const maximum = entries[0][1];
+
+  element.innerHTML = entries.map(([name,count]) => `
+    <div class="bar-row">
+      <div class="bar-label">
+        <span>${escapeHTML(name)}</span>
+        <strong>${count}</strong>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill"
+             style="width:${(count / maximum) * 100}%"></div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function countValues(items, getter) {
+  const counts = {};
+
+  items.forEach(item => {
+    const value = getter(item);
+    if (value === null || value === undefined || value === "") return;
+
+    const key = String(value);
+    counts[key] = (counts[key] || 0) + 1;
+  });
+
+  return counts;
+}
+
+function updatePercentage(id, progressId, owned, total) {
+  const percentage = total ? (owned / total) * 100 : 0;
+
+  document.getElementById(id).textContent =
+    `${percentage.toFixed(1)}%`;
+
+  document.getElementById(progressId).style.width =
+    `${Math.min(percentage,100)}%`;
+}
+
+function renderStatistics(ownedFigureIds, ownedSetNumbers) {
+  const ownedFigures = figures.filter(fig =>
+    ownedFigureIds.has(String(fig.id))
+  );
+
+  const ownedSets = sets.filter(set =>
+    ownedSetNumbers.has(String(set.setNumber))
+  );
+
+  document.getElementById("figure-total").textContent =
+    ownedFigures.length;
+
+  document.getElementById("set-total").textContent =
+    ownedSets.length;
+
+  updatePercentage(
+    "figure-percent",
+    "figure-progress",
+    ownedFigures.length,
+    figures.length
+  );
+
+  updatePercentage(
+    "set-percent",
+    "set-progress",
+    ownedSets.length,
+    sets.length
+  );
+
+  renderBreakdown(
+    "year-breakdown",
+    countValues(ownedFigures, fig => fig.year)
+  );
+
+  renderBreakdown(
+    "universe-breakdown",
+    countValues(ownedFigures, fig => fig.universe)
+  );
+
+  const teamCounts = {};
+  ownedFigures.forEach(fig => {
+    (fig.teams || []).forEach(team => {
+      teamCounts[team] = (teamCounts[team] || 0) + 1;
+    });
+  });
+
+  renderBreakdown("team-breakdown", teamCounts);
+
+  renderBreakdown(
+    "role-breakdown",
+    countValues(ownedFigures, fig => fig.role)
+  );
+
+  renderBreakdown(
+    "set-year-breakdown",
+    countValues(ownedSets, set => set.releaseYear)
+  );
+
+  document.getElementById("statistics").hidden = false;
+}
+
+async function loadDatabase() {
+  const [figureResponse, setResponse] = await Promise.all([
+    fetch("./figures.json"),
+    fetch("./sets.json")
+  ]);
+
+  if (!figureResponse.ok || !setResponse.ok) {
+    throw new Error("Could not load the database.");
+  }
+
+  figures = await figureResponse.json();
+  sets = await setResponse.json();
+
+  if (!Array.isArray(figures) || !Array.isArray(sets)) {
+    throw new Error("Invalid database data.");
+  }
+}
+
+document.getElementById("sign-in").addEventListener("click", async () => {
+  try {
+    await signInWithPopup(auth, provider);
+  } catch(error) {
+    console.error(error);
+    status.textContent = "Sign-in failed. Please try again.";
+  }
+});
+
+document.getElementById("sign-out").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch(error) {
+    console.error(error);
+    status.textContent = "Could not sign out.";
+  }
+});
+
+let databaseReady = false;
+
+try {
+  await loadDatabase();
+  databaseReady = true;
+} catch(error) {
+  console.error(error);
+  status.textContent = "Could not load the minifigure and set databases.";
+}
+
+onAuthStateChanged(auth, async user => {
+  document.getElementById("statistics").hidden = true;
+
+  if (!user) {
+    status.textContent = "Sign in with Google to view your collection statistics.";
+    document.getElementById("sign-in").hidden = false;
+    document.getElementById("sign-out").hidden = true;
+    return;
+  }
+
+  document.getElementById("sign-in").hidden = true;
+  document.getElementById("sign-out").hidden = false;
+
+  if (!databaseReady) return;
+
+  status.textContent = "Loading your collection statistics...";
+
+  try {
+    const ref = doc(
+      db,
+      "users",
+      user.uid,
+      "collections",
+      "lego-marvel"
+    );
+
+    const snapshot = await getDoc(ref);
+    const data = snapshot.exists() ? snapshot.data() : {};
+
+    const ownedFigureIds = new Set(
+      (data.ownedFigures || []).map(String)
+    );
+
+    const ownedSetNumbers = new Set(
+      (data.ownedSets || []).map(String)
+    );
+
+    status.textContent = `Statistics for ${user.email}`;
+    renderStatistics(ownedFigureIds, ownedSetNumbers);
+
+  } catch(error) {
+    console.error(error);
+    status.textContent = "Could not load your collection. Please try again.";
+  }
+});
+</script>
+
+</body>
+</html>
