@@ -1,411 +1,751 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071326">
-  <title>Connections | Benny Bricks</title>
-  <meta name="description" content="Find four groups of four in the Benny Bricks LEGO Marvel Connections game.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marvel Connections | Benny Bricks</title>
   <link rel="stylesheet" href="connections-theme.css">
-  <style>
-    .puzzle-board {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin: 22px 0;
-    }
-
-    .puzzle-tile {
-      min-height: 90px;
-      padding: 10px 5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      border: 2px solid #355577;
-      border-radius: 8px;
-      background: linear-gradient(145deg, #1b3554, #10233d);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 900;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: .15s ease;
-    }
-
-    .puzzle-tile:hover {
-      border-color: #f5c542;
-      transform: translateY(-2px);
-    }
-
-    .puzzle-tile.selected {
-      color: #071326;
-      background: #f5c542;
-      border-color: #fff;
-      transform: translateY(-2px);
-    }
-
-    .puzzle-tile:disabled {
-      cursor: default;
-      opacity: .5;
-    }
-
-    .solved-groups {
-      display: grid;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .solved-group {
-      padding: 15px;
-      border-radius: 8px;
-      text-align: center;
-      color: #10131b;
-      font-weight: 900;
-    }
-
-    .solved-group h3 {
-      margin: 0 0 5px;
-      font-size: 15px;
-      text-transform: uppercase;
-    }
-
-    .solved-group p {
-      margin: 0;
-      font-size: 13px;
-    }
-
-    .solved-group.yellow { background: #f5c542; }
-    .solved-group.green { background: #55bd83; }
-    .solved-group.blue { background: #65a9e8; }
-    .solved-group.purple { background: #b69ae8; }
-
-    .game-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .mistakes {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .mistake-dot {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: #f5c542;
-      border: 1px solid #fff8;
-    }
-
-    .mistake-dot.used {
-      background: #39465a;
-      border-color: #596a82;
-    }
-
-    .controls {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .message {
-      min-height: 25px;
-      margin: 15px 0;
-      text-align: center;
-      font-weight: 800;
-      color: #f5c542;
-    }
-
-    .instructions {
-      padding: 15px;
-      margin-top: 20px;
-      background: #10233d;
-      border: 1px solid #355577;
-      border-radius: 8px;
-      color: #b5c3d5;
-      line-height: 1.6;
-    }
-
-    .instructions strong {
-      color: white;
-    }
-
-    .game-card {
-      padding: 20px;
-      background: #10233d;
-      border: 1px solid #355577;
-      border-radius: 10px;
-    }
-
-    @media (max-width: 520px) {
-      .puzzle-board {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-
-      .puzzle-tile {
-        min-height: 75px;
-        font-size: 12px;
-      }
-    }
-  </style>
 </head>
-
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html">BENNY BRICKS</a>
-    <a class="back" href="index.html">← All games</a>
-  </header>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="index.html">BENNY BRICKS</a>
+      <div class="account-area">
+        <span id="accountStatus">Playing locally</span>
+        <button id="signInButton" class="small-button">Sign in with Google</button>
+        <button id="signOutButton" class="small-button hidden">Sign out</button>
+      </div>
+    </header>
 
-  <main>
-    <div class="eyebrow">Daily LEGO Marvel puzzle</div>
-    <h1>Connections</h1>
-    <p class="intro">
-      Find the hidden connections! Sort the 16 tiles into four groups
-      of four. Each group has something in common.
-    </p>
+    <section class="hero">
+      <p class="eyebrow">THE LEGO MARVEL PUZZLE GAME</p>
+      <h1>MARVEL <span>CONNECTIONS</span></h1>
+      <p>Find four groups of four. Every tile belongs to exactly one group.</p>
+    </section>
 
-    <div class="date-line">FOUR GROUPS. SIXTEEN TILES. FOUR MISTAKES.</div>
+    <nav class="mode-tabs">
+      <button class="mode-button active" data-mode="daily">Daily</button>
+      <button class="mode-button" data-mode="practice">Practice</button>
+      <button class="mode-button" data-mode="archive">Archive</button>
+      <button class="mode-button" data-mode="stats">Stats &amp; Awards</button>
+    </nav>
 
-    <section class="game-card">
+    <section id="gamePanel" class="game-panel">
       <div class="game-heading">
-        <h2>Find the groups</h2>
         <div>
-          <strong>Mistakes:</strong>
-          <span id="mistake-count">0 / 4</span>
+          <p class="eyebrow" id="modeLabel">DAILY CHALLENGE</p>
+          <h2 id="puzzleTitle">Today's Connections</h2>
+          <p id="puzzleDate" class="muted"></p>
+        </div>
+        <div class="mistake-counter">
+          <span>MISTAKES</span>
+          <strong id="mistakeCount">0</strong><span>/ 4</span>
         </div>
       </div>
 
-      <div class="mistakes" id="mistake-dots" aria-label="Four mistakes available">
-        <span class="mistake-dot"></span>
-        <span class="mistake-dot"></span>
-        <span class="mistake-dot"></span>
-        <span class="mistake-dot"></span>
+      <div id="solvedGroups" class="solved-groups"></div>
+      <div id="tileGrid" class="tile-grid"></div>
+
+      <p id="message" class="message" aria-live="polite">
+        Select four tiles that share something in common.
+      </p>
+
+      <div class="game-actions">
+        <button id="shuffleButton" class="secondary-button">Shuffle</button>
+        <button id="deselectButton" class="secondary-button">Deselect all</button>
+        <button id="submitButton" class="primary-button" disabled>Submit</button>
       </div>
 
-      <div class="solved-groups" id="solved-groups"></div>
-
-      <div class="puzzle-board" id="puzzle-board"></div>
-
-      <div class="message" id="message" role="status" aria-live="polite">
-        Select four tiles that belong together.
-      </div>
-
-      <div class="controls">
-        <button class="secondary" id="shuffle-button" type="button">SHUFFLE</button>
-        <button class="secondary" id="deselect-button" type="button">DESELECT ALL</button>
-        <button class="primary" id="submit-button" type="button" disabled>SUBMIT</button>
+      <div id="resultPanel" class="result-panel hidden">
+        <h2 id="resultTitle"></h2>
+        <p id="resultText"></p>
+        <button id="shareButton" class="primary-button">Share result</button>
+        <button id="nextButton" class="secondary-button">Play practice</button>
       </div>
     </section>
 
-    <section class="instructions">
-      <strong>How to play:</strong>
-      Select four tiles that share a connection, then press Submit.
-      Find all four groups to win. You can make up to four mistakes.
-      The groups in this first version are a sample puzzle.
+    <section id="archivePanel" class="content-panel hidden">
+      <p class="eyebrow">PUZZLE ARCHIVE</p>
+      <h2>Past Daily Challenges</h2>
+      <p class="muted">Choose a date to replay its daily puzzle.</p>
+      <div class="archive-controls">
+        <label for="archiveDate">Choose a date</label>
+        <input type="date" id="archiveDate">
+        <button id="loadArchiveButton" class="primary-button">Play this puzzle</button>
+      </div>
+      <p id="archiveMessage" class="message"></p>
     </section>
 
-    <div class="footer">
-      Benny Bricks Connections · LEGO Marvel fan game
-    </div>
+    <section id="statsPanel" class="content-panel hidden">
+      <p class="eyebrow">YOUR RECORD</p>
+      <h2>Stats &amp; Achievements</h2>
+      <div id="statsGrid" class="stats-grid"></div>
+      <h3>Achievements</h3>
+      <div id="achievementsGrid" class="achievements-grid"></div>
+      <h3>Recent history</h3>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <footer>
+      <p>Made for LEGO Marvel fans by Benny Bricks.</p>
+      <a href="index.html">Back to the website</a>
+    </footer>
   </main>
 
-  <script>
-    let groups = [];
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup,
+      signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc
+    } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-  let tiles = [];
-let selected = [];
-let mistakes = 0;
-let solved = [];
-    const board = document.getElementById("puzzle-board");
-    const solvedArea = document.getElementById("solved-groups");
-    const message = document.getElementById("message");
-    const submitButton = document.getElementById("submit-button");
+    const firebaseConfig = {
+      apiKey: "AIzaSyCeaL2GGFnIpx9nBt1SpJfumPBgSdnXJzo",
+      authDomain: "benny-bricks-marvel-mystery.firebaseapp.com",
+      projectId: "benny-bricks-marvel-mystery",
+      storageBucket: "benny-bricks-marvel-mystery.firebasestorage.app",
+      messagingSenderId: "884248626726",
+      appId: "1:884248626:web:10e2f65c62001c40d688e7"
+    };
 
-    function shuffle(array) {
-      const copy = [...array];
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
 
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+    const STORAGE_KEY = "benny-bricks-connections-progress-v1";
+    const START_DATE = "2026-12-19";
+
+    const $ = id => document.getElementById(id);
+
+    let puzzleBank = [];
+    let progress = loadProgress();
+    let currentPuzzle = null;
+    let currentPuzzleId = "";
+    let currentMode = "daily";
+    let selectedTiles = [];
+    let solvedGroups = [];
+    let remainingTiles = [];
+    let mistakes = 0;
+    let finished = false;
+    let currentUser = null;
+    let saveQueue = Promise.resolve();
+
+    function loadProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || emptyProgress();
+      } catch {
+        return emptyProgress();
       }
-
-      return copy;
     }
 
-    function render() {
-      board.innerHTML = "";
+    function emptyProgress() {
+      return {
+        daily: {},
+        practice: { played: 0, wins: 0, totalMistakes: 0 },
+        achievements: [],
+        history: []
+      };
+    }
 
-      tiles.filter(tile => !tile.solved).forEach(tile => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "puzzle-tile";
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
 
-        if (selected.includes(tile.name)) {
-          button.classList.add("selected");
+      if (!currentUser) return;
+
+      const snapshot = JSON.parse(JSON.stringify(progress));
+      const ref = doc(db, "users", currentUser.uid, "games", "connections");
+
+      saveQueue = saveQueue.then(() =>
+        setDoc(ref, snapshot, { merge: true })
+      ).catch(error => {
+        console.error("Connections cloud save failed:", error);
+        $("accountStatus").textContent = "Cloud save issue";
+      });
+    }
+
+    function mergeProgress(local, cloud) {
+      const merged = emptyProgress();
+
+      merged.daily = { ...(cloud.daily || {}), ...(local.daily || {}) };
+
+      merged.practice = {
+        played: Math.max(local.practice?.played || 0, cloud.practice?.played || 0),
+        wins: Math.max(local.practice?.wins || 0, cloud.practice?.wins || 0),
+        totalMistakes: Math.max(
+          local.practice?.totalMistakes || 0,
+          cloud.practice?.totalMistakes || 0
+        )
+      };
+
+      merged.achievements = [...new Set([
+        ...(cloud.achievements || []),
+        ...(local.achievements || [])
+      ])];
+
+      const historyMap = new Map();
+      [...(cloud.history || []), ...(local.history || [])].forEach(item => {
+        historyMap.set(item.id, item);
+      });
+
+      merged.history = [...historyMap.values()]
+        .sort((a, b) => b.timestamp - a.timestamp)
+        .slice(0, 50);
+
+      return merged;
+    }
+
+    async function loadCloudProgress(user) {
+      const ref = doc(db, "users", user.uid, "games", "connections");
+
+      try {
+        const snapshot = await getDoc(ref);
+
+        if (snapshot.exists()) {
+          progress = mergeProgress(progress, snapshot.data());
         }
 
-        button.textContent = tile.name;
-        button.setAttribute("aria-pressed", selected.includes(tile.name));
-
-        button.addEventListener("click", () => toggleTile(tile.name));
-        board.appendChild(button);
-      });
-
-      renderSolvedGroups();
-
-      document.getElementById("mistake-count").textContent =
-        `${mistakes} / 4`;
-
-      document.querySelectorAll(".mistake-dot").forEach((dot, index) => {
-        dot.classList.toggle("used", index < mistakes);
-      });
-
-      submitButton.disabled = selected.length !== 4 || solved.length === 4;
+        await setDoc(ref, progress, { merge: true });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        $("accountStatus").textContent = "Signed in · Sync enabled";
+        renderStats();
+      } catch (error) {
+        console.error("Cloud load failed:", error);
+        $("accountStatus").textContent = "Signed in · Local save active";
+      }
     }
 
-    function renderSolvedGroups() {
-      solvedArea.innerHTML = "";
+    onAuthStateChanged(auth, async user => {
+      currentUser = user;
 
-      solved.forEach(group => {
-        const panel = document.createElement("div");
-        panel.className = `solved-group ${group.color}`;
+      $("signInButton").classList.toggle("hidden", !!user);
+      $("signOutButton").classList.toggle("hidden", !user);
 
-        const heading = document.createElement("h3");
-        heading.textContent = group.name;
-
-        const description = document.createElement("p");
-        description.textContent = group.description;
-
-        panel.append(heading, description);
-        solvedArea.appendChild(panel);
-      });
-    }
-
-    function toggleTile(name) {
-      if (solved.length === 4) return;
-
-      if (selected.includes(name)) {
-        selected = selected.filter(tile => tile !== name);
+      if (user) {
+        $("accountStatus").textContent = "Connecting...";
+        await loadCloudProgress(user);
       } else {
-        if (selected.length === 4) return;
-        selected.push(name);
+        $("accountStatus").textContent = "Playing locally";
+      }
+    });
+
+    $("signInButton").addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (error) {
+        console.error(error);
+        $("accountStatus").textContent = "Sign-in failed";
+      }
+    });
+
+    $("signOutButton").addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+      } catch (error) {
+        console.error(error);
+      }
+    });
+
+    async function loadPuzzleBank() {
+      try {
+        const response = await fetch("connections-puzzles.json");
+        if (!response.ok) throw new Error("Could not load puzzle file");
+
+        const data = await response.json();
+        puzzleBank = data.puzzles || [];
+
+        if (!puzzleBank.length) throw new Error("No puzzles found");
+
+        startDailyPuzzle();
+      } catch (error) {
+        console.error(error);
+        $("puzzleTitle").textContent = "Puzzle loading error";
+        $("message").textContent =
+          "The puzzle file could not be loaded. Check connections-puzzles.json.";
+      }
+    }
+
+    function dateString(date = new Date()) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function dayNumber(dateText) {
+      const start = new Date(`${START_DATE}T00:00:00Z`);
+      const target = new Date(`${dateText}T00:00:00Z`);
+      return Math.floor((target - start) / 86400000);
+    }
+
+    function puzzleForDate(dateText) {
+      const day = dayNumber(dateText);
+      if (day < 0 || !puzzleBank.length) return null;
+      return puzzleBank[day % puzzleBank.length];
+    }
+
+    function startDailyPuzzle(dateText = dateString(), archive = false) {
+      const puzzle = puzzleForDate(dateText);
+
+      if (!puzzle) {
+        $("archiveMessage").textContent =
+          "That date is outside the available puzzle archive.";
+        return;
       }
 
-      message.textContent = "";
-      render();
+      currentMode = archive ? "archive" : "daily";
+      currentPuzzleId = `${dateText}-${puzzle.id}`;
+      loadGame(puzzle, dateText);
+    }
+
+    function startPractice() {
+      if (!puzzleBank.length) return;
+
+      let choice = puzzleBank[Math.floor(Math.random() * puzzleBank.length)];
+
+      if (puzzleBank.length > 1 && currentPuzzle) {
+        let attempts = 0;
+        while (choice.id === currentPuzzle.id && attempts < 10) {
+          choice = puzzleBank[Math.floor(Math.random() * puzzleBank.length)];
+          attempts++;
+        }
+      }
+
+      currentMode = "practice";
+      currentPuzzleId = `practice-${Date.now()}-${choice.id}`;
+      loadGame(choice, null);
+    }
+
+    function loadGame(puzzle, dateText) {
+      currentPuzzle = puzzle;
+      selectedTiles = [];
+      solvedGroups = [];
+      mistakes = 0;
+      finished = false;
+
+      remainingTiles = puzzle.groups.flatMap((group, groupIndex) =>
+        group.tiles.map(tile => ({
+          ...tile,
+          groupIndex,
+          uniqueId: `${groupIndex}-${tile.name}`
+        }))
+      );
+
+      shuffleArray(remainingTiles);
+
+      $("mistakeCount").textContent = "0";
+      $("solvedGroups").innerHTML = "";
+      $("resultPanel").classList.add("hidden");
+      $("gamePanel").classList.remove("hidden");
+      $("archivePanel").classList.add("hidden");
+      $("statsPanel").classList.add("hidden");
+
+      $("modeLabel").textContent =
+        currentMode === "practice" ? "PRACTICE MODE" :
+        currentMode === "archive" ? "ARCHIVE CHALLENGE" : "DAILY CHALLENGE";
+
+      $("puzzleTitle").textContent =
+        currentMode === "practice" ? "Practice Connections" : "Today's Connections";
+
+      $("puzzleDate").textContent = dateText || "No daily record will be changed";
+      $("message").textContent = "Select four tiles that share something in common.";
+
+      renderTiles();
+      updateSubmitButton();
+      setActiveMode(currentMode === "archive" ? "daily" : currentMode);
+    }
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    function renderTiles() {
+      const grid = $("tileGrid");
+      grid.innerHTML = "";
+
+      remainingTiles.forEach(tile => {
+        const button = document.createElement("button");
+        button.className = "tile";
+        button.type = "button";
+        button.classList.toggle("selected",
+          selectedTiles.some(item => item.uniqueId === tile.uniqueId)
+        );
+
+        const image = document.createElement("img");
+        image.src = tile.image || "";
+        image.alt = tile.name;
+        image.loading = "lazy";
+        image.onerror = () => {
+          image.style.display = "none";
+          button.classList.add("no-image");
+        };
+
+        const name = document.createElement("span");
+        name.textContent = tile.name;
+
+        button.append(image, name);
+        button.addEventListener("click", () => toggleTile(tile));
+        grid.appendChild(button);
+      });
+    }
+
+    function toggleTile(tile) {
+      if (finished) return;
+
+      const existing = selectedTiles.findIndex(
+        item => item.uniqueId === tile.uniqueId
+      );
+
+      if (existing >= 0) {
+        selectedTiles.splice(existing, 1);
+      } else if (selectedTiles.length < 4) {
+        selectedTiles.push(tile);
+      }
+
+      renderTiles();
+      updateSubmitButton();
+    }
+
+    function updateSubmitButton() {
+      $("submitButton").disabled = selectedTiles.length !== 4 || finished;
+      $("submitButton").textContent =
+        selectedTiles.length === 4 ? "Submit" : `Select ${4 - selectedTiles.length} more`;
     }
 
     function submitGuess() {
-      if (selected.length !== 4 || solved.length === 4) return;
+      if (selectedTiles.length !== 4 || finished) return;
 
-      const matchingGroup = groups.find(group =>
-        !solved.some(done => done.name === group.name) &&
-        group.tiles.every(tile => selected.includes(tile))
-      );
+      const groupIndex = selectedTiles[0].groupIndex;
+      const isCorrect = selectedTiles.every(tile => tile.groupIndex === groupIndex);
 
-      if (matchingGroup) {
-        solved.push(matchingGroup);
-        tiles.forEach(tile => {
-          if (matchingGroup.tiles.includes(tile.name)) {
-            tile.solved = true;
-          }
-        });
+      if (isCorrect) {
+        const group = currentPuzzle.groups[groupIndex];
+        solvedGroups.push(group);
 
-        selected = [];
-        message.textContent = `Correct! You found ${matchingGroup.name}.`;
+        remainingTiles = remainingTiles.filter(
+          tile => tile.groupIndex !== groupIndex
+        );
 
-        if (solved.length === 4) {
-          message.textContent = "YOU WON! All four connections found!";
+        selectedTiles = [];
+        renderSolvedGroups();
+        renderTiles();
+
+        $("message").textContent = `Correct! ${group.name}`;
+        $("message").className = "message success";
+
+        if (solvedGroups.length === 4) {
+          finishGame(true);
         }
       } else {
         mistakes++;
-        selected = [];
+        $("mistakeCount").textContent = mistakes;
+        $("message").textContent =
+          mistakes >= 4 ? "No mistakes remaining." : "Not quite. Try another combination.";
+        $("message").className = "message error";
 
         if (mistakes >= 4) {
-          message.textContent = "Game over! You used all four mistakes.";
-          revealAnswers();
-        } else {
-          message.textContent = "Not quite. Try another combination!";
+          finishGame(false);
         }
       }
 
-      render();
+      selectedTiles = [];
+      renderTiles();
+      updateSubmitButton();
+    }
 
-      if (mistakes >= 4) {
-        submitButton.disabled = true;
-        document.querySelectorAll(".puzzle-tile").forEach(tile => {
-          tile.disabled = true;
+    function renderSolvedGroups() {
+      $("solvedGroups").innerHTML = "";
+
+      solvedGroups.forEach(group => {
+        const card = document.createElement("div");
+        card.className = `solved-card ${group.color || "yellow"}`;
+
+        const title = document.createElement("strong");
+        title.textContent = group.name;
+
+        const description = document.createElement("span");
+        description.textContent = group.description;
+
+        card.append(title, description);
+        $("solvedGroups").appendChild(card);
+      });
+    }
+
+    function finishGame(won) {
+      finished = true;
+      $("submitButton").disabled = true;
+      $("shuffleButton").disabled = true;
+      $("deselectButton").disabled = true;
+
+      if (!won) {
+        currentPuzzle.groups.forEach((group, index) => {
+          if (!solvedGroups.includes(group)) solvedGroups.push(group);
+        });
+        renderSolvedGroups();
+      }
+
+      $("resultPanel").classList.remove("hidden");
+      $("resultTitle").textContent = won ? "You solved it!" : "Game over";
+      $("resultText").textContent = won
+        ? `You found all four groups with ${mistakes} mistake${mistakes === 1 ? "" : "s"}.`
+        : "Here are the groups you were looking for. Give another puzzle a try!";
+
+      recordResult(won);
+    }
+
+    function recordResult(won) {
+      if (currentMode === "archive") return;
+
+      const result = {
+        id: currentPuzzleId,
+        mode: currentMode,
+        date: currentMode === "daily" ? currentPuzzleId.split("-").slice(0, 3).join("-") : dateString(),
+        won,
+        mistakes,
+        timestamp: Date.now()
+      };
+
+      if (currentMode === "daily") {
+        const key = result.date;
+        if (progress.daily[key]) return;
+        progress.daily[key] = result;
+      } else {
+        progress.practice.played++;
+        if (won) progress.practice.wins++;
+        progress.practice.totalMistakes += mistakes;
+      }
+
+      progress.history.unshift(result);
+      progress.history = progress.history.slice(0, 50);
+
+      checkAchievements();
+      saveProgress();
+      renderStats();
+    }
+
+    function checkAchievements() {
+      const dailyResults = Object.values(progress.daily);
+      const dailyWins = dailyResults.filter(item => item.won).length;
+      const dailyPlayed = dailyResults.length;
+      const practiceWins = progress.practice.wins;
+      const totalWins = dailyWins + practiceWins;
+
+      const streak = calculateStreak();
+
+      const awards = [
+        ["first-win", "First Victory", "Win your first Connections puzzle."],
+        ["five-wins", "Marvel Expert", "Win five puzzles."],
+        ["ten-wins", "Connections Master", "Win ten puzzles."],
+        ["perfect", "Perfect Solve", "Win without making a mistake."],
+        ["three-streak", "On a Roll", "Build a three-day daily streak."],
+        ["seven-streak", "Daily Defender", "Build a seven-day daily streak."],
+        ["five-daily", "Daily Regular", "Complete five daily puzzles."],
+        ["five-practice", "Training Session", "Win five practice puzzles."]
+      ];
+
+      const earned = new Set(progress.achievements);
+
+      if (totalWins >= 1) earned.add("first-win");
+      if (totalWins >= 5) earned.add("five-wins");
+      if (totalWins >= 10) earned.add("ten-wins");
+      if (progress.history.some(item => item.won && item.mistakes === 0)) earned.add("perfect");
+      if (streak >= 3) earned.add("three-streak");
+      if (streak >= 7) earned.add("seven-streak");
+      if (dailyPlayed >= 5) earned.add("five-daily");
+      if (practiceWins >= 5) earned.add("five-practice");
+
+      progress.achievements = [...earned];
+      return awards;
+    }
+
+    function calculateStreak() {
+      const wins = progress.daily;
+      let streak = 0;
+      const date = new Date();
+
+      if (!wins[dateString(date)]) date.setDate(date.getDate() - 1);
+
+      while (wins[dateString(date)]?.won) {
+        streak++;
+        date.setDate(date.getDate() - 1);
+      }
+
+      return streak;
+    }
+
+    function renderStats() {
+      const daily = Object.values(progress.daily);
+      const dailyWins = daily.filter(item => item.won).length;
+      const practice = progress.practice;
+      const allWins = dailyWins + practice.wins;
+      const allPlayed = daily.length + practice.played;
+      const winRate = allPlayed ? Math.round(allWins / allPlayed * 100) : 0;
+
+      const stats = [
+        ["Total played", allPlayed],
+        ["Total wins", allWins],
+        ["Win rate", `${winRate}%`],
+        ["Daily streak", calculateStreak()],
+        ["Daily played", daily.length],
+        ["Practice wins", practice.wins]
+      ];
+
+      $("statsGrid").innerHTML = "";
+      stats.forEach(([label, value]) => {
+        const card = document.createElement("div");
+        card.className = "stat-card";
+        card.innerHTML = `<span>${label}</span><strong>${value}</strong>`;
+        $("statsGrid").appendChild(card);
+      });
+
+      $("achievementsGrid").innerHTML = "";
+      const awards = checkAchievements();
+
+      awards.forEach(([id, name, description]) => {
+        const earned = progress.achievements.includes(id);
+        const card = document.createElement("div");
+        card.className = `achievement-card ${earned ? "earned" : ""}`;
+
+        const icon = document.createElement("span");
+        icon.className = "achievement-icon";
+        icon.textContent = earned ? "★" : "🔒";
+
+        const title = document.createElement("strong");
+        title.textContent = name;
+
+        const detail = document.createElement("span");
+        detail.textContent = description;
+
+        card.append(icon, title, detail);
+        $("achievementsGrid").appendChild(card);
+      });
+
+      $("historyList").innerHTML = "";
+
+      if (!progress.history.length) {
+        $("historyList").textContent = "Your completed puzzles will appear here.";
+      } else {
+        progress.history.slice(0, 15).forEach(item => {
+          const row = document.createElement("div");
+          row.className = "history-row";
+
+          const label = document.createElement("span");
+          label.textContent = `${item.mode === "practice" ? "Practice" : "Daily"} · ${item.date}`;
+
+          const result = document.createElement("strong");
+          result.textContent = item.won ? `Won · ${item.mistakes} mistakes` : "Not solved";
+
+          row.append(label, result);
+          $("historyList").appendChild(row);
         });
       }
     }
 
-    function revealAnswers() {
-      groups.forEach(group => {
-        if (!solved.some(done => done.name === group.name)) {
-          solved.push(group);
+    function setActiveMode(mode) {
+      document.querySelectorAll(".mode-button").forEach(button => {
+        button.classList.toggle("active", button.dataset.mode === mode);
+      });
+    }
+
+    function showPanel(panel) {
+      $("gamePanel").classList.toggle("hidden", panel !== "game");
+      $("archivePanel").classList.toggle("hidden", panel !== "archive");
+      $("statsPanel").classList.toggle("hidden", panel !== "stats");
+    }
+
+    document.querySelectorAll(".mode-button").forEach(button => {
+      button.addEventListener("click", () => {
+        const mode = button.dataset.mode;
+        setActiveMode(mode);
+
+        if (mode === "daily") {
+          showPanel("game");
+          startDailyPuzzle();
+        } else if (mode === "practice") {
+          showPanel("game");
+          startPractice();
+        } else if (mode === "archive") {
+          showPanel("archive");
+          $("archiveDate").max = dateString();
+          $("archiveDate").min = START_DATE;
+          $("archiveDate").value = dateString();
+        } else {
+          showPanel("stats");
+          renderStats();
         }
       });
-      tiles.forEach(tile => tile.solved = true);
-      renderSolvedGroups();
-      board.innerHTML = "";
-    }
-
-    document.getElementById("shuffle-button").addEventListener("click", () => {
-      tiles = shuffle(tiles);
-      render();
     });
 
-    document.getElementById("deselect-button").addEventListener("click", () => {
-      selected = [];
-      render();
+    $("submitButton").addEventListener("click", submitGuess);
+
+    $("shuffleButton").addEventListener("click", () => {
+      if (finished) return;
+      shuffleArray(remainingTiles);
+      renderTiles();
     });
 
-    submitButton.addEventListener("click", submitGuess);
+    $("deselectButton").addEventListener("click", () => {
+      selectedTiles = [];
+      renderTiles();
+      updateSubmitButton();
+    });
 
-    async function loadPuzzle() {
-  try {
-    const response = await fetch("connections-puzzles.json");
+    $("loadArchiveButton").addEventListener("click", () => {
+      const chosenDate = $("archiveDate").value;
+      if (!chosenDate) {
+        $("archiveMessage").textContent = "Choose a date first.";
+        return;
+      }
 
-    if (!response.ok) {
-      throw new Error("Could not load puzzle data.");
-    }
+      if (chosenDate > dateString()) {
+        $("archiveMessage").textContent = "That date hasn't happened yet.";
+        return;
+      }
 
-    const data = await response.json();
+      $("archiveMessage").textContent = "";
+      showPanel("game");
+      startDailyPuzzle(chosenDate, true);
+    });
 
-    if (!data.puzzles || data.puzzles.length === 0) {
-      throw new Error("No puzzles were found.");
-    }
+    $("nextButton").addEventListener("click", () => {
+      showPanel("game");
+      startPractice();
+    });
 
-    groups = data.puzzles[0].groups;
+    $("shareButton").addEventListener("click", async () => {
+      const result = currentMode === "practice" ? "Practice" : "Daily";
+      const squares = solvedGroups.map(group => {
+        const colors = {
+          yellow: "🟨", green: "🟩", blue: "🟦", purple: "🟪"
+        };
+        return colors[group.color] || "🟨";
+      }).join("");
 
-    tiles = groups.flatMap(group =>
-      group.tiles.map(name => ({
-        name,
-        group: group.name,
-        solved: false
-      }))
-    );
+      const shareText =
+        `Benny Bricks Marvel Connections\n${result} puzzle\n${squares}\nMistakes: ${mistakes}\nCan you solve it?`;
 
-    tiles = shuffle(tiles);
-    render();
+      try {
+        if (navigator.share) {
+          await navigator.share({ text: shareText, url: location.href });
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(`${shareText}\n${location.href}`);
+          $("shareButton").textContent = "Copied!";
+        } else {
+          $("resultText").textContent = shareText;
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") console.error(error);
+      }
+    });
 
-  } catch (error) {
-    console.error(error);
-    message.textContent =
-      "Unable to load the puzzle. Please refresh the page.";
-  }
-}
-
-loadPuzzle();
+    loadPuzzleBank();
+    renderStats();
   </script>
 </body>
 </html>
