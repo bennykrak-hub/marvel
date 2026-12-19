@@ -573,3 +573,27 @@ footer a {
     font-size: .78rem;
   }
 }
+
+/* Decorative LEGO Marvel backgrounds */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    url("https://cdn.rebrickable.com/media/sets/fig-013666.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/fig-005305.jpg");
+  background-repeat: no-repeat, no-repeat;
+  background-position: left 20px center, right 20px center;
+  background-size: 260px auto, 260px auto;
+}
+
+/* Keep the decorative images away from the game on smaller screens */
+@media (max-width: 1180px) {
+  body::after {
+    display: none;
+  }
+}
+
