@@ -219,45 +219,12 @@
   </main>
 
   <script>
-    const groups = [
-      {
-        name: "The Avengers",
-        description: "Hulk · Iron Man · Thor · Captain America",
-        color: "yellow",
-        tiles: ["Hulk", "Iron Man", "Thor", "Captain America"]
-      },
-      {
-        name: "X-Men",
-        description: "Wolverine · Cyclops · Storm · Jean Grey",
-        color: "green",
-        tiles: ["Wolverine", "Cyclops", "Storm", "Jean Grey"]
-      },
-      {
-        name: "Guardians of the Galaxy",
-        description: "Star-Lord · Gamora · Drax · Rocket",
-        color: "blue",
-        tiles: ["Star-Lord", "Gamora", "Drax", "Rocket"]
-      },
-      {
-        name: "Spider-Man villains",
-        description: "Green Goblin · Doctor Octopus · Sandman · Mysterio",
-        color: "purple",
-        tiles: ["Green Goblin", "Doctor Octopus", "Sandman", "Mysterio"]
-      }
-    ];
+    let groups = [];
 
-    let tiles = groups.flatMap(group =>
-      group.tiles.map(name => ({
-        name,
-        group: group.name,
-        solved: false
-      }))
-    );
-
-    let selected = [];
-    let mistakes = 0;
-    let solved = [];
-
+  let tiles = [];
+let selected = [];
+let mistakes = 0;
+let solved = [];
     const board = document.getElementById("puzzle-board");
     const solvedArea = document.getElementById("solved-groups");
     const message = document.getElementById("message");
@@ -404,8 +371,41 @@
 
     submitButton.addEventListener("click", submitGuess);
 
+    async function loadPuzzle() {
+  try {
+    const response = await fetch("connections-puzzles.json");
+
+    if (!response.ok) {
+      throw new Error("Could not load puzzle data.");
+    }
+
+    const data = await response.json();
+
+    if (!data.puzzles || data.puzzles.length === 0) {
+      throw new Error("No puzzles were found.");
+    }
+
+    groups = data.puzzles[0].groups;
+
+    tiles = groups.flatMap(group =>
+      group.tiles.map(name => ({
+        name,
+        group: group.name,
+        solved: false
+      }))
+    );
+
     tiles = shuffle(tiles);
     render();
+
+  } catch (error) {
+    console.error(error);
+    message.textContent =
+      "Unable to load the puzzle. Please refresh the page.";
+  }
+}
+
+loadPuzzle();
   </script>
 </body>
 </html>
