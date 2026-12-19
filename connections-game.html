@@ -177,21 +177,41 @@ $("deselectButton").disabled = false;
       };
     }
 
-    function saveProgress() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+   function saveProgress() {
+  // Always save locally first.
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    $("accountStatus").textContent = currentUser
+      ? "Signed in · Saving to cloud..."
+      : "Playing locally · Progress saved";
+  } catch (error) {
+    console.error("Local save failed:", error);
+    $("accountStatus").textContent = "Local save failed";
+  }
 
-      if (!currentUser) return;
+  // Cloud saving is optional when signed out.
+  if (!currentUser) return;
 
-      const snapshot = JSON.parse(JSON.stringify(progress));
-      const ref = doc(db, "users", currentUser.uid, "games", "connections");
+  const user = currentUser;
+  const snapshot = JSON.parse(JSON.stringify(progress));
+  const ref = doc(db, "users", user.uid, "games", "connections");
 
-      saveQueue = saveQueue.then(() =>
-        setDoc(ref, snapshot, { merge: true })
-      ).catch(error => {
-        console.error("Connections cloud save failed:", error);
-        $("accountStatus").textContent = "Cloud save issue";
-      });
-    }
+  saveQueue = saveQueue
+    .catch(() => {})
+    .then(() => setDoc(ref, snapshot))
+    .then(() => {
+      if (currentUser?.uid === user.uid) {
+        $("accountStatus").textContent = "Signed in · Sync enabled";
+      }
+    })
+    .catch(error => {
+      console.error("Connections cloud save failed:", error);
+
+      if (currentUser?.uid === user.uid) {
+        $("accountStatus").textContent = "Cloud save failed · Local progress saved";
+      }
+    });
+}
 
     function mergeProgress(local, cloud) {
       const merged = emptyProgress();
@@ -224,57 +244,7 @@ $("deselectButton").disabled = false;
       return merged;
     }
 
-    async function loadCloudProgress(user) {
-      const ref = doc(db, "users", user.uid, "games", "connections");
-
-      try {
-        const snapshot = await getDoc(ref);
-
-        if (snapshot.exists()) {
-          progress = mergeProgress(progress, snapshot.data());
-        }
-
-        await setDoc(ref, progress, { merge: true });
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-        $("accountStatus").textContent = "Signed in · Sync enabled";
-        renderStats();
-      } catch (error) {
-        console.error("Cloud load failed:", error);
-        $("accountStatus").textContent = "Signed in · Local save active";
-      }
-    }
-
-    onAuthStateChanged(auth, async user => {
-      currentUser = user;
-
-      $("signInButton").classList.toggle("hidden", !!user);
-      $("signOutButton").classList.toggle("hidden", !user);
-
-      if (user) {
-        $("accountStatus").textContent = "Connecting...";
-        await loadCloudProgress(user);
-      } else {
-        $("accountStatus").textContent = "Playing locally";
-      }
-    });
-
-    $("signInButton").addEventListener("click", async () => {
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (error) {
-        console.error(error);
-        $("accountStatus").textContent = "Sign-in failed";
-      }
-    });
-
-    $("signOutButton").addEventListener("click", async () => {
-      try {
-        await signOut(auth);
-      } catch (error) {
-        console.error(error);
-      }
-    });
-
+   v
   
 async function loadPuzzleBank() {
   try {
