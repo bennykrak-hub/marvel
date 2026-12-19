@@ -1,0 +1,526 @@
+
+/* =========================================
+   BENNY BRICKS — LEGO MARVEL CONNECTIONS
+   ========================================= */
+
+:root {
+  --bg: #071326;
+  --panel: #10233d;
+  --panel-light: #172d49;
+  --border: #355577;
+
+  --red: #e62429;
+  --red-dark: #a90e18;
+  --blue: #1769aa;
+  --yellow: #f5c542;
+  --green: #319b69;
+
+  --text: #f5f7fb;
+  --muted: #b5c3d5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+
+  background:
+    radial-gradient(ellipse at 8% 24%, #e6242930, transparent 24%),
+    radial-gradient(ellipse at 94% 15%, #1769aa45, transparent 27%),
+    repeating-linear-gradient(
+      135deg,
+      #ffffff08 0 2px,
+      transparent 2px 14px
+    ),
+    linear-gradient(145deg, #102f59 0%, #071326 68%);
+
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+}
+
+/* HEADER */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px max(5vw, 18px);
+
+  background: #061124ed;
+  border-bottom: 3px solid var(--red);
+  box-shadow: 0 5px 18px #0007;
+}
+
+.brand {
+  font-size: 17px;
+  font-weight: 1000;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+}
+
+.back {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* MAIN LAYOUT */
+
+main {
+  width: min(900px, 92vw);
+  margin: 0 auto;
+  padding: 35px 0 65px;
+}
+
+.eyebrow {
+  color: var(--yellow);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: clamp(36px, 7vw, 58px);
+  font-weight: 1000;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -1.5px;
+  text-shadow: 3px 3px 0 var(--red-dark);
+}
+
+.intro {
+  max-width: 650px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.date-line {
+  margin: 20px 0;
+  color: var(--yellow);
+  font-weight: 800;
+}
+
+/* GAME MODE AND ACCOUNT */
+
+.topbar,
+.account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding: 12px;
+  margin: 18px 0;
+
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mode-switch button {
+  padding: 9px 12px;
+  color: var(--muted);
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mode-switch button.active {
+  color: white;
+  background: var(--red);
+  border-color: #ff555a;
+}
+
+/* GAME PANEL */
+
+.game-card {
+  padding: 20px;
+  background:
+    radial-gradient(circle, #ffffff0b 2px, transparent 2.5px)
+    0 0 / 22px 22px,
+    linear-gradient(145deg, #172b46, #0b1423);
+
+  border: 2px solid #394b65;
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 var(--red), 9px 9px 0 #05070b;
+}
+
+.game-heading {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.game-heading h2 {
+  margin: 0 0 7px;
+  font-size: 21px;
+  font-weight: 1000;
+  text-transform: uppercase;
+}
+
+.game-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* MISTAKE INDICATORS */
+
+.mistakes {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 17px 0;
+}
+
+.mistake-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--yellow);
+  border: 2px solid #c39419;
+  box-shadow: 0 2px 0 #60470b;
+}
+
+.mistake-dot.used {
+  background: #536176;
+  border-color: #354256;
+  box-shadow: none;
+}
+
+/* PUZZLE BOARD */
+
+.puzzle-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.puzzle-tile {
+  min-width: 0;
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 6px;
+
+  color: white;
+  background: linear-gradient(145deg, #243d5b, #14263e);
+
+  border: 2px solid #49617e;
+  border-radius: 7px;
+  box-shadow: 0 4px 0 #07101d;
+
+  font-size: 13px;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+
+  cursor: pointer;
+  user-select: none;
+  transition: transform .13s, background .13s, border-color .13s;
+}
+
+.puzzle-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--yellow);
+}
+
+.puzzle-tile.selected {
+  color: #10131b;
+  background: var(--yellow);
+  border-color: #ffe58a;
+  box-shadow: 0 3px 0 #9b7410;
+  transform: translateY(2px);
+}
+
+.puzzle-tile:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+.puzzle-tile:disabled {
+  cursor: default;
+}
+
+/* SOLVED GROUPS */
+
+.solved-groups {
+  display: grid;
+  gap: 9px;
+}
+
+.solved-group {
+  padding: 15px;
+  border-radius: 7px;
+  color: #111722;
+  text-align: center;
+  animation: groupReveal .25s ease-out;
+}
+
+.solved-group h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 1000;
+  text-transform: uppercase;
+}
+
+.solved-group p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.solved-group.yellow {
+  background: #f5c542;
+}
+
+.solved-group.green {
+  background: #54c58b;
+}
+
+.solved-group.blue {
+  background: #69aaf0;
+}
+
+.solved-group.purple {
+  background: #bd91e8;
+}
+
+@keyframes groupReveal {
+  from {
+    opacity: 0;
+    transform: scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* BUTTONS */
+
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 18px 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+.primary,
+.secondary {
+  padding: 11px 17px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform .12s, filter .12s;
+}
+
+.primary {
+  color: white;
+  background: linear-gradient(180deg, #ff3439, #c91620);
+  border: 1px solid #ff6266;
+  box-shadow: 0 3px 0 #870d15;
+}
+
+.secondary {
+  color: white;
+  background: linear-gradient(180deg, #39465a, #252e3d);
+  border: 1px solid #596a82;
+  box-shadow: 0 2px 0 #111722;
+}
+
+.primary:hover:not(:disabled),
+.secondary:hover:not(:disabled) {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* GAME MESSAGES */
+
+.message {
+  min-height: 25px;
+  margin: 12px 0;
+  color: var(--yellow);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.result-panel,
+.instructions,
+.info {
+  padding: 16px;
+  margin-top: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.result-panel h2,
+.info h2 {
+  margin-top: 0;
+}
+
+/* STATS */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.stat {
+  padding: 14px;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.stat-value {
+  color: var(--yellow);
+  font-size: 25px;
+  font-weight: 1000;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.lower-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.achievement-list,
+.history-list {
+  display: grid;
+  gap: 8px;
+}
+
+.achievement,
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  background: var(--panel-light);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.achievement.locked {
+  opacity: .45;
+}
+
+.achievement small,
+.history-item small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: 40px;
+  color: #8290a5;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  main {
+    padding-top: 25px;
+  }
+
+  .game-card {
+    padding: 13px;
+  }
+
+  .puzzle-board {
+    gap: 6px;
+  }
+
+  .puzzle-tile {
+    min-height: 88px;
+    padding: 7px 4px;
+    font-size: 11px;
+  }
+
+  .dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lower-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .puzzle-tile {
+    min-height: 78px;
+    font-size: 10px;
+  }
+
+  .controls button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
