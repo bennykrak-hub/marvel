@@ -136,13 +136,37 @@ $("deselectButton").disabled = false;
     let currentUser = null;
     let saveQueue = Promise.resolve();
 
-    function loadProgress() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || emptyProgress();
-      } catch {
-        return emptyProgress();
-      }
+   function loadProgress() {
+  const defaults = emptyProgress();
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+    if (!saved || typeof saved !== "object") {
+      return defaults;
     }
+
+    return {
+      daily: saved.daily && typeof saved.daily === "object"
+        ? saved.daily
+        : {},
+      practice: {
+        played: Number(saved.practice?.played) || 0,
+        wins: Number(saved.practice?.wins) || 0,
+        totalMistakes: Number(saved.practice?.totalMistakes) || 0
+      },
+      achievements: Array.isArray(saved.achievements)
+        ? saved.achievements
+        : [],
+      history: Array.isArray(saved.history)
+        ? saved.history
+        : []
+    };
+  } catch (error) {
+    console.error("Could not load local progress:", error);
+    return defaults;
+  }
+}
 
     function emptyProgress() {
       return {
