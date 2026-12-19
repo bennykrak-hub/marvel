@@ -70,8 +70,12 @@ h1 span{color:#ff555a}
 .roster-item:after{content:"";position:absolute;inset:auto 0 0;height:27%;background:linear-gradient(transparent,#080b11aa)}
 .roster-item img{height:96%;max-width:95%;object-fit:contain;object-position:bottom;filter:drop-shadow(2px 3px 2px #0009);transition:transform .18s}
 .roster-item:hover img{transform:translateY(-5px) scale(1.07)}
-.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.game-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:355px;padding:19px;background:linear-gradient(145deg,#27364b,#171e2b 70%);border:2px solid #05070b;border-radius:7px;box-shadow:6px 6px 0 var(--red),9px 9px 0 #05070b;transition:transform .18s,box-shadow .18s}
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+    .game-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:355px;padding:19px;background:linear-gradient(145deg,#27364b,#171e2b 70%);border:2px solid #05070b;border-radius:7px;box-shadow:6px 6px 0 var(--red),9px 9px 0 #05070b;transition:transform .18s,box-shadow .18s}
 .game-card:nth-child(2){box-shadow:6px 6px 0 var(--blue),9px 9px 0 #05070b}
 .game-card:nth-child(3){box-shadow:6px 6px 0 #aeb8c7,9px 9px 0 #05070b}
 .game-card:hover{transform:translateY(-5px);filter:brightness(1.08)}
@@ -119,7 +123,7 @@ h1 span{color:#ff555a}
   font-size: 11px;
   margin-top: 5px;
 }
-@media(max-width:850px){.hero-inner{max-width:62%;padding:45px 28px}.hero-figures{width:48%}.roster{grid-template-columns:repeat(6,minmax(0,1fr))}.game-grid{grid-template-columns:1fr 1fr}.game-card:last-child{grid-column:1/-1}.feature-grid{grid-template-columns:1fr}}
+@media(max-width:850px){.hero-inner{max-width:62%;padding:45px 28px}.hero-figures{width:48%}.roster{grid-template-columns:repeat(6,minmax(0,1fr))}.game-grid{grid-template-columns:1fr 1fr}.feature-grid{grid-template-columns:1fr}}
 @media(max-width:580px){
  .header-inner{padding:9px 13px}.brand img{width:40px;height:40px}.brand strong{font-size:15px}.brand small{font-size:8px}
  nav{gap:2px}nav a{padding:8px 7px;font-size:10px}nav a:not(.nav-play){display:none}
@@ -275,6 +279,19 @@ src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwu4j2FyYK-bQhqKv15zI
         <a class="btn btn-red" href="guessset.html">Play Guess the Set</a>
       </article>
     </div>
+  
+<article class="game-card">
+  <div class="game-art">
+    <img src="https://cdn.rebrickable.com/media/sets/fig-001953.jpg" alt="Spider-Man minifigure">
+    <img src="https://cdn.rebrickable.com/media/sets/fig-013379.jpg" alt="Hulk minifigure">
+    <img src="https://img.bricklink.com/M/sh1158.jpg" alt="Doctor Doom minifigure">
+  </div>
+  <span class="game-tag">Find the connections</span>
+  <h3>LEGO Marvel Connections</h3>
+  <p>Sixteen tiles. Four hidden groups. Can you find all the connections before making four mistakes?</p>
+  <a class="btn btn-red" href="connections-game.html">Play Connections</a>
+</article>
+
   </section>
 
 
