@@ -142,13 +142,6 @@ nav a {
 nav a:not(.nav-play) {
   display: inline-flex;
 } main{padding:20px 13px 40px}.hero{min-height:510px}.hero-inner{max-width:none;padding:33px 22px 220px}
-.hero-banner-art {
-  top: auto;
-  bottom: 0;
-  right: 0;
-  width: 100%;
-  height: 190px;
-}
   .hero-figures img{height:88%;max-width:20%}
  .hero-copy{font-size:15px}h1{font-size:44px}
  .section{margin-top:38px}.section-head{display:block}.section-head p{margin-top:8px}
@@ -227,7 +220,21 @@ nav a:not(.nav-play) {
   object-position: center;
   filter: drop-shadow(0 8px 12px #0008);
 }
+/* Mobile homepage hero artwork fix */
+@media (max-width: 580px) {
+  .hero-banner-art {
+    top: auto;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 190px;
+  }
 
+  .hero-banner-art img {
+    object-fit: contain;
+    object-position: center bottom;
+  }
+}
 </style>
 </head>
 <body>
