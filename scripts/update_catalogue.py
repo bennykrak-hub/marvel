@@ -246,13 +246,12 @@ def main():
             ]
             year = min(years) if years else None
 
-        ov = (
+         ov = (
             override_by_name.get(
-                name_key(item["name"]) + "|" + str(year), {}
+                name_key(item["name"] + "|" + str(year)), {}
             )
             or override_by_name.get(name_key(item["name"]), {})
         )
-
         parts = figure_parts.get(fid, set())
         leg_parts = [
             p for p in parts
