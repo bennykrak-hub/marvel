@@ -144,33 +144,35 @@ def load_existing_figures():
 
     return figures_by_id
 
+
 def main():
     for filename in FILES:
         download(DOWNLOAD_BASE + filename, DATA_DIR / filename)
 
     catalogue = fetch_catalogue()
     ids = {x["id"] for x in catalogue}
-   overrides = load_overrides()
-   existing_figures = load_existing_figures()
-    minifigs = {}
-    for row in read_gz_rows(DATA_DIR/"minifigs.csv.gz"):
-        if row.get("fig_num") in ids:
-            minifigs[row["fig_num"]]=row
+    overrides = load_overrides()
+    existing_figures = load_existing_figures()
 
-    # Set metadata: set number base -> year. A figure's set appearances are
-    # counted by distinct LEGO set numbers, not inventory versions.
+    minifigs = {}
+    for row in read_gz_rows(DATA_DIR / "minifigs.csv.gz"):
+        if row.get("fig_num") in ids:
+            minifigs[row["fig_num"]] = row
 
     set_year = {}
     inventory_to_set = {}
     figure_inventory_ids = defaultdict(set)
+
     for row in read_gz_rows(DATA_DIR / "sets.csv.gz"):
         base = row.get("set_num", "").split("-")[0]
         try:
             year = int(row.get("year") or 0)
         except ValueError:
             year = 0
+
         if base and year:
             set_year[base] = min(set_year.get(base, year), year)
+
     for row in read_gz_rows(DATA_DIR / "inventories.csv.gz"):
         iid = row.get("id")
         setnum = row.get("set_num", "")
@@ -186,7 +188,6 @@ def main():
 
         if fig in ids and iid in inventory_to_set:
             figure_inventory_ids[fig].add(iid)
-
             setnum = inventory_to_set[iid].split("-")[0]
 
             if setnum in set_year:
@@ -199,14 +200,15 @@ def main():
     }
 
     figure_parts = defaultdict(set)
-    invparts_path = DATA_DIR / "inventory_parts.csv.gz"
+
     with gzip.open(
-        invparts_path,
+        DATA_DIR / "inventory_parts.csv.gz",
         "rt",
         encoding="utf-8-sig",
         newline=""
     ) as f:
         reader = csv.DictReader(f)
+
         for row in reader:
             fig = figure_inv_to_fig.get(row.get("inventory_id"))
 
@@ -214,44 +216,81 @@ def main():
                 figure_parts[fig].add(
                     row.get("part_num", "").lower()
                 )
-    override_by_name={}
+
+    override_by_name = {}
+
     for name, values in overrides.items():
-        override_by_name[name_key(name)]=values
-    output=[]
+        override_by_name[name_key(name)] = values
+
+    output = []
+
     for item in catalogue:
-        fid=item["id"]
+        fid = item["id"]
         existing = existing_figures.get(fid, {})
-        rb=minifigs.get(fid,{})
-        sets=sorted(appearances.get(fid,set()),key=lambda x:(int(re.match(r"\d+",x).group(0)) if re.match(r"\d+",x) else 0,x))
-        year=item["directoryYear"]
+        sets = sorted(
+            appearances.get(fid, set()),
+            key=lambda x: (
+                int(re.match(r"\d+", x).group(0))
+                if re.match(r"\d+", x) else 0,
+                x
+            )
+        )
+
+        year = item["directoryYear"]
+
         if not year:
-            years=[set_year.get(s) for s in sets if set_year.get(s)]
-            year=min(years) if years else None
-        ov=override_by_name.get(name_key(item["name"])+"|"+str(year),{}) or override_by_name.get(name_key(item["name"]),{})
-        parts=figure_parts.get(fid,set())
-              leg_parts = [p for p in parts if p.startswith("970c00")]
+            years = [
+                set_year.get(s)
+                for s in sets
+                if set_year.get(s)
+            ]
+            year = min(years) if years else None
+
+        ov = (
+            override_by_name.get(
+                name_key(item["name"]) + "|" + str(year), {}
+            )
+            or override_by_name.get(name_key(item["name"]), {})
+        )
+
+        parts = figure_parts.get(fid, set())
+        leg_parts = [
+            p for p in parts
+            if p.startswith("970c00")
+        ]
 
         if "legs" in ov:
             legs = ov["legs"]
         elif existing.get("legs") is not None:
             legs = existing["legs"]
-        elif any(re.match(r"970c00(?:pb|pr)", p) for p in leg_parts):
+        elif any(
+            re.match(r"970c00(?:pb|pr)", p)
+            for p in leg_parts
+        ):
             legs = "Yes"
         elif "970c00" in leg_parts:
             legs = "No"
         else:
             legs = None
-        # Strong, inventory-based obvious unique sculpt examples only; leave
-        # ambiguous molds blank rather than claiming a unique mold from print.
-        unique_mold=ov.get("mold")
-        if unique_mold is None and any(p.startswith(("90398","90399","90390")) for p in parts):
-            unique_mold="Yes"
-              figure = {
+
+        unique_mold = ov.get("mold")
+
+        if unique_mold is None and any(
+            p.startswith(("90398", "90399", "90390"))
+            for p in parts
+        ):
+            unique_mold = "Yes"
+
+        figure = {
             "id": fid,
             "name": item["name"],
             "year": year,
-            "universe": ov.get("universe", existing.get("universe")),
-            "role": ov.get("role", existing.get("role")),
+            "universe": ov.get(
+                "universe", existing.get("universe")
+            ),
+            "role": ov.get(
+                "role", existing.get("role")
+            ),
             "legs": legs,
             "sets": len(sets) if sets else None,
             "mold": unique_mold,
@@ -259,19 +298,53 @@ def main():
             "image": f"https://cdn.rebrickable.com/media/sets/{fid}.jpg",
             "setNumbers": sets,
             "sourcePage": item["sourcePage"],
-            "dataSource": "Brickmaniacos directory + Rebrickable public catalogue/inventories",
+            "dataSource": (
+                "Brickmaniacos directory + "
+                "Rebrickable public catalogue/inventories"
+            ),
             "attributeNotes": {
-                "year": "Brickmaniacos first-year directory group; Rebrickable first set year used when directory year is absent",
-                "sets": "Distinct set numbers from Rebrickable inventory minifigure links",
-                "legs": "Rebrickable minifigure inventory leg part number; blank if no leg component could be identified",
-                "universe": "Existing spreadsheet value; not independently sourced by this automated catalogue update" if ov.get("universe") else "Needs variant-specific verification",
-                "role": "Existing spreadsheet value; not independently sourced by this automated catalogue update" if ov.get("role") else "Needs character-role review",
-                "mold": "Existing spreadsheet value or obvious large-figure mold; otherwise left blank pending visual/part review"
+                "year": (
+                    "Brickmaniacos first-year directory group; "
+                    "Rebrickable first set year used when directory year is absent"
+                ),
+                "sets": (
+                    "Distinct set numbers from Rebrickable inventory "
+                    "minifigure links"
+                ),
+                "legs": (
+                    "Rebrickable minifigure inventory leg part number; "
+                    "blank if no leg component could be identified"
+                ),
+                "universe": (
+                    "Existing spreadsheet value; not independently sourced "
+                    "by this automated catalogue update"
+                    if ov.get("universe")
+                    else "Needs variant-specific verification"
+                ),
+                "role": (
+                    "Existing spreadsheet value; not independently sourced "
+                    "by this automated catalogue update"
+                    if ov.get("role")
+                    else "Needs character-role review"
+                ),
+                "mold": (
+                    "Existing spreadsheet value or obvious large-figure mold; "
+                    "otherwise left blank pending visual/part review"
+                )
             }
         }
+
         output.append(figure)
-    output.sort(key=lambda f:(f["year"] or 0,f["name"].casefold(),f["id"]),reverse=True)
-  
+
+    output.sort(
+        key=lambda f: (
+            f["year"] or 0,
+            f["name"].casefold(),
+            f["id"]
+        ),
+        reverse=True
+    )
+
     if len(output) < 600:
         raise RuntimeError(
             f"Output contains only {len(output)} figures; "
@@ -286,8 +359,6 @@ def main():
     temp_out.replace(OUT)
 
     print(f"Wrote {len(output)} catalogue figures to {OUT}")
-
-
 
 def name_key(value):
     import unicodedata
