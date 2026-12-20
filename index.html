@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10131b">
 <title>Benny Bricks | LEGO Marvel Minifigure Hub</title>
-<meta name="description" content="Explore the Benny Bricks- LEGO Marvel hub, featuring a minifigure database, LEGO Marvel set catalogue, collection tracker and interactive challenges.">
-
+<meta name="description" content="Explore the Benny Bricks LEGO Marvel hub: discover minifigures, browse sets, track your collection and play interactive LEGO Marvel challenges.">
 <link rel="canonical" href="https://bennykrak-hub.github.io/marvel/">
 
 <meta property="og:type" content="website">
@@ -126,8 +125,23 @@ h1 span{color:#ff555a}
 @media(max-width:850px){.hero-inner{max-width:62%;padding:45px 28px}.hero-figures{width:48%}.roster{grid-template-columns:repeat(6,minmax(0,1fr))}.game-grid{grid-template-columns:1fr 1fr}.feature-grid{grid-template-columns:1fr}}
 @media(max-width:580px){
  .header-inner{padding:9px 13px}.brand img{width:40px;height:40px}.brand strong{font-size:15px}.brand small{font-size:8px}
- nav{gap:2px}nav a{padding:8px 7px;font-size:10px}nav a:not(.nav-play){display:none}
- main{padding:20px 13px 40px}.hero{min-height:510px}.hero-inner{max-width:none;padding:33px 22px 220px}
+nav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+nav a {
+  display: inline-flex;
+  padding: 8px 7px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+nav a:not(.nav-play) {
+  display: inline-flex;
+} main{padding:20px 13px 40px}.hero{min-height:510px}.hero-inner{max-width:none;padding:33px 22px 220px}
  .hero-figures{width:100%;height:240px;right:0}.hero-figures img{height:88%;max-width:20%}
  .hero-copy{font-size:15px}h1{font-size:44px}
  .section{margin-top:38px}.section-head{display:block}.section-head p{margin-top:8px}
@@ -302,16 +316,28 @@ src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwu4j2FyYK-bQhqKv15zI
 
   <div class="spotlight-grid">
     <div class="spotlight-item">
-      <img src="https://cdn.rebrickable.com/media/sets/fig-001953.jpg" alt="Spider-Man">
-      <strong>SPIDER-MAN</strong>
+<img
+  src="https://cdn.rebrickable.com/media/sets/fig-001953.jpg"
+  alt="Spider-Man LEGO Marvel minifigure"
+  loading="lazy"
+  decoding="async"
+>      <strong>SPIDER-MAN</strong>
     </div>
 
     <div class="spotlight-item">
-      <img src="https://cdn.rebrickable.com/media/sets/fig-005348.jpg" alt="Iron Man">
+      <img 
+        src="https://cdn.rebrickable.com/media/sets/fig-005348.jpg" 
+        alt="Iron Man LEGO Marvel minifigure"
+      loading="lazy"
+      decoding="async"
       <strong>IRON MAN</strong>
     </div>
     <div class="spotlight-item">
-      <img src="https://cdn.rebrickable.com/media/sets/fig-004583.jpg" alt="Wolverine">
+      <img 
+        src="https://cdn.rebrickable.com/media/sets/fig-004583.jpg" 
+        alt="Wolverine LEGO Marvel minifigure">
+      loading="lazy"
+      decoding="async"
       <strong>WOLVERINE</strong>
     </div>
   </div>
