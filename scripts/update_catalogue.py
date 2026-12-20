@@ -150,12 +150,12 @@ def main():
     for filename in FILES:
         download(DOWNLOAD_BASE + filename, DATA_DIR / filename)
 
-   catalogue=fetch_catalogue()
-ids={x["id"] for x in catalogue}
-overrides=load_overrides()
-existing_teams=load_existing_teams()
+    catalogue = fetch_catalogue()
+    ids = {x["id"] for x in catalogue}
+    overrides = load_overrides()
+    existing_teams = load_existing_teams()
 
-    minifigs={}
+    minifigs = {}
     for row in read_gz_rows(DATA_DIR/"minifigs.csv.gz"):
         if row.get("fig_num") in ids:
             minifigs[row["fig_num"]]=row
