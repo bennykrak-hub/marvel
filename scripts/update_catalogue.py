@@ -272,8 +272,7 @@ def main():
         else:
             legs = None
 
-        unique_mold = ov.get("mold")
-
+unique_mold = ov.get("mold", existing.get("mold"))
         if unique_mold is None and any(
             p.startswith(("90398", "90399", "90390"))
             for p in parts
