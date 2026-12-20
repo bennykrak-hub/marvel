@@ -589,6 +589,8 @@ function startPractice() {
       solvedGroups = [];
       mistakes = 0;
       finished = false;
+      $("shuffleButton").disabled = false;
+$("deselectButton").disabled = false;
 
       remainingTiles = puzzle.groups.flatMap((group, groupIndex) =>
         group.tiles.map(tile => ({
