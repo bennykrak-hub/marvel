@@ -102,14 +102,14 @@
       getFirestore, doc, getDoc, setDoc
     } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyCeaL2GGFnIpx9nBt1SpJfumPBgSdnXJzo",
-      authDomain: "benny-bricks-marvel-mystery.firebaseapp.com",
-      projectId: "benny-bricks-marvel-mystery",
-      storageBucket: "benny-bricks-marvel-mystery.firebasestorage.app",
-      messagingSenderId: "884248626726",
-appId: "1:884248626726:web:10e2f65c62001c40d688e7"    };
-
+   const firebaseConfig = {
+  apiKey: "AIzaSyCeaL2GGFnIpx9nBt1SpJfumPBgSdnXJzo",
+  authDomain: "benny-bricks-marvel-mystery.firebaseapp.com",
+  projectId: "benny-bricks-marvel-mystery",
+  storageBucket: "benny-bricks-marvel-mystery.firebasestorage.app",
+  messagingSenderId: "884248626726",
+  appId: "1:884248626:web:10e2f65c62001c40d688e7"
+};
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -360,66 +360,6 @@ async function loadCloudProgress(user) {
       "Signed in · Local progress saved";
   }
 }
-   function saveProgress() {
-  // Always save locally first.
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-    $("accountStatus").textContent = currentUser
-      ? "Signed in · Saving to cloud..."
-      : "Playing locally · Progress saved";
-  } catch (error) {
-    console.error("Local save failed:", error);
-    $("accountStatus").textContent = "Local save failed";
-  }
-
-  // Cloud saving is optional when signed out.
-  if (!currentUser) return;
-
-  const user = currentUser;
-  const snapshot = JSON.parse(JSON.stringify(progress));
-  const ref = doc(db, "users", user.uid, "games", "connections");
-
-  saveQueue = saveQueue
-    .catch(() => {})
-    .then(() => setDoc(ref, snapshot))
-    .then(() => {
-      if (currentUser?.uid === user.uid) {
-        $("accountStatus").textContent = "Signed in · Sync enabled";
-      }
-    })
-    .catch(error => {
-      console.error("Connections cloud save failed:", error);
-
-      if (currentUser?.uid === user.uid) {
-        $("accountStatus").textContent = "Cloud save failed · Local progress saved";
-      }
-    });
-}
-
-    function mergeProgress(local, cloud) {
-      const merged = emptyProgress();
-      merged.daily = { ...(cloud.daily || {}), ...(local.daily || {}) };
-      merged.practice = {
-        played: Math.max(local.practice?.played || 0, cloud.practice?.played || 0),
-        wins: Math.max(local.practice?.wins || 0, cloud.practice?.wins || 0),
-        totalMistakes: Math.max(
-          local.practice?.totalMistakes || 0,
-          cloud.practice?.totalMistakes || 0
-        )
-      };
-      merged.achievements = [...new Set([
-        ...(cloud.achievements || []),
-        ...(local.achievements || [])
-      ])];
-      const historyMap = new Map();
-      [...(cloud.history || []), ...(local.history || [])].forEach(item => {
-        historyMap.set(item.id, item);
-      });
-      merged.history = [...historyMap.values()]
-        .sort((a, b) => b.timestamp - a.timestamp)
-        .slice(0, 50);
-      return merged;
-    }
 async function loadPuzzleBank() {
   try {
     const [figuresResponse, setsResponse] = await Promise.all([
