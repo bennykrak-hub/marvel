@@ -236,7 +236,7 @@ def main():
             )
         )
 
-        year = item["directoryYear"]
+               year = item["directoryYear"]
 
         if not year:
             years = [
@@ -246,12 +246,13 @@ def main():
             ]
             year = min(years) if years else None
 
-         ov = (
+        ov = (
             override_by_name.get(
                 name_key(item["name"] + "|" + str(year)), {}
             )
             or override_by_name.get(name_key(item["name"]), {})
         )
+
         parts = figure_parts.get(fid, set())
         leg_parts = [
             p for p in parts
@@ -272,7 +273,7 @@ def main():
         else:
             legs = None
 
-unique_mold = ov.get("mold", existing.get("mold"))
+        unique_mold = ov.get("mold", existing.get("mold"))
         if unique_mold is None and any(
             p.startswith(("90398", "90399", "90390"))
             for p in parts
