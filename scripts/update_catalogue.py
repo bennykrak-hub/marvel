@@ -117,7 +117,7 @@ def load_overrides():
         )
 
     return data
-def load_existing_teams():
+def load_existing_figures():
     if not OUT.exists():
         return {}
 
@@ -125,26 +125,24 @@ def load_existing_teams():
         existing = json.loads(OUT.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         raise RuntimeError(
-            "Could not read existing figures.json to preserve team data."
+            "Could not read existing figures.json to preserve figure data."
         ) from exc
 
     if not isinstance(existing, list):
         raise RuntimeError("Existing figures.json must contain a list.")
 
-    teams_by_id = {}
+    figures_by_id = {}
 
     for figure in existing:
         if not isinstance(figure, dict):
             continue
 
         figure_id = figure.get("id")
-        teams = figure.get("teams", [])
 
-        if figure_id and isinstance(teams, list):
-            teams_by_id[str(figure_id)] = teams
+        if figure_id:
+            figures_by_id[str(figure_id)] = figure
 
-    return teams_by_id
-
+    return figures_by_id
 
 def main():
     for filename in FILES:
@@ -153,8 +151,7 @@ def main():
     catalogue = fetch_catalogue()
     ids = {x["id"] for x in catalogue}
     overrides = load_overrides()
-    existing_teams = load_existing_teams()
-
+existing_figures = load_existing_figures()
     minifigs = {}
     for row in read_gz_rows(DATA_DIR/"minifigs.csv.gz"):
         if row.get("fig_num") in ids:
@@ -223,6 +220,7 @@ def main():
     output=[]
     for item in catalogue:
         fid=item["id"]
+        existing = existing_figures.get(fid, {})
         rb=minifigs.get(fid,{})
         sets=sorted(appearances.get(fid,set()),key=lambda x:(int(re.match(r"\d+",x).group(0)) if re.match(r"\d+",x) else 0,x))
         year=item["directoryYear"]
@@ -231,10 +229,18 @@ def main():
             year=min(years) if years else None
         ov=override_by_name.get(name_key(item["name"])+"|"+str(year),{}) or override_by_name.get(name_key(item["name"]),{})
         parts=figure_parts.get(fid,set())
-        leg_parts=[p for p in parts if p.startswith("970c00")]
-        if any(re.match(r"970c00(?:pb|pr)",p) for p in leg_parts): legs="Yes"
-        elif "970c00" in leg_parts: legs="No"
-        else: legs=ov.get("legs")
+        leg_parts = [p for p in parts if p.startswith("970c00")]
+
+if "legs" in ov:
+    legs = ov["legs"]
+elif existing.get("legs") is not None:
+    legs = existing["legs"]
+elif any(re.match(r"970c00(?:pb|pr)", p) for p in leg_parts):
+    legs = "Yes"
+elif "970c00" in leg_parts:
+    legs = "No"
+else:
+    legs = None
         # Strong, inventory-based obvious unique sculpt examples only; leave
         # ambiguous molds blank rather than claiming a unique mold from print.
         unique_mold=ov.get("mold")
@@ -242,9 +248,12 @@ def main():
             unique_mold="Yes"
         figure={
             "id":fid,"name":item["name"],"year":year,
-            "universe":ov.get("universe"),"role":ov.get("role"),
-            "legs":legs,"sets":len(sets) if sets else None,"mold":unique_mold,
-            "teams": existing_teams.get(fid, []),
+           "universe": ov.get("universe", existing.get("universe")),
+"role": ov.get("role", existing.get("role")),
+"legs": legs,
+"sets": len(sets) if sets else None,
+"mold": unique_mold,
+"teams": existing.get("teams", []),
             "image":f"https://cdn.rebrickable.com/media/sets/{fid}.jpg",
             "setNumbers":sets,
             "sourcePage":item["sourcePage"],
