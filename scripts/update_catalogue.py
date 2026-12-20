@@ -236,8 +236,7 @@ def main():
             )
         )
 
-    year = item["directoryYear"]
-
+        year = item["directoryYear"]
         if not year:
             years = [
                 set_year.get(s)
