@@ -150,9 +150,10 @@ def main():
     for filename in FILES:
         download(DOWNLOAD_BASE + filename, DATA_DIR / filename)
 
-    catalogue=fetch_catalogue()
-    ids={x["id"] for x in catalogue}
-    overrides=load_overrides()
+   catalogue=fetch_catalogue()
+ids={x["id"] for x in catalogue}
+overrides=load_overrides()
+existing_teams=load_existing_teams()
 
     minifigs={}
     for row in read_gz_rows(DATA_DIR/"minifigs.csv.gz"):
@@ -243,6 +244,7 @@ def main():
             "id":fid,"name":item["name"],"year":year,
             "universe":ov.get("universe"),"role":ov.get("role"),
             "legs":legs,"sets":len(sets) if sets else None,"mold":unique_mold,
+            "teams": existing_teams.get(fid, []),
             "image":f"https://cdn.rebrickable.com/media/sets/{fid}.jpg",
             "setNumbers":sets,
             "sourcePage":item["sourcePage"],
