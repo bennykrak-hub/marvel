@@ -125,6 +125,7 @@ let categoryPool = [];
     let progress = loadProgress();
     let currentPuzzle = null;
     let currentPuzzleId = "";
+    let currentDailyDate = "";
     let currentMode = "daily";
     let selectedTiles = [];
     let solvedGroups = [];
@@ -136,7 +137,23 @@ $("deselectButton").disabled = false;
     let currentUser = null;
     let saveQueue = Promise.resolve();
 
-   function loadProgress() {
+   function emptyProgress() {
+  return {
+    daily: {},
+    dailyPuzzles: {},
+    inProgress: {},
+    practice: {
+      played: 0,
+      wins: 0,
+      totalMistakes: 0
+    },
+    practiceEvents: [],
+    achievements: [],
+    history: []
+  };
+}
+
+function loadProgress() {
   const defaults = emptyProgress();
 
   try {
@@ -150,14 +167,31 @@ $("deselectButton").disabled = false;
       daily: saved.daily && typeof saved.daily === "object"
         ? saved.daily
         : {},
+
+      dailyPuzzles: saved.dailyPuzzles &&
+        typeof saved.dailyPuzzles === "object"
+        ? saved.dailyPuzzles
+        : {},
+
+      inProgress: saved.inProgress &&
+        typeof saved.inProgress === "object"
+        ? saved.inProgress
+        : {},
+
       practice: {
         played: Number(saved.practice?.played) || 0,
         wins: Number(saved.practice?.wins) || 0,
         totalMistakes: Number(saved.practice?.totalMistakes) || 0
       },
+
+      practiceEvents: Array.isArray(saved.practiceEvents)
+        ? saved.practiceEvents
+        : [],
+
       achievements: Array.isArray(saved.achievements)
         ? saved.achievements
         : [],
+
       history: Array.isArray(saved.history)
         ? saved.history
         : []
@@ -168,15 +202,164 @@ $("deselectButton").disabled = false;
   }
 }
 
-    function emptyProgress() {
-      return {
-        daily: {},
-        practice: { played: 0, wins: 0, totalMistakes: 0 },
-        achievements: [],
-        history: []
-      };
+function saveProgress() {
+  // Save to this device first.
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+
+    $("accountStatus").textContent = currentUser
+      ? "Signed in · Saving to cloud..."
+      : "Playing locally · Progress saved";
+  } catch (error) {
+    console.error("Local save failed:", error);
+    $("accountStatus").textContent = "Local save failed";
+  }
+
+  // No cloud save is needed when signed out.
+  if (!currentUser) return;
+
+  const user = currentUser;
+  const snapshot = JSON.parse(JSON.stringify(progress));
+  const ref = doc(db, "users", user.uid, "games", "connections");
+
+  // Queue saves so they cannot overwrite each other out of order.
+  saveQueue = saveQueue
+    .catch(() => {})
+    .then(() => setDoc(ref, snapshot))
+    .then(() => {
+      if (currentUser?.uid === user.uid) {
+        $("accountStatus").textContent = "Signed in · Sync enabled";
+      }
+    })
+    .catch(error => {
+      console.error("Connections cloud save failed:", error);
+
+      if (currentUser?.uid === user.uid) {
+        $("accountStatus").textContent =
+          "Cloud save failed · Local progress saved";
+      }
+    });
+}
+
+function mergeProgress(local, cloud) {
+  const merged = emptyProgress();
+
+  // Merge completed Daily results.
+  merged.daily = { ...(cloud.daily || {}) };
+
+  Object.entries(local.daily || {}).forEach(([date, result]) => {
+    const existing = merged.daily[date];
+
+    if (
+      !existing ||
+      (result.timestamp || 0) >= (existing.timestamp || 0)
+    ) {
+      merged.daily[date] = result;
+    }
+  });
+
+  // Keep saved original Daily puzzles.
+  merged.dailyPuzzles = {
+    ...(cloud.dailyPuzzles || {}),
+    ...(local.dailyPuzzles || {})
+  };
+
+  // Keep the most recently updated unfinished puzzle per date.
+  merged.inProgress = { ...(cloud.inProgress || {}) };
+
+  Object.entries(local.inProgress || {}).forEach(([date, state]) => {
+    const existing = merged.inProgress[date];
+
+    if (
+      !existing ||
+      (state.updatedAt || 0) >= (existing.updatedAt || 0)
+    ) {
+      merged.inProgress[date] = state;
+    }
+  });
+
+  // Preserve older practice totals.
+  // New practice results are merged individually below.
+  merged.practice = {
+    played: Math.max(
+      local.practice?.played || 0,
+      cloud.practice?.played || 0
+    ),
+    wins: Math.max(
+      local.practice?.wins || 0,
+      cloud.practice?.wins || 0
+    ),
+    totalMistakes: Math.max(
+      local.practice?.totalMistakes || 0,
+      cloud.practice?.totalMistakes || 0
+    )
+  };
+
+  // Merge new Practice results by unique ID.
+  const practiceMap = new Map();
+
+  [
+    ...(cloud.practiceEvents || []),
+    ...(local.practiceEvents || [])
+  ].forEach(item => {
+    practiceMap.set(item.id, item);
+  });
+
+  merged.practiceEvents = [...practiceMap.values()];
+
+  // Merge achievements.
+  merged.achievements = [...new Set([
+    ...(cloud.achievements || []),
+    ...(local.achievements || [])
+  ])];
+
+  // Merge history without duplicate results.
+  const historyMap = new Map();
+
+  [
+    ...(cloud.history || []),
+    ...(local.history || [])
+  ].forEach(item => {
+    historyMap.set(item.id, item);
+  });
+
+  merged.history = [...historyMap.values()]
+    .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+  return merged;
+}
+
+async function loadCloudProgress(user) {
+  const ref = doc(db, "users", user.uid, "games", "connections");
+
+  try {
+    await saveQueue.catch(() => {});
+
+    const snapshot = await getDoc(ref);
+
+    if (snapshot.exists()) {
+      progress = mergeProgress(progress, snapshot.data());
     }
 
+    // Save the merged result to both locations.
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    await setDoc(ref, progress);
+
+    $("accountStatus").textContent = "Signed in · Sync enabled";
+
+    renderStats();
+
+    // If the puzzle database has loaded, refresh the current Daily board.
+    if (categoryPool.length && currentMode === "daily") {
+      startDailyPuzzle(dateString());
+    }
+  } catch (error) {
+    console.error("Cloud progress sync failed:", error);
+
+    $("accountStatus").textContent =
+      "Signed in · Local progress saved";
+  }
+}
    function saveProgress() {
   // Always save locally first.
   try {
@@ -516,14 +699,41 @@ function dateString(date = new Date()) {
 
   return `${year}-${month}-${day}`;
 }
-
 function puzzleForDate(dateText) {
   if (!categoryPool.length) return null;
 
   return generatePuzzle(hashSeed(`daily-${dateText}`));
 }
-    function startDailyPuzzle(dateText = dateString(), archive = false) {
-  const puzzle = puzzleForDate(dateText);
+    function checkDailyRollover() {
+  const today = dateString();
+
+  // Update the archive's latest selectable date.
+  if ($("archiveDate")) {
+    $("archiveDate").max = today;
+  }
+
+  // Only replace the board automatically when Daily is active.
+  if (
+    currentMode === "daily" &&
+    currentDailyDate &&
+    currentDailyDate !== today
+  ) {
+    showPanel("game");
+    startDailyPuzzle(today);
+  }
+}
+   function startDailyPuzzle(dateText = dateString(), archive = false) {
+  currentDailyDate = dateText;
+
+  const savedResult = archive ? null : progress.daily[dateText];
+  const savedState = archive ? null : progress.inProgress[dateText];
+
+  // Always prefer the exact puzzle associated with saved progress.
+  const puzzle =
+    savedState?.puzzle ||
+    savedResult?.puzzle ||
+    progress.dailyPuzzles[dateText] ||
+    puzzleForDate(dateText);
 
   if (!puzzle) {
     $("archiveMessage").textContent =
@@ -534,37 +744,109 @@ function puzzleForDate(dateText) {
   currentMode = archive ? "archive" : "daily";
   currentPuzzleId = `${dateText}-${puzzle.id}`;
 
+  // Keep the original puzzle for future visits.
+  if (!archive && !progress.dailyPuzzles[dateText]) {
+    progress.dailyPuzzles[dateText] = puzzle;
+    saveProgress();
+  }
+
   loadGame(puzzle, dateText);
 
-  const savedResult = archive ? null : progress.daily[dateText];
+  // Restore completed puzzles.
+  if (savedResult) {
+    finished = true;
+    mistakes = savedResult.mistakes;
 
-  if (!savedResult) return;
+    solvedGroups = [...puzzle.groups];
+    remainingTiles = [];
+    selectedTiles = [];
 
-  finished = true;
-  mistakes = savedResult.mistakes;
+    $("mistakeCount").textContent = mistakes;
+    $("message").textContent =
+      "You've already completed today's puzzle.";
+    $("message").className = "message success";
 
-  solvedGroups = [...puzzle.groups];
-  remainingTiles = [];
-  selectedTiles = [];
+    renderSolvedGroups();
+    renderTiles();
+
+    $("resultPanel").classList.remove("hidden");
+    $("resultTitle").textContent =
+      savedResult.won ? "You solved it!" : "Game over";
+
+    $("resultText").textContent = savedResult.won
+      ? `You found all four groups with ${mistakes} mistake${mistakes === 1 ? "" : "s"}.`
+      : "You've already completed this puzzle. Here are the four groups.";
+
+    $("submitButton").disabled = true;
+    $("shuffleButton").disabled = true;
+    $("deselectButton").disabled = true;
+
+    return;
+  }
+
+  // Restore an unfinished puzzle.
+  if (savedState) {
+    restoreDailyState(savedState);
+  } else if (!archive) {
+    // Save the initial board so its original puzzle is preserved.
+    saveDailyState();
+  }
+}
+    function saveDailyState() {
+  if (currentMode !== "daily") return;
+  if (finished || !currentPuzzle || !currentDailyDate) return;
+
+  progress.inProgress[currentDailyDate] = {
+    puzzle: currentPuzzle,
+
+    remainingTiles: remainingTiles.map(tile => ({ ...tile })),
+
+    solvedGroupIndexes: solvedGroups.map(group =>
+      currentPuzzle.groups.indexOf(group)
+    ),
+
+    selectedTileIds: selectedTiles.map(tile => tile.uniqueId),
+
+    mistakes: mistakes,
+    updatedAt: Date.now()
+  };
+
+  saveProgress();
+}
+
+function restoreDailyState(savedState) {
+  if (!savedState || !savedState.puzzle) return;
+
+  currentPuzzle = savedState.puzzle;
+  mistakes = Number(savedState.mistakes) || 0;
+
+  solvedGroups = (savedState.solvedGroupIndexes || [])
+    .map(index => currentPuzzle.groups[index])
+    .filter(Boolean);
+
+  remainingTiles = Array.isArray(savedState.remainingTiles)
+    ? savedState.remainingTiles
+    : [];
+
+  const selectedIds = new Set(savedState.selectedTileIds || []);
+
+  selectedTiles = remainingTiles.filter(tile =>
+    selectedIds.has(tile.uniqueId)
+  );
+
+  finished = false;
 
   $("mistakeCount").textContent = mistakes;
-  $("message").textContent = "You've already completed today's puzzle.";
-  $("message").className = "message success";
+  $("message").textContent = "Your previous progress has been restored.";
+  $("message").className = "message";
+
+  $("resultPanel").classList.add("hidden");
+  $("shuffleButton").disabled = false;
+  $("deselectButton").disabled = false;
 
   renderSolvedGroups();
   renderTiles();
-
-  $("resultPanel").classList.remove("hidden");
-  $("resultTitle").textContent =
-    savedResult.won ? "You solved it!" : "Game over";
-
-  $("resultText").textContent = savedResult.won
-    ? `You found all four groups with ${mistakes} mistake${mistakes === 1 ? "" : "s"}.`
-    : "You've already completed this puzzle. Here are the four groups.";
-
-  $("submitButton").disabled = true;
-  $("shuffleButton").disabled = true;
-  $("deselectButton").disabled = true;
+  updateSubmitButton();
 }
 function startPractice() {
   if (!categoryPool.length) return;
@@ -662,21 +944,22 @@ $("deselectButton").disabled = false;
     }
 
     function toggleTile(tile) {
-      if (finished) return;
+  if (finished) return;
 
-      const existing = selectedTiles.findIndex(
-        item => item.uniqueId === tile.uniqueId
-      );
+  const existing = selectedTiles.findIndex(
+    item => item.uniqueId === tile.uniqueId
+  );
 
-      if (existing >= 0) {
-        selectedTiles.splice(existing, 1);
-      } else if (selectedTiles.length < 4) {
-        selectedTiles.push(tile);
-      }
+  if (existing >= 0) {
+    selectedTiles.splice(existing, 1);
+  } else if (selectedTiles.length < 4) {
+    selectedTiles.push(tile);
+  }
 
-      renderTiles();
-      updateSubmitButton();
-    }
+  renderTiles();
+  updateSubmitButton();
+  saveDailyState();
+}
 
     function updateSubmitButton() {
       $("submitButton").disabled = selectedTiles.length !== 4 || finished;
@@ -685,46 +968,58 @@ $("deselectButton").disabled = false;
     }
 
     function submitGuess() {
-      if (selectedTiles.length !== 4 || finished) return;
+  if (selectedTiles.length !== 4 || finished) return;
 
-      const groupIndex = selectedTiles[0].groupIndex;
-      const isCorrect = selectedTiles.every(tile => tile.groupIndex === groupIndex);
+  const groupIndex = selectedTiles[0].groupIndex;
 
-      if (isCorrect) {
-        const group = currentPuzzle.groups[groupIndex];
-        solvedGroups.push(group);
+  const isCorrect = selectedTiles.every(
+    tile => tile.groupIndex === groupIndex
+  );
 
-        remainingTiles = remainingTiles.filter(
-          tile => tile.groupIndex !== groupIndex
-        );
+  if (isCorrect) {
+    const group = currentPuzzle.groups[groupIndex];
 
-        selectedTiles = [];
-        renderSolvedGroups();
-        renderTiles();
+    solvedGroups.push(group);
 
-        $("message").textContent = `Correct! ${group.name}`;
-        $("message").className = "message success";
+    remainingTiles = remainingTiles.filter(
+      tile => tile.groupIndex !== groupIndex
+    );
 
-        if (solvedGroups.length === 4) {
-          finishGame(true);
-        }
-      } else {
-        mistakes++;
-        $("mistakeCount").textContent = mistakes;
-        $("message").textContent =
-          mistakes >= 4 ? "No mistakes remaining." : "Not quite. Try another combination.";
-        $("message").className = "message error";
+    selectedTiles = [];
 
-        if (mistakes >= 4) {
-          finishGame(false);
-        }
-      }
+    renderSolvedGroups();
+    renderTiles();
 
-      selectedTiles = [];
-      renderTiles();
-      updateSubmitButton();
+    $("message").textContent = `Correct! ${group.name}`;
+    $("message").className = "message success";
+
+    if (solvedGroups.length === 4) {
+      finishGame(true);
     }
+  } else {
+    mistakes++;
 
+    $("mistakeCount").textContent = mistakes;
+
+    $("message").textContent =
+      mistakes >= 4
+        ? "No mistakes remaining."
+        : "Not quite. Try another combination.";
+
+    $("message").className = "message error";
+
+    if (mistakes >= 4) {
+      finishGame(false);
+    }
+  }
+
+  selectedTiles = [];
+
+  renderTiles();
+  updateSubmitButton();
+
+  saveDailyState();
+}
     function renderSolvedGroups() {
       $("solvedGroups").innerHTML = "";
 
@@ -764,42 +1059,66 @@ $("deselectButton").disabled = false;
 
       recordResult(won);
     }
+function recordResult(won) {
+  if (currentMode === "archive") return;
 
-    function recordResult(won) {
-      if (currentMode === "archive") return;
+  const result = {
+    id: currentPuzzleId,
+    mode: currentMode,
+    date: currentMode === "daily"
+      ? currentDailyDate
+      : dateString(),
+    won,
+    mistakes,
+    timestamp: Date.now(),
+    puzzle: currentPuzzle
+  };
 
-      const result = {
-        id: currentPuzzleId,
-        mode: currentMode,
-        date: currentMode === "daily" ? currentPuzzleId.split("-").slice(0, 3).join("-") : dateString(),
-        won,
-        mistakes,
-        timestamp: Date.now()
-      };
+  if (currentMode === "daily") {
+    const key = currentDailyDate;
 
-      if (currentMode === "daily") {
-        const key = result.date;
-        if (progress.daily[key]) return;
-        progress.daily[key] = result;
-      } else {
-        progress.practice.played++;
-        if (won) progress.practice.wins++;
-        progress.practice.totalMistakes += mistakes;
-      }
+    // Never record the same Daily result twice.
+    if (progress.daily[key]) return;
 
-      progress.history.unshift(result);
-      progress.history = progress.history.slice(0, 50);
+    progress.daily[key] = result;
+    progress.dailyPuzzles[key] = currentPuzzle;
 
-      checkAchievements();
-      saveProgress();
-      renderStats();
+    delete progress.inProgress[key];
+  } else {
+    // Give every Practice result its own unique ID.
+    if (!Array.isArray(progress.practiceEvents)) {
+      progress.practiceEvents = [];
     }
 
+    progress.practiceEvents.push(result);
+  }
+
+  progress.history.unshift(result);
+
+  checkAchievements();
+  saveProgress();
+  renderStats();
+}
+function getPracticeStats() {
+  const events = progress.practiceEvents || [];
+
+  return {
+    played: progress.practice.played + events.length,
+
+    wins: progress.practice.wins +
+      events.filter(item => item.won).length,
+
+    totalMistakes: progress.practice.totalMistakes +
+      events.reduce((total, item) => {
+        return total + (Number(item.mistakes) || 0);
+      }, 0)
+  };
+}
     function checkAchievements() {
       const dailyResults = Object.values(progress.daily);
       const dailyWins = dailyResults.filter(item => item.won).length;
       const dailyPlayed = dailyResults.length;
-      const practiceWins = progress.practice.wins;
+const practiceWins = getPracticeStats().wins;
       const totalWins = dailyWins + practiceWins;
 
       const streak = calculateStreak();
@@ -848,7 +1167,7 @@ $("deselectButton").disabled = false;
     function renderStats() {
       const daily = Object.values(progress.daily);
       const dailyWins = daily.filter(item => item.won).length;
-      const practice = progress.practice;
+const practice = getPracticeStats();
       const allWins = dailyWins + practice.wins;
       const allPlayed = daily.length + practice.played;
       const winRate = allPlayed ? Math.round(allWins / allPlayed * 100) : 0;
@@ -947,28 +1266,26 @@ $("deselectButton").disabled = false;
         }
       });
     });
-
     $("submitButton").addEventListener("click", submitGuess);
-
-    $("shuffleButton").addEventListener("click", () => {
-      if (finished) return;
-      shuffleArray(remainingTiles);
-      renderTiles();
-    });
-
-    $("deselectButton").addEventListener("click", () => {
-      selectedTiles = [];
-      renderTiles();
-      updateSubmitButton();
-    });
-
+$("shuffleButton").addEventListener("click", () => {
+  if (finished) return;
+  shuffleArray(remainingTiles);
+  renderTiles();
+  saveDailyState();
+});
+$("deselectButton").addEventListener("click", () => {
+  if (finished) return;
+  selectedTiles = [];
+  renderTiles();
+  updateSubmitButton();
+  saveDailyState();
+});
     $("loadArchiveButton").addEventListener("click", () => {
       const chosenDate = $("archiveDate").value;
       if (!chosenDate) {
         $("archiveMessage").textContent = "Choose a date first.";
         return;
       }
-
       if (chosenDate > dateString()) {
         $("archiveMessage").textContent = "That date hasn't happened yet.";
         return;
@@ -1009,7 +1326,54 @@ $("deselectButton").disabled = false;
         if (error.name !== "AbortError") console.error(error);
       }
     });
+// Check periodically in case the page stays open overnight.
+setInterval(checkDailyRollover, 30000);
 
+// Check immediately when the player returns to the page.
+window.addEventListener("focus", checkDailyRollover);
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    checkDailyRollover();
+  }
+});
+    $("signInButton").addEventListener("click", async () => {
+  try {
+    $("accountStatus").textContent = "Signing in...";
+
+    await signInWithPopup(auth, provider);
+  } catch (error) {
+    console.error("Google sign-in failed:", error);
+
+    $("accountStatus").textContent =
+      error.code === "auth/popup-closed-by-user"
+        ? "Sign-in cancelled"
+        : "Sign-in failed";
+  }
+});
+
+$("signOutButton").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    console.error("Sign-out failed:", error);
+    $("accountStatus").textContent = "Sign-out failed";
+  }
+});
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+
+  $("signInButton").classList.toggle("hidden", !!user);
+  $("signOutButton").classList.toggle("hidden", !user);
+
+  if (user) {
+    $("accountStatus").textContent = "Connecting to cloud...";
+    await loadCloudProgress(user);
+  } else {
+    $("accountStatus").textContent = "Playing locally";
+  }
+});
     loadPuzzleBank();
     renderStats();
   </script>
