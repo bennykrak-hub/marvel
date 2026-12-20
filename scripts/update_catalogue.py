@@ -117,7 +117,33 @@ def load_overrides():
         )
 
     return data
+def load_existing_teams():
+    if not OUT.exists():
+        return {}
 
+    try:
+        existing = json.loads(OUT.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(
+            "Could not read existing figures.json to preserve team data."
+        ) from exc
+
+    if not isinstance(existing, list):
+        raise RuntimeError("Existing figures.json must contain a list.")
+
+    teams_by_id = {}
+
+    for figure in existing:
+        if not isinstance(figure, dict):
+            continue
+
+        figure_id = figure.get("id")
+        teams = figure.get("teams", [])
+
+        if figure_id and isinstance(teams, list):
+            teams_by_id[str(figure_id)] = teams
+
+    return teams_by_id
 
 
 def main():
