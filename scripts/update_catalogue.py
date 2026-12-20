@@ -150,8 +150,8 @@ def main():
 
     catalogue = fetch_catalogue()
     ids = {x["id"] for x in catalogue}
-    overrides = load_overrides()
-existing_figures = load_existing_figures()
+   overrides = load_overrides()
+   existing_figures = load_existing_figures()
     minifigs = {}
     for row in read_gz_rows(DATA_DIR/"minifigs.csv.gz"):
         if row.get("fig_num") in ids:
@@ -229,42 +229,44 @@ existing_figures = load_existing_figures()
             year=min(years) if years else None
         ov=override_by_name.get(name_key(item["name"])+"|"+str(year),{}) or override_by_name.get(name_key(item["name"]),{})
         parts=figure_parts.get(fid,set())
-        leg_parts = [p for p in parts if p.startswith("970c00")]
+              leg_parts = [p for p in parts if p.startswith("970c00")]
 
-if "legs" in ov:
-    legs = ov["legs"]
-elif existing.get("legs") is not None:
-    legs = existing["legs"]
-elif any(re.match(r"970c00(?:pb|pr)", p) for p in leg_parts):
-    legs = "Yes"
-elif "970c00" in leg_parts:
-    legs = "No"
-else:
-    legs = None
+        if "legs" in ov:
+            legs = ov["legs"]
+        elif existing.get("legs") is not None:
+            legs = existing["legs"]
+        elif any(re.match(r"970c00(?:pb|pr)", p) for p in leg_parts):
+            legs = "Yes"
+        elif "970c00" in leg_parts:
+            legs = "No"
+        else:
+            legs = None
         # Strong, inventory-based obvious unique sculpt examples only; leave
         # ambiguous molds blank rather than claiming a unique mold from print.
         unique_mold=ov.get("mold")
         if unique_mold is None and any(p.startswith(("90398","90399","90390")) for p in parts):
             unique_mold="Yes"
-        figure={
-            "id":fid,"name":item["name"],"year":year,
-           "universe": ov.get("universe", existing.get("universe")),
-"role": ov.get("role", existing.get("role")),
-"legs": legs,
-"sets": len(sets) if sets else None,
-"mold": unique_mold,
-"teams": existing.get("teams", []),
-            "image":f"https://cdn.rebrickable.com/media/sets/{fid}.jpg",
-            "setNumbers":sets,
-            "sourcePage":item["sourcePage"],
-            "dataSource":"Brickmaniacos directory + Rebrickable public catalogue/inventories",
-            "attributeNotes":{
-                "year":"Brickmaniacos first-year directory group; Rebrickable first set year used when directory year is absent",
-                "sets":"Distinct set numbers from Rebrickable inventory minifigure links",
-                "legs":"Rebrickable minifigure inventory leg part number; blank if no leg component could be identified",
-                "universe":"Existing spreadsheet value; not independently sourced by this automated catalogue update" if ov.get("universe") else "Needs variant-specific verification",
-                "role":"Existing spreadsheet value; needs review if uncertain" if ov.get("role") else "Needs character-role review",
-                "mold":"Existing spreadsheet value or obvious large-figure mold; otherwise left blank pending visual/part review"
+              figure = {
+            "id": fid,
+            "name": item["name"],
+            "year": year,
+            "universe": ov.get("universe", existing.get("universe")),
+            "role": ov.get("role", existing.get("role")),
+            "legs": legs,
+            "sets": len(sets) if sets else None,
+            "mold": unique_mold,
+            "teams": existing.get("teams", []),
+            "image": f"https://cdn.rebrickable.com/media/sets/{fid}.jpg",
+            "setNumbers": sets,
+            "sourcePage": item["sourcePage"],
+            "dataSource": "Brickmaniacos directory + Rebrickable public catalogue/inventories",
+            "attributeNotes": {
+                "year": "Brickmaniacos first-year directory group; Rebrickable first set year used when directory year is absent",
+                "sets": "Distinct set numbers from Rebrickable inventory minifigure links",
+                "legs": "Rebrickable minifigure inventory leg part number; blank if no leg component could be identified",
+                "universe": "Existing spreadsheet value; not independently sourced by this automated catalogue update" if ov.get("universe") else "Needs variant-specific verification",
+                "role": "Existing spreadsheet value; not independently sourced by this automated catalogue update" if ov.get("role") else "Needs character-role review",
+                "mold": "Existing spreadsheet value or obvious large-figure mold; otherwise left blank pending visual/part review"
             }
         }
         output.append(figure)
