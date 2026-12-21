@@ -389,13 +389,10 @@ async function openArchiveChallenge(key){
   }
 }
 
-function returnToday(){
+async function returnToday(){
   if(!archiveMode)return;
 
   progress=dailyProgress;
-  challengeSets=dailyChallengeSets;
-  placements=dailyPlacements;
-  selectedSetId=dailySelectedSetId;
 
   archiveMode=false;
   archiveProgress=null;
@@ -405,22 +402,13 @@ function returnToday(){
   dailySelectedSetId=null;
 
   $('archive-date').value='';
-  $('challenge-date').textContent=`DAILY CHALLENGE · ${dateKeyLocal()} (Local Time)`;
   results.classList.remove('show');
 
-  renderAll();
-  if(isLocked()){
-    showAnswer();
-  }
+  await loadGame();
+
   message.textContent='Back to today’s challenge.';
   renderDashboard();
 }
-
-$('archive-date').addEventListener('change',event=>{
-  if(event.target.value)openArchiveChallenge(event.target.value);
-});
-
-$('return-today').addEventListener('click',returnToday);
 function mergeProgress(local, cloud) {
   const l = safeProgress(local);
   const c = safeProgress(cloud);
