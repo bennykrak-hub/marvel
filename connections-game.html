@@ -136,6 +136,7 @@ let categoryPool = [];
 $("deselectButton").disabled = false;
     let currentUser = null;
     let saveQueue = Promise.resolve();
+    let cloudLoading = false;
 
    function emptyProgress() {
   return {
@@ -216,8 +217,7 @@ function saveProgress() {
   }
 
   // No cloud save is needed when signed out.
-  if (!currentUser) return;
-
+if (!currentUser || cloudLoading) return;
   const user = currentUser;
   const snapshot = JSON.parse(JSON.stringify(progress));
   const ref = doc(db, "users", user.uid, "games", "connections");
@@ -330,26 +330,27 @@ function mergeProgress(local, cloud) {
 }
 
 async function loadCloudProgress(user) {
+  cloudLoading = true;
+
   const ref = doc(db, "users", user.uid, "games", "connections");
 
   try {
-    await saveQueue.catch(() => {});
-
     const snapshot = await getDoc(ref);
 
     if (snapshot.exists()) {
       progress = mergeProgress(progress, snapshot.data());
     }
 
-    // Save the merged result to both locations.
+    // Save the merged result locally and to the cloud.
     localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+
     await setDoc(ref, progress);
 
     $("accountStatus").textContent = "Signed in · Sync enabled";
 
     renderStats();
 
-    // If the puzzle database has loaded, refresh the current Daily board.
+    // Refresh the Daily board if the puzzle database has loaded.
     if (categoryPool.length && currentMode === "daily") {
       startDailyPuzzle(dateString());
     }
@@ -358,6 +359,8 @@ async function loadCloudProgress(user) {
 
     $("accountStatus").textContent =
       "Signed in · Local progress saved";
+  } finally {
+    cloudLoading = false;
   }
 }
 async function loadPuzzleBank() {
