@@ -295,7 +295,7 @@ def main():
             "sets": len(sets) if sets else None,
             "mold": unique_mold,
             "teams": existing.get("teams", []),
-            "image": f"https://cdn.rebrickable.com/media/sets/{fid}.jpg",
+            "image": existing.get("image") or f"https://cdn.rebrickable.com/media/sets/{fid}.jpg",      
             "setNumbers": sets,
             "sourcePage": item["sourcePage"],
             "dataSource": (
