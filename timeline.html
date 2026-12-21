@@ -418,8 +418,112 @@ $('archive-date').addEventListener('change',event=>{
 });
 
 $('return-today').addEventListener('click',returnToday);
-  function mergeProgress(local,cloud){const l=safeProgress(local),c=safeProgress(cloud);const byDate=new Map();[...c.history,...l.history].forEach(x=>{const old=byDate.get(x.date);if(!old||(!old.won&&x.won)||Number(x.score)>Number(old.score))byDate.set(x.date,x)});return {...c,history:[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date)),achievements:{...c.achievements,...l.achievements},current:(l.current?.updatedAt||0)>(c.current?.updatedAt||0)?l.current:c.current,updatedAt:Math.max(l.updatedAt,c.updatedAt)}}
-populateArchiveDates();
+function mergeProgress(local, cloud) {
+  const l = safeProgress(local);
+  const c = safeProgress(cloud);
+
+  const byDate = new Map();
+
+  [...c.history, ...l.history].forEach(x => {
+    const old = byDate.get(x.date);
+
+    if (
+      !old ||
+      (!old.won && x.won) ||
+      Number(x.score) > Number(old.score)
+    ) {
+      byDate.set(x.date, x);
+    }
+  });
+
+  const today = dateKeyLocal();
+  let current;
+
+  if (l.current?.date === today && c.current?.date !== today) {
+    current = l.current;
+  } else if (c.current?.date === today && l.current?.date !== today) {
+    current = c.current;
+  } else if (!l.current) {
+    current = c.current;
+  } else if (!c.current) {
+    current = l.current;
+  } else if (l.current.date !== c.current.date) {
+    current = l.current.date > c.current.date
+      ? l.current
+      : c.current;
+  } else {
+    current = (l.current.updatedAt || 0) >
+      (c.current.updatedAt || 0)
+      ? l.current
+      : c.current;
+  }
+
+  return {
+    ...c,
+    history: [...byDate.values()].sort(
+      (a, b) => a.date.localeCompare(b.date)
+    ),
+    achievements: {
+      ...c.achievements,
+      ...l.achievements
+    },
+    current,
+    updatedAt: Math.max(l.updatedAt, c.updatedAt)
+  };
+}function mergeProgress(local, cloud) {
+  const l = safeProgress(local);
+  const c = safeProgress(cloud);
+
+  const byDate = new Map();
+
+  [...c.history, ...l.history].forEach(x => {
+    const old = byDate.get(x.date);
+
+    if (
+      !old ||
+      (!old.won && x.won) ||
+      Number(x.score) > Number(old.score)
+    ) {
+      byDate.set(x.date, x);
+    }
+  });
+
+  const today = dateKeyLocal();
+  let current;
+
+  if (l.current?.date === today && c.current?.date !== today) {
+    current = l.current;
+  } else if (c.current?.date === today && l.current?.date !== today) {
+    current = c.current;
+  } else if (!l.current) {
+    current = c.current;
+  } else if (!c.current) {
+    current = l.current;
+  } else if (l.current.date !== c.current.date) {
+    current = l.current.date > c.current.date
+      ? l.current
+      : c.current;
+  } else {
+    current = (l.current.updatedAt || 0) >
+      (c.current.updatedAt || 0)
+      ? l.current
+      : c.current;
+  }
+
+  return {
+    ...c,
+    history: [...byDate.values()].sort(
+      (a, b) => a.date.localeCompare(b.date)
+    ),
+    achievements: {
+      ...c.achievements,
+      ...l.achievements
+    },
+    current,
+    updatedAt: Math.max(l.updatedAt, c.updatedAt)
+  };
+}
+  populateArchiveDates();
   onAuthStateChanged(auth, async user => {
   currentUser = user;
   cloudReady = false;
