@@ -1652,7 +1652,7 @@ document.querySelectorAll(".tab").forEach(tab => {
     async function loadDatabase() {
       try {
        const [figureResponse, setResponse, connectionResponse] = await Promise.all([
-  fetch("./figures.json"),
+  fetch("./minifigures.json"),
   fetch("./sets.json"),
   fetch("./connections.json")
 ]);
