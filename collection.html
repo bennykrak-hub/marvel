@@ -394,7 +394,7 @@ $("sign-out").addEventListener("click",async()=>{
 
 async function loadCatalogues(){
   const [figureResponse,setResponse]=await Promise.all([
-    fetch("./figures.json"),
+    fetch("./minifigures.json"),
     fetch("./sets.json")
   ]);
 
