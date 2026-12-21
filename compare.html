@@ -186,7 +186,7 @@ function safeImage(url) {
 
 async function loadFigures() {
   try {
-    const response = await fetch("./figures.json");
+    const response = await fetch("./minifigures.json");
 
     if (!response.ok) throw new Error("Database unavailable");
 
