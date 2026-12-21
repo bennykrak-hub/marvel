@@ -366,7 +366,7 @@ async function loadCloudProgress(user) {
 async function loadPuzzleBank() {
   try {
     const [figuresResponse, setsResponse] = await Promise.all([
-      fetch("figures.json"),
+      fetch("minifigures.json"),
       fetch("sets.json")
     ]);
 
