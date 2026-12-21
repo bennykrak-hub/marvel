@@ -118,11 +118,13 @@ def load_overrides():
 
     return data
 def load_existing_figures():
-    if not OUT.exists():
+    existing_file = ROOT / "figures.json"
+
+    if not existing_file.exists():
         return {}
 
     try:
-        existing = json.loads(OUT.read_text(encoding="utf-8"))
+        existing = json.loads(existing_file.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         raise RuntimeError(
             "Could not read existing figures.json to preserve figure data."
