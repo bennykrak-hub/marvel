@@ -688,7 +688,35 @@ function dateString(date = new Date()) {
 function puzzleForDate(dateText) {
   if (!categoryPool.length) return null;
 
-  return generatePuzzle(hashSeed(`daily-${dateText}`));
+  const excludedNames = new Set();
+  const previousDate = new Date(`${dateText}T12:00:00`);
+
+  // Collect figures from the previous three date-based puzzles.
+  for (let daysAgo = 1; daysAgo <= 3; daysAgo++) {
+    previousDate.setDate(previousDate.getDate() - 1);
+
+    const previousText = dateString(previousDate);
+    const previousPuzzle = generatePuzzle(
+      hashSeed(`daily-${previousText}`)
+    );
+
+    previousPuzzle.groups.forEach(group => {
+      group.tiles.forEach(tile => {
+        excludedNames.add(tile.name.toLowerCase());
+      });
+    });
+  }
+
+  // Prefer figures that haven't appeared in those puzzles.
+  try {
+    return generatePuzzle(
+      hashSeed(`daily-${dateText}`),
+      excludedNames
+    );
+  } catch (error) {
+    // If exclusions leave too few compatible categories, use the normal generator.
+    return generatePuzzle(hashSeed(`daily-${dateText}`));
+  }
 }
     function checkDailyRollover() {
   const today = dateString();
