@@ -220,8 +220,11 @@ function scheduleMidnightRefresh() {
       scheduleMidnightRefresh();
       return;
     }
-    await loadGame();
-    scheduleMidnightRefresh();
+   if (!archiveMode) {
+  await loadGame();
+}
+
+scheduleMidnightRefresh();
   }, delay);
 }
 
