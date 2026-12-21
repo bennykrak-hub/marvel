@@ -17,7 +17,7 @@ from urllib.error import HTTPError, URLError
 from html import unescape
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "figures.json"
+OUT = ROOT / "minifigures.json"
 OVERRIDES = ROOT / "figure_overrides.json"
 CATALOGUE_URL = "https://brickmaniacos.com/directorio/minifiguras/super-heroes-marvel"
 DOWNLOAD_BASE = "https://cdn.rebrickable.com/media/downloads/"
