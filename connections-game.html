@@ -618,13 +618,21 @@ function sampleFour(records, random) {
   return copy.slice(0, 4);
 }
 
-function generatePuzzle(seed) {
+function generatePuzzle(seed, excludedNames = new Set()) {
   const random = seededRandom(seed);
+
+  const eligibleCategories = categoryPool
+    .map(category => ({
+      ...category,
+      records: category.records.filter(item =>
+        !excludedNames.has(item.name.toLowerCase())
+      )
+    }))
+    .filter(category => category.records.length >= 4);
 
   // Try many combinations to avoid repeated tiles.
   for (let attempt = 0; attempt < 1500; attempt++) {
-    const available = [...categoryPool];
-
+const available = [...eligibleCategories];
     // Shuffle categories.
     for (let i = available.length - 1; i > 0; i--) {
       const j = Math.floor(random() * (i + 1));
