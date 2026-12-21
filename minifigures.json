@@ -171,7 +171,7 @@
     "sets": 1,
     "mold": "Yes",
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017702.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1148.t1.png",
     "setNumbers": [
       "11209"
     ],
@@ -355,7 +355,7 @@
     "sets": 2,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017251.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MN/0/sh1105.png",
     "setNumbers": [
       "11206",
       "11207"
@@ -783,7 +783,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017699.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1146.t1.png",
     "setNumbers": [
       "11211"
     ],
@@ -905,31 +905,6 @@
     }
   },
   {
-    "id": "fig-018059",
-    "name": "Iron Patriot MK1, Black Neckbracket",
-    "year": 2026,
-    "universe": null,
-    "role": null,
-    "legs": null,
-    "sets": 1,
-    "mold": null,
-    "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018059.jpg",
-    "setNumbers": [
-      "L0002279"
-    ],
-    "sourcePage": "https://brickmaniacos.com/minifig/fig-018059",
-    "dataSource": "Brickmaniacos directory + Rebrickable public catalogue/inventories",
-    "attributeNotes": {
-      "year": "Brickmaniacos first-year directory group; Rebrickable first set year used when directory year is absent",
-      "sets": "Distinct set numbers from Rebrickable inventory minifigure links",
-      "legs": "Rebrickable minifigure inventory leg part number; blank if no leg component could be identified",
-      "universe": "Needs variant-specific verification",
-      "role": "Needs character-role review",
-      "mold": "Existing spreadsheet value or obvious large-figure mold; otherwise left blank pending visual/part review"
-    }
-  },
-  {
     "id": "fig-017700",
     "name": "Iron Man, Medium Legs",
     "year": 2026,
@@ -965,7 +940,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017862.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1127.t1.png",
     "setNumbers": [
       "L0002277"
     ],
@@ -1069,7 +1044,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017882.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1149.t1.png",
     "setNumbers": [
       "L0002278"
     ],
@@ -1225,7 +1200,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017254.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MN/0/sh1117.png",
     "setNumbers": [
       "11207"
     ],
@@ -1300,7 +1275,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017253.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1118.t1.png",
     "setNumbers": [
       "11207"
     ],
@@ -1391,31 +1366,6 @@
       "legs": "Rebrickable minifigure inventory leg part number; blank if no leg component could be identified",
       "universe": "Needs variant-specific verification",
       "role": "Existing spreadsheet value; not independently sourced by this automated catalogue update",
-      "mold": "Existing spreadsheet value or obvious large-figure mold; otherwise left blank pending visual/part review"
-    }
-  },
-  {
-    "id": "fig-018298",
-    "name": "Doctor Strange, Plastic Cape, High Medallion, Plain Hair",
-    "year": 2026,
-    "universe": null,
-    "role": null,
-    "legs": null,
-    "sets": 1,
-    "mold": null,
-    "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018298.jpg",
-    "setNumbers": [
-      "L0002280"
-    ],
-    "sourcePage": "https://brickmaniacos.com/minifig/fig-018298",
-    "dataSource": "Brickmaniacos directory + Rebrickable public catalogue/inventories",
-    "attributeNotes": {
-      "year": "Brickmaniacos first-year directory group; Rebrickable first set year used when directory year is absent",
-      "sets": "Distinct set numbers from Rebrickable inventory minifigure links",
-      "legs": "Rebrickable minifigure inventory leg part number; blank if no leg component could be identified",
-      "universe": "Needs variant-specific verification",
-      "role": "Needs character-role review",
       "mold": "Existing spreadsheet value or obvious large-figure mold; otherwise left blank pending visual/part review"
     }
   },
@@ -1560,7 +1510,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017886.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1159.t1.png",
     "setNumbers": [
       "L0002284"
     ],
@@ -1716,7 +1666,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016237.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MN/0/sh1092.png",
     "setNumbers": [
       "242502"
     ],
@@ -1766,7 +1716,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016198.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MN/0/sh1037.png",
     "setNumbers": [
       "682502"
     ],
@@ -1841,7 +1791,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015910.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1025.t1.png",
     "setNumbers": [
       "11200"
     ],
@@ -1995,7 +1945,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016640.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1094.t1.png",
     "setNumbers": [
       "76319"
     ],
@@ -2047,7 +1997,7 @@
     "sets": 2,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015913.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1034.t1.png",
     "setNumbers": [
       "11198",
       "11199"
@@ -2181,7 +2131,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015914.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MN/0/sh1033.png",
     "setNumbers": [
       "11199"
     ],
@@ -2976,7 +2926,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015911.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1024.t1.png",
     "setNumbers": [
       "11200"
     ],
@@ -3015,56 +2965,6 @@
       "legs": "Rebrickable minifigure inventory leg part number; blank if no leg component could be identified",
       "universe": "Needs variant-specific verification",
       "role": "Existing spreadsheet value; not independently sourced by this automated catalogue update",
-      "mold": "Existing spreadsheet value or obvious large-figure mold; otherwise left blank pending visual/part review"
-    }
-  },
-  {
-    "id": "fig-016238",
-    "name": "Dum-E, Black Claw",
-    "year": 2025,
-    "universe": null,
-    "role": null,
-    "legs": null,
-    "sets": 1,
-    "mold": null,
-    "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016238.jpg",
-    "setNumbers": [
-      "76315"
-    ],
-    "sourcePage": "https://brickmaniacos.com/minifig/fig-016238",
-    "dataSource": "Brickmaniacos directory + Rebrickable public catalogue/inventories",
-    "attributeNotes": {
-      "year": "Brickmaniacos first-year directory group; Rebrickable first set year used when directory year is absent",
-      "sets": "Distinct set numbers from Rebrickable inventory minifigure links",
-      "legs": "Rebrickable minifigure inventory leg part number; blank if no leg component could be identified",
-      "universe": "Needs variant-specific verification",
-      "role": "Needs character-role review",
-      "mold": "Existing spreadsheet value or obvious large-figure mold; otherwise left blank pending visual/part review"
-    }
-  },
-  {
-    "id": "fig-015922",
-    "name": "Dum-E",
-    "year": 2025,
-    "universe": null,
-    "role": null,
-    "legs": null,
-    "sets": 1,
-    "mold": null,
-    "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015922.jpg",
-    "setNumbers": [
-      "76310"
-    ],
-    "sourcePage": "https://brickmaniacos.com/minifig/fig-015922",
-    "dataSource": "Brickmaniacos directory + Rebrickable public catalogue/inventories",
-    "attributeNotes": {
-      "year": "Brickmaniacos first-year directory group; Rebrickable first set year used when directory year is absent",
-      "sets": "Distinct set numbers from Rebrickable inventory minifigure links",
-      "legs": "Rebrickable minifigure inventory leg part number; blank if no leg component could be identified",
-      "universe": "Needs variant-specific verification",
-      "role": "Needs character-role review",
       "mold": "Existing spreadsheet value or obvious large-figure mold; otherwise left blank pending visual/part review"
     }
   },
@@ -6181,31 +6081,6 @@
       "legs": "Rebrickable minifigure inventory leg part number; blank if no leg component could be identified",
       "universe": "Existing spreadsheet value; not independently sourced by this automated catalogue update",
       "role": "Existing spreadsheet value; not independently sourced by this automated catalogue update",
-      "mold": "Existing spreadsheet value or obvious large-figure mold; otherwise left blank pending visual/part review"
-    }
-  },
-  {
-    "id": "fig-014490",
-    "name": "Dum-E",
-    "year": 2023,
-    "universe": null,
-    "role": null,
-    "legs": null,
-    "sets": 1,
-    "mold": "Yes",
-    "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014490.jpg",
-    "setNumbers": [
-      "76269"
-    ],
-    "sourcePage": "https://brickmaniacos.com/minifig/fig-014490",
-    "dataSource": "Brickmaniacos directory + Rebrickable public catalogue/inventories",
-    "attributeNotes": {
-      "year": "Brickmaniacos first-year directory group; Rebrickable first set year used when directory year is absent",
-      "sets": "Distinct set numbers from Rebrickable inventory minifigure links",
-      "legs": "Rebrickable minifigure inventory leg part number; blank if no leg component could be identified",
-      "universe": "Needs variant-specific verification",
-      "role": "Needs character-role review",
       "mold": "Existing spreadsheet value or obvious large-figure mold; otherwise left blank pending visual/part review"
     }
   },
@@ -13107,7 +12982,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005425.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0474.t1.png",
     "setNumbers": [
       "76090"
     ],
@@ -13236,7 +13111,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005393.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0480.t1.png",
     "setNumbers": [
       "76089"
     ],
@@ -14120,7 +13995,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005360.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0363.t1.png",
     "setNumbers": [
       "76072"
     ],
@@ -16336,7 +16211,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005616.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0209.t1.png",
     "setNumbers": [
       "SDCC2015"
     ],
@@ -17008,7 +16883,7 @@
     "teams": [
       "Sinister Six"
     ],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-001457.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0141.t1.png",
     "setNumbers": [
       "5002125"
     ],
@@ -19169,7 +19044,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-004939.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/spd031.t1.png",
     "setNumbers": [
       "4856"
     ],
@@ -19721,7 +19596,7 @@
     "sets": 1,
     "mold": null,
     "teams": [],
-    "image": "https://cdn.rebrickable.com/media/sets/fig-010724.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/stu014.t1.png",
     "setNumbers": [
       "1375"
     ],
