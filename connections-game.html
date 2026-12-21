@@ -489,7 +489,42 @@ function buildCategoryPool(figures, sets) {
   const validSets = sets.filter(set =>
     set.catalogueStatus === "Main catalogue"
   );
+// Categories based on minifigures appearing in the same set.
+const setNameByNumber = new Map(
+  validSets.map(set => [
+    String(set.setNumber).replace(/-\d+$/, ""),
+    set.setName
+  ])
+);
 
+const figuresBySet = new Map();
+
+figures.forEach(figure => {
+  (figure.setNumbers || []).forEach(setNumber => {
+    const key = String(setNumber).replace(/-\d+$/, "");
+
+    if (!figuresBySet.has(key)) {
+      figuresBySet.set(key, []);
+    }
+
+    figuresBySet.get(key).push({
+      name: figure.name,
+      image: figure.image
+    });
+  });
+});
+
+figuresBySet.forEach((records, setNumber) => {
+  const setName = setNameByNumber.get(setNumber) ||
+    `Set ${setNumber}`;
+
+  addCategory(
+    `Figures from ${setName}`,
+    `Minifigures included in ${setName}.`,
+    "set-appearance",
+    records
+  );
+});
   function groupSets(field, label, kind) {
     const groups = new Map();
 
