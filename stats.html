@@ -426,7 +426,7 @@ function renderStatistics(ownedFigureIds, ownedSetNumbers) {
 
 async function loadDatabase() {
   const [figureResponse, setResponse] = await Promise.all([
-    fetch("./figures.json"),
+    fetch("./minifigures.json"),
     fetch("./sets.json")
   ]);
 
