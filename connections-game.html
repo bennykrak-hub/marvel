@@ -648,13 +648,11 @@ const available = [...eligibleCategories];
       [available[i], available[j]] = [available[j], available[i]];
     }
 
-    const chosen = [];
-    const usedNames = new Set();
-    const usedKinds = new Set();
+   const chosen = [];
+const usedNames = new Set();
 
-    for (const category of available) {
-      if (chosen.length === 4) break;
-      if (usedKinds.has(category.kind)) continue;
+for (const category of available) {
+  if (chosen.length === 4) break;
 
       const options = sampleFour(category.records, random);
 
@@ -671,7 +669,6 @@ const available = [...eligibleCategories];
       });
 
       names.forEach(name => usedNames.add(name));
-      usedKinds.add(category.kind);
     }
 
     if (chosen.length === 4) {
