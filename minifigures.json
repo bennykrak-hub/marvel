@@ -19737,13 +19737,976 @@
       "mold": "Existing spreadsheet value or obvious large-figure mold; otherwise left blank pending visual/part review"
     }
   },
+  [
+  {
+    "id": "colmar01",
+    "name": "The Scarlet Witch",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Avengers"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar01.png",
+    "setNumbers": [
+      "71031"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar01",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar02",
+    "name": "The Vision",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Avengers"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar02.png",
+    "setNumbers": [
+      "71031"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar02",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar03",
+    "name": "Monica Rambeau",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar03.png",
+    "setNumbers": [
+      "71031"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar03",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar04",
+    "name": "Winter Soldier",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Avengers"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar04.png",
+    "setNumbers": [
+      "71031"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar04",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar05",
+    "name": "Captain America (Sam Wilson)",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Avengers"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar05.png",
+    "setNumbers": [
+      "71031"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar05",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar06",
+    "name": "Loki",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar06.png",
+    "setNumbers": [
+      "71031"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar06",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar07",
+    "name": "Sylvie",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar07.png",
+    "setNumbers": [
+      "71031"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar07",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar08",
+    "name": "Zombie Hunter Spidey",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar08.png",
+    "setNumbers": [
+      "71031"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar08",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar09",
+    "name": "Zombie Captain America",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Villain",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar09.png",
+    "setNumbers": [
+      "71031"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar09",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar10",
+    "name": "Captain Carter",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar10.png",
+    "setNumbers": [
+      "71031"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar10",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar11",
+    "name": "T'Challa Star-Lord",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Ravagers"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar11.png",
+    "setNumbers": [
+      "71031"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar11",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar12",
+    "name": "Gamora with Blade of Thanos",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar12.png",
+    "setNumbers": [
+      "71031"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar12",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar13",
+    "name": "Agatha Harkness",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Villain",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar13.png",
+    "setNumbers": [
+      "71039"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar13",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar14",
+    "name": "Moon Knight",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar14.png",
+    "setNumbers": [
+      "71039"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar14",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar15",
+    "name": "Mr. Knight",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar15.png",
+    "setNumbers": [
+      "71039"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar15",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar16",
+    "name": "Werewolf by Night",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar16.png",
+    "setNumbers": [
+      "71039"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar16",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar17",
+    "name": "She-Hulk",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar17.png",
+    "setNumbers": [
+      "71039"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar17",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar18",
+    "name": "Hawkeye",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Avengers"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar18.png",
+    "setNumbers": [
+      "71039"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar18",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar19",
+    "name": "Kate Bishop",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar19.png",
+    "setNumbers": [
+      "71039"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar19",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar20",
+    "name": "Goliath",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar20.png",
+    "setNumbers": [
+      "71039"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar20",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar21",
+    "name": "Echo",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar21.png",
+    "setNumbers": [
+      "71039"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar21",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar22",
+    "name": "Beast",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "X-Men"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar22.png",
+    "setNumbers": [
+      "71039"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar22",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar23",
+    "name": "Storm",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "X-Men"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar23.png",
+    "setNumbers": [
+      "71039"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar23",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colmar24",
+    "name": "Wolverine",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "X-Men"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar24.png",
+    "setNumbers": [
+      "71039"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colmar24",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colspi01",
+    "name": "Miles Morales / Spider-Man",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi01.png",
+    "setNumbers": [
+      "71050"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colspi01",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colspi02",
+    "name": "Hobie Brown / Spider-Punk",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi02.png",
+    "setNumbers": [
+      "71050"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colspi02",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colspi03",
+    "name": "Miles G. Morales / Prowler",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Villain",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi03.png",
+    "setNumbers": [
+      "71050"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colspi03",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colspi04",
+    "name": "Gwen Stacy / Spider-Gwen",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Spider-Society"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi04.png",
+    "setNumbers": [
+      "71050"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colspi04",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colspi05",
+    "name": "Miguel O'Hara / Spider-Man 2099",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Spider-Society"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi05.png",
+    "setNumbers": [
+      "71050"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colspi05",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colspi06",
+    "name": "Pavitr Prabhakar / Spider-Man India",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Spider-Society"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi06.png",
+    "setNumbers": [
+      "71050"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colspi06",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colspi07",
+    "name": "Petra Parker / Cyborg Spider-Woman",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Spider-Society"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi07.png",
+    "setNumbers": [
+      "71050"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colspi07",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colspi08",
+    "name": "Charlotte Webber / Sun-Spider",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Spider-Society"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi08.png",
+    "setNumbers": [
+      "71050"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colspi08",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colspi09",
+    "name": "Margo Kess / Spider-Byte",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Spider-Society"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi09.png",
+    "setNumbers": [
+      "71050"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colspi09",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colspi10",
+    "name": "Peter B. Parker / Spider-Man",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Spider-Society"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi10.png",
+    "setNumbers": [
+      "71050"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colspi10",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colspi11",
+    "name": "May 'Mayday' Parker",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "No",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi11.png",
+    "setNumbers": [
+      "71050"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colspi11",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colspi12",
+    "name": "Patrick O'Hara / Web-Slinger",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Spider-Society"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi12.png",
+    "setNumbers": [
+      "71050"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colspi12",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  },
+  {
+    "id": "colspi13",
+    "name": "Peter Parker / Werewolf Spider-Man",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Spider-Society"
+    ],
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi13.png",
+    "setNumbers": [
+      "71050"
+    ],
+    "sourcePage": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=colspi13",
+    "dataSource": "BrickLink IDs and Brickset set listings; manually compiled",
+    "attributeNotes": {
+      "year": "Series release year",
+      "sets": "The CMF series set only; multipacks and complete-set listings not counted",
+      "legs": "Not checked against part inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review"
+    }
+  }
+]
   {
     "id": "fig-004913",
     "name": "Green Goblin with Unprinted Helmet and Neck Bracket",
     "year": 2002,
-    "universe": null,
-    "role": null,
-    "legs": null,
+    "universe": "MCU",
+    "role": "Villain",
+    "legs": "Yes",
     "sets": 1,
     "mold": null,
     "teams": [],
