@@ -19,7 +19,7 @@
     "dataSource": "Brickmaniacos directory + Rebrickable public catalogue/inventories",
     "attributeNotes": {
       "year": "Brickmaniacos first-year directory group; Rebrickable first set year used when directory year is absent",
-      "sets": "Distinct set numbers from Rebrickable inventory minifigure links",F
+      "sets": "Distinct set numbers from Rebrickable inventory minifigure links",
       "legs": "Rebrickable minifigure inventory leg part number; blank if no leg component could be identified",
       "universe": "Existing spreadsheet value; not independently sourced by this automated catalogue update",
       "role": "Existing spreadsheet value; not independently sourced by this automated catalogue update",
