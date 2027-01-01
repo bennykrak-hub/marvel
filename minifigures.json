@@ -20699,6 +20699,433 @@
     }
   },
   {
+    "id": "tbc-67001-demogoblin",
+    "name": "Demogoblin",
+    "year": 2027,
+    "universe": "Comics",
+    "role": "Villain",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67001"
+    ],
+    "sourcePage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdY_Rc3ADPfcdjF0cBHeZQoH6A3tAk8GqCgo29udDmWA&s=10",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67002-scarlet-spider",
+    "name": "Scarlet Spider",
+    "year": 2027,
+    "universe": "Comics",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67002"
+    ],
+    "sourcePage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEQBCvjlBUOtYiIVONIwSNVRCheWCuqppvkfvvkww2Qg&s=10",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67002-lasher",
+    "name": "Lasher",
+    "year": 2027,
+    "universe": "Comics",
+    "role": "Villain",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67002"
+    ],
+    "sourcePage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-Wq5bOVNAvkTbhha_jto_RLIRsx9yjjkHOjqLy7Ns_g&s=10",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67003-thor--avengers--doomsday",
+    "name": "Thor (Avengers: Doomsday)",
+    "year": 2027,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [
+      "Avengers"
+    ],
+    "image": "",
+    "setNumbers": [
+      "67003"
+    ],
+    "sourcePage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTepKZAEsIrrqAPTQOu5INZYd_epwNFPwKCpPwEL6oviw&s",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67003-doctor-doom",
+    "name": "Doctor Doom",
+    "year": 2027,
+    "universe": "MCU",
+    "role": "Villain",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67003"
+    ],
+    "sourcePage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTt9G-JgDFHMmPtqYmU0r7Oqbpg7sXONlHxzxtzJj9ZRg&s=10",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67003-doom-witch",
+    "name": "Doom Witch",
+    "year": 2027,
+    "universe": "MCU",
+    "role": "Villain",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67003"
+    ],
+    "sourcePage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7ARjIn-JMBYUtW_DAMI2PcA9aOj96fFv0I7qHHedD1g&s=10",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67004-green-goblin--2002-film",
+    "name": "Green Goblin (2002 film)",
+    "year": 2027,
+    "universe": "MCU",
+    "role": "Villain",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67004"
+    ],
+    "sourcePage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb9YguB8t1Ru9EHN2QBoN3TKWFdJjLJbQIwGPhLRoc3A&s=10",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67004-mary-jane-watson",
+    "name": "Mary Jane Watson",
+    "year": 2027,
+    "universe": "MCU",
+    "role": "Civilian",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67004"
+    ],
+    "sourcePage": "https://canva.link/3tpb35lidy7achd",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67004-school-kid",
+    "name": "School Kid",
+    "year": 2027,
+    "universe": "MCU",
+    "role": "Civilian",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67004"
+    ],
+    "sourcePage": "https://canva.link/do2tl0qgzvleewm",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67005-doctor-strange-supreme",
+    "name": "Doctor Strange Supreme",
+    "year": 2027,
+    "universe": "Comic",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67005"
+    ],
+    "sourcePage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJWuYUEZmtl8qF0ITk1mf1nKEErAUBrtZHQRHNxTEjUQ&s=10",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67005-zombie-hunter-spider-man",
+    "name": "Zombie Hunter Spider-Man",
+    "year": 2027,
+    "universe": "Comic",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67005"
+    ],
+    "sourcePage": "https://canva.link/vdfegtjj5v371my",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67005-f-r-i-d-a-y",
+    "name": "F.R.I.D.A.Y.",
+    "year": 2027,
+    "universe": "Comic",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67005"
+    ],
+    "sourcePage": "https://canva.link/c2f7nca91xwz6qf",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67005-red-queen--zombie-wanda",
+    "name": "Red Queen (Zombie Wanda)",
+    "year": 2027,
+    "universe": "Comic",
+    "role": "Villain",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67005"
+    ],
+    "sourcePage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_lyHnw72QVNYarpRT6trF-cD8sQcm_H1qoDHcdufOkA&s",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67005-zombie-namor",
+    "name": "Zombie Namor",
+    "year": 2027,
+    "universe": "Comic",
+    "role": "Villain",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67005"
+    ],
+    "sourcePage": "https://canva.link/ye1en31l4qsb46h",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67005-zombie-thor",
+    "name": "Zombie Thor",
+    "year": 2027,
+    "universe": "Comic",
+    "role": "Villain",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67005"
+    ],
+    "sourcePage": "https://canva.link/619k7u9px3hq3hi",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67006-galactus",
+    "name": "Galactus",
+    "year": 2027,
+    "universe": "Comics",
+    "role": "Villain",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67006"
+    ],
+    "sourcePage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSc36_p0-zADQdtL9GYITtnboVbQOV0OXkuEKmiU7lhKA&s=10",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
+    "id": "tbc-67022-spider-man--black-suit",
+    "name": "Spider-Man (black suit)",
+    "year": 2027,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "mold": null,
+    "teams": [],
+    "image": "",
+    "setNumbers": [
+      "67022"
+    ],
+    "sourcePage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAYbEoGVGvcherWgp2iSAr1NUA9f4QSnYMLSHo9zRtFA&s=10",
+    "dataSource": "LEGO set announcements and retailer/fan-site coverage",
+    "attributeNotes": {
+      "year": "Set release year",
+      "sets": "January 2027 sets only",
+      "legs": "Assumed from figure type; not checked against inventories",
+      "universe": "Assigned manually",
+      "role": "Assigned manually",
+      "mold": "Left blank pending visual/part review, except obvious large figure"
+    }
+  },
+  {
     "id": "fig-004913",
     "name": "Green Goblin with Unprinted Helmet and Neck Bracket",
     "year": 2002,
