@@ -7439,6 +7439,451 @@
     "image": "https://cdn.rebrickable.com/media/sets/fig-005097.jpg",
     "teams": []
   },
+    [
+  {
+    "id": "colmar01",
+    "name": "The Scarlet Witch",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar01.png",
+    "teams": [
+      "Avengers"
+    ]
+  },
+  {
+    "id": "colmar02",
+    "name": "The Vision",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar02.png",
+    "teams": [
+      "Avengers"
+    ]
+  },
+  {
+    "id": "colmar03",
+    "name": "Monica Rambeau",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar03.png",
+    "teams": []
+  },
+  {
+    "id": "colmar04",
+    "name": "Winter Soldier",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar04.png",
+    "teams": [
+      "Avengers"
+    ]
+  },
+  {
+    "id": "colmar05",
+    "name": "Captain America (Sam Wilson)",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar05.png",
+    "teams": [
+      "Avengers"
+    ]
+  },
+  {
+    "id": "colmar06",
+    "name": "Loki",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar06.png",
+    "teams": []
+  },
+  {
+    "id": "colmar07",
+    "name": "Sylvie",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar07.png",
+    "teams": []
+  },
+  {
+    "id": "colmar08",
+    "name": "Zombie Hunter Spidey",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar08.png",
+    "teams": []
+  },
+  {
+    "id": "colmar09",
+    "name": "Zombie Captain America",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Villain",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar09.png",
+    "teams": []
+  },
+  {
+    "id": "colmar10",
+    "name": "Captain Carter",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar10.png",
+    "teams": []
+  },
+  {
+    "id": "colmar11",
+    "name": "T'Challa Star-Lord",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar11.png",
+    "teams": [
+      "Ravagers"
+    ]
+  },
+  {
+    "id": "colmar12",
+    "name": "Gamora with Blade of Thanos",
+    "year": 2021,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar12.png",
+    "teams": []
+  },
+  {
+    "id": "colmar13",
+    "name": "Agatha Harkness",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Villain",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar13.png",
+    "teams": []
+  },
+  {
+    "id": "colmar14",
+    "name": "Moon Knight",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar14.png",
+    "teams": []
+  },
+  {
+    "id": "colmar15",
+    "name": "Mr. Knight",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar15.png",
+    "teams": []
+  },
+  {
+    "id": "colmar16",
+    "name": "Werewolf by Night",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar16.png",
+    "teams": []
+  },
+  {
+    "id": "colmar17",
+    "name": "She-Hulk",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar17.png",
+    "teams": []
+  },
+  {
+    "id": "colmar18",
+    "name": "Hawkeye",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar18.png",
+    "teams": [
+      "Avengers"
+    ]
+  },
+  {
+    "id": "colmar19",
+    "name": "Kate Bishop",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar19.png",
+    "teams": []
+  },
+  {
+    "id": "colmar20",
+    "name": "Goliath",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar20.png",
+    "teams": []
+  },
+  {
+    "id": "colmar21",
+    "name": "Echo",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar21.png",
+    "teams": []
+  },
+  {
+    "id": "colmar22",
+    "name": "Beast",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar22.png",
+    "teams": [
+      "X-Men"
+    ]
+  },
+  {
+    "id": "colmar23",
+    "name": "Storm",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar23.png",
+    "teams": [
+      "X-Men"
+    ]
+  },
+  {
+    "id": "colmar24",
+    "name": "Wolverine",
+    "year": 2023,
+    "universe": "MCU",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colmar24.png",
+    "teams": [
+      "X-Men"
+    ]
+  },
+  {
+    "id": "colspi01",
+    "name": "Miles Morales / Spider-Man",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi01.png",
+    "teams": []
+  },
+  {
+    "id": "colspi02",
+    "name": "Hobie Brown / Spider-Punk",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi02.png",
+    "teams": []
+  },
+  {
+    "id": "colspi03",
+    "name": "Miles G. Morales / Prowler",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Villain",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi03.png",
+    "teams": []
+  },
+  {
+    "id": "colspi04",
+    "name": "Gwen Stacy / Spider-Gwen",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi04.png",
+    "teams": [
+      "Spider-Society"
+    ]
+  },
+  {
+    "id": "colspi05",
+    "name": "Miguel O'Hara / Spider-Man 2099",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi05.png",
+    "teams": [
+      "Spider-Society"
+    ]
+  },
+  {
+    "id": "colspi06",
+    "name": "Pavitr Prabhakar / Spider-Man India",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi06.png",
+    "teams": [
+      "Spider-Society"
+    ]
+  },
+  {
+    "id": "colspi07",
+    "name": "Petra Parker / Cyborg Spider-Woman",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi07.png",
+    "teams": [
+      "Spider-Society"
+    ]
+  },
+  {
+    "id": "colspi08",
+    "name": "Charlotte Webber / Sun-Spider",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi08.png",
+    "teams": [
+      "Spider-Society"
+    ]
+  },
+  {
+    "id": "colspi09",
+    "name": "Margo Kess / Spider-Byte",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi09.png",
+    "teams": [
+      "Spider-Society"
+    ]
+  },
+  {
+    "id": "colspi10",
+    "name": "Peter B. Parker / Spider-Man",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi10.png",
+    "teams": [
+      "Spider-Society"
+    ]
+  },
+  {
+    "id": "colspi11",
+    "name": "May 'Mayday' Parker",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "No",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi11.png",
+    "teams": []
+  },
+  {
+    "id": "colspi12",
+    "name": "Patrick O'Hara / Web-Slinger",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi12.png",
+    "teams": [
+      "Spider-Society"
+    ]
+  },
+  {
+    "id": "colspi13",
+    "name": "Peter Parker / Werewolf Spider-Man",
+    "year": 2025,
+    "universe": "Spider-Verse",
+    "role": "Hero",
+    "legs": "Yes",
+    "sets": 1,
+    "image": "https://img.bricklink.com/ItemImage/MN/0/colspi13.png",
+    "teams": [
+      "Spider-Society"
+    ]
+  }
+]
   {
     "id": "fig-005356",
     "name": "Yondu",
